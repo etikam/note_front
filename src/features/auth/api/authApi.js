@@ -57,6 +57,15 @@ export async function adminResetPassword(body) {
   return data
 }
 
+/**
+ * Envoie par e-mail, à l'adresse de la personne, le message rédigé après une réinitialisation.
+ * @param {{ teacher?: number, student?: number, subject?: string, message: string }} body
+ */
+export async function adminSendCredentials(body) {
+  const { data } = await apiClient.post(endpoints.auth.adminSendCredentials, body)
+  return data
+}
+
 export async function deleteMyPhoto() {
   const { data } = await apiClient.delete(endpoints.auth.mePhoto)
   return data

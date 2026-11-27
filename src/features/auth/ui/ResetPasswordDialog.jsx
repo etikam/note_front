@@ -1,12 +1,13 @@
 import { useState } from 'react'
-import { Check, Copy, KeyRound, Mail, MessageCircle, MessageSquare } from 'lucide-react'
+import { AlertTriangle, Check, CheckCircle2, Copy, KeyRound, Mail, MessageCircle, MessageSquare, RotateCcw, Send } from 'lucide-react'
 
-import { adminResetPassword } from '@/features/auth/api/authApi'
+import { adminResetPassword, adminSendCredentials } from '@/features/auth/api/authApi'
+import { cn } from '@/shared/lib/cn'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { Button } from '@/shared/ui/Button'
 import { Dialog } from '@/shared/ui/Dialog'
 
-/** Numéro pour wa.me : chiffres seuls, indicatif guinéen ajouté aux numéros locaux à 9 chiffres. */
+/** Numéro pour wa.me / sms : chiffres seuls, indicatif guinéen ajouté aux numéros locaux à 9 chiffres. */
 function internationalDigits(phone) {
   let digits = String(phone ?? '').replace(/\D+/g, '')
   if (digits.startsWith('00')) digits = digits.slice(2)
@@ -14,16 +15,28 @@ function internationalDigits(phone) {
   return digits
 }
 
-function messageFor(result) {
+function defaultMessage(result) {
   return [
     `Bonjour ${result.full_name},`,
+    '',
     'Votre mot de passe sur la plateforme de notes du Centre Informatique a été réinitialisé.',
+    '',
     `Matricule : ${result.matricule}`,
     `Mot de passe : ${result.password}`,
     `Connexion : ${result.login_url}`,
+    '',
     'Après connexion, choisissez votre propre mot de passe dans « Mon profil ».',
   ].join('\n')
 }
+
+const DEFAULT_SUBJECT = 'Votre nouveau mot de passe'
+
+const CHANNELS = [
+  { id: 'email', label: 'E-mail', icon: Mail },
+  { id: 'whatsapp', label: 'WhatsApp', icon: MessageCircle },
+  { id: 'sms', label: 'SMS', icon: MessageSquare },
+  { id: 'copy', label: 'Copier', icon: Copy },
+]
 
 async function copy(text) {
   try {
@@ -34,30 +47,189 @@ async function copy(text) {
   }
 }
 
+const inputClass =
+  'h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 text-[13px] outline-none focus:border-brand-500'
+
+/** Modale de succès : mot de passe généré + envoi par le canal choisi, avec un message modifiable. */
+function SendStep({ person, result }) {
+  const hasEmail = Boolean(result.email)
+  const [channel, setChannel] = useState(hasEmail ? 'email' : result.phone ? 'whatsapp' : 'copy')
+  const [message, setMessage] = useState(() => defaultMessage(result))
+  const [subject, setSubject] = useState(DEFAULT_SUBJECT)
+  const [phone, setPhone] = useState(result.phone || '')
+  const [busy, setBusy] = useState(false)
+  const [sent, setSent] = useState([])
+  const [copiedPw, setCopiedPw] = useState(false)
+
+  const digits = internationalDigits(phone)
+  const missingPassword = !message.includes(result.password)
+  const canSend = message.trim() && (channel === 'email' ? hasEmail : channel === 'copy' ? true : digits.length >= 8)
+  const mark = (label) => setSent((list) => (list.includes(label) ? list : [...list, label]))
+
+  const send = async () => {
+    if (channel === 'email') {
+      setBusy(true)
+      try {
+        await adminSendCredentials({ [person.kind]: person.id, subject, message })
+        mark(`E-mail envoyé à ${result.email}`)
+        dispatchToast({ type: 'success', message: `E-mail envoyé à ${result.email}.` })
+      } catch (err) {
+        dispatchToast({ type: 'error', message: err?.message ?? 'Envoi impossible : essayez un autre canal.' })
+      } finally {
+        setBusy(false)
+      }
+    } else if (channel === 'whatsapp') {
+      window.open(`https://wa.me/${digits}?text=${encodeURIComponent(message)}`, '_blank', 'noopener')
+      mark(`WhatsApp ouvert pour le +${digits}`)
+    } else if (channel === 'sms') {
+      window.location.href = `sms:+${digits}?body=${encodeURIComponent(message)}`
+      mark(`SMS préparé pour le +${digits}`)
+    } else if (await copy(message)) {
+      mark('Message copié')
+      dispatchToast({ type: 'success', message: 'Message copié.' })
+    } else {
+      dispatchToast({ type: 'error', message: 'Copie impossible : sélectionnez le texte à la main.' })
+    }
+  }
+
+  const sendLabel = { email: 'Envoyer l’e-mail', whatsapp: 'Ouvrir WhatsApp', sms: 'Ouvrir les SMS', copy: 'Copier le message' }[channel]
+
+  return (
+    <div className="flex flex-col gap-4 text-[13px]">
+      <div className="flex items-start gap-3 rounded-xl bg-green-50 p-3 dark:bg-green-500/10">
+        <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-green-700 dark:text-green-300" aria-hidden />
+        <div className="min-w-0 flex-1">
+          <p className="font-semibold text-green-900 dark:text-green-100">
+            {result.account_created ? 'Compte créé et activé.' : 'Mot de passe réinitialisé.'}
+          </p>
+          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span>Matricule <span className="font-mono font-semibold">{result.matricule}</span></span>
+            <span className="flex items-center gap-1">
+              Mot de passe <span className="select-all font-mono text-[15px] font-semibold tracking-wide">{result.password}</span>
+              <button
+                type="button"
+                aria-label="Copier le mot de passe"
+                onClick={async () => {
+                  if (await copy(result.password)) {
+                    setCopiedPw(true)
+                    setTimeout(() => setCopiedPw(false), 2000)
+                  }
+                }}
+                className="flex h-6 w-6 items-center justify-center rounded-md text-green-800 hover:bg-green-100 dark:text-green-200 dark:hover:bg-green-500/20"
+              >
+                {copiedPw ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
+              </button>
+            </span>
+          </div>
+          <p className="mt-1 text-[12px] text-green-800/80 dark:text-green-200/80">Il ne sera plus affiché après fermeture : envoyez-le maintenant.</p>
+        </div>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <span className="text-[12.5px] font-semibold">Envoyer le nouveau mot de passe par</span>
+        <div className="grid grid-cols-2 gap-1.5 sm:grid-cols-4" role="radiogroup" aria-label="Canal d’envoi">
+          {CHANNELS.map(({ id, label, icon: Icon }) => {
+            const disabled = id === 'email' && !hasEmail
+            return (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={channel === id}
+                disabled={disabled}
+                title={disabled ? 'Aucune adresse e-mail sur la fiche' : undefined}
+                onClick={() => setChannel(id)}
+                className={cn(
+                  'flex h-10 items-center justify-center gap-1.5 rounded-lg border text-[12.5px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40',
+                  channel === id
+                    ? 'border-brand-500 bg-brand-50 text-brand-800 ring-1 ring-brand-500 dark:bg-brand-500/10 dark:text-brand-100'
+                    : 'border-[var(--app-border)] hover:bg-[var(--app-hover)]',
+                )}
+              >
+                <Icon size={14} aria-hidden /> {label}
+              </button>
+            )
+          })}
+        </div>
+      </div>
+
+      {channel === 'email' ? (
+        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+          <label className="flex flex-col gap-1">
+            <span className="text-[12px] text-[var(--app-muted)]">Destinataire</span>
+            <span className="flex h-9 items-center truncate rounded-lg bg-[var(--app-subtle)] px-3">{result.email}</span>
+          </label>
+          <label className="flex flex-col gap-1">
+            <span className="text-[12px] text-[var(--app-muted)]">Objet</span>
+            <input value={subject} onChange={(e) => setSubject(e.target.value)} className={inputClass} maxLength={150} />
+          </label>
+        </div>
+      ) : channel === 'whatsapp' || channel === 'sms' ? (
+        <label className="flex flex-col gap-1">
+          <span className="text-[12px] text-[var(--app-muted)]">Numéro {result.phone ? '(de la fiche, modifiable)' : '(aucun sur la fiche : saisissez-le)'}</span>
+          <input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+224 6XX XX XX XX" inputMode="tel" className={inputClass} />
+        </label>
+      ) : null}
+
+      <label className="flex flex-col gap-1">
+        <span className="flex items-center justify-between gap-2 text-[12px] text-[var(--app-muted)]">
+          Message
+          <button
+            type="button"
+            onClick={() => {
+              setMessage(defaultMessage(result))
+              setSubject(DEFAULT_SUBJECT)
+            }}
+            className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]"
+          >
+            <RotateCcw size={12} aria-hidden /> Message d’origine
+          </button>
+        </span>
+        <textarea
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          rows={9}
+          className="w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 py-2 text-[13px] leading-relaxed outline-none focus:border-brand-500"
+        />
+        {missingPassword ? (
+          <span className="flex items-center gap-1 text-[12px] text-secondary-700 dark:text-secondary-300">
+            <AlertTriangle size={12} aria-hidden /> Le message ne contient plus le mot de passe.
+          </span>
+        ) : null}
+      </label>
+
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <ul className="flex flex-col gap-0.5 text-[12px] text-green-800 dark:text-green-300">
+          {sent.map((s) => (
+            <li key={s} className="flex items-center gap-1"><Check size={12} aria-hidden /> {s}</li>
+          ))}
+        </ul>
+        <Button onClick={send} disabled={!canSend || busy}>
+          <Send size={14} aria-hidden /> {busy ? 'Envoi…' : sendLabel}
+        </Button>
+      </div>
+    </div>
+  )
+}
+
 /**
- * Réinitialise le mot de passe d'un enseignant ou d'un étudiant et aide à le transmettre :
- * e-mail envoyé par la plateforme, ou WhatsApp / SMS ouverts sur l'appareil de l'administrateur.
+ * Réinitialise le mot de passe d'un enseignant ou d'un étudiant, puis aide à le transmettre.
  * @param {{ open: boolean, onClose: () => void, onDone?: () => void,
  *   person: { kind: 'teacher' | 'student', id: number, name: string, email?: string, phone?: string, hasAccount: boolean } | null }} props
  */
 export function ResetPasswordDialog({ open, onClose, onDone, person }) {
-  const [sendEmail, setSendEmail] = useState(true)
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
-  const [copied, setCopied] = useState('')
 
   const close = () => {
     setResult(null)
-    setCopied('')
-    setSendEmail(true)
     onClose()
   }
 
   const run = async () => {
     setBusy(true)
     try {
-      const data = await adminResetPassword({ [person.kind]: person.id, send_email: Boolean(person.email) && sendEmail })
-      setResult(data)
+      setResult(await adminResetPassword({ [person.kind]: person.id }))
       onDone?.()
     } catch (err) {
       dispatchToast({ type: 'error', message: err?.message ?? 'Réinitialisation impossible.' })
@@ -66,125 +238,36 @@ export function ResetPasswordDialog({ open, onClose, onDone, person }) {
     }
   }
 
-  const doCopy = async (key, text) => {
-    if (await copy(text)) {
-      setCopied(key)
-      setTimeout(() => setCopied(''), 2000)
-    } else {
-      dispatchToast({ type: 'error', message: 'Copie impossible : sélectionnez le texte à la main.' })
-    }
-  }
-
   if (!person) return null
-  const message = result ? messageFor(result) : ''
-  const phoneDigits = internationalDigits(result?.phone)
-
   return (
     <Dialog
       open={open}
       onClose={close}
-      size="md"
-      icon={KeyRound}
+      size={result ? 'lg' : 'sm'}
+      icon={result ? CheckCircle2 : KeyRound}
       title={result ? 'Nouveau mot de passe' : 'Réinitialiser le mot de passe'}
       description={person.name}
       dismissible={!busy}
       footer={
         result ? (
-          <div className="flex justify-end">
-            <Button onClick={close}>Terminé</Button>
-          </div>
+          <div className="flex justify-end"><Button variant="ghost" onClick={close}>Fermer</Button></div>
         ) : (
           <div className="flex justify-end gap-2">
             <Button variant="ghost" onClick={close} disabled={busy}>Annuler</Button>
-            <Button onClick={run} disabled={busy}>{busy ? 'Réinitialisation…' : 'Générer un nouveau mot de passe'}</Button>
+            <Button onClick={run} disabled={busy}>{busy ? 'Réinitialisation…' : 'Réinitialiser'}</Button>
           </div>
         )
       }
     >
-      {!result ? (
-        <div className="flex flex-col gap-3 text-[13px]">
-          <p>
-            Un mot de passe aléatoire va remplacer l’actuel : l’ancien ne fonctionnera plus.
-            {person.hasAccount ? '' : ' Cette personne n’a pas encore de compte : il sera créé et activé.'}
-          </p>
-          {person.email ? (
-            <label className="flex items-start gap-2 rounded-lg border border-[var(--app-border)] p-3">
-              <input type="checkbox" checked={sendEmail} onChange={(e) => setSendEmail(e.target.checked)} className="mt-0.5" />
-              <span>
-                Envoyer aussi le mot de passe par e-mail à <strong>{person.email}</strong>
-              </span>
-            </label>
-          ) : (
-            <p className="rounded-lg bg-[var(--app-subtle)] px-3 py-2 text-[var(--app-muted)]">
-              Aucune adresse e-mail sur la fiche : vous pourrez transmettre le mot de passe par WhatsApp, SMS ou à la main.
-            </p>
-          )}
-        </div>
+      {result ? (
+        <SendStep person={person} result={result} />
       ) : (
-        <div className="flex flex-col gap-4 text-[13px]">
-          <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-subtle)]/60 p-3">
-            <div className="grid grid-cols-[6.5rem_1fr] gap-y-1">
-              <span className="text-[var(--app-muted)]">Matricule</span>
-              <span className="font-mono">{result.matricule}</span>
-              <span className="text-[var(--app-muted)]">Mot de passe</span>
-              <span className="flex items-center gap-2">
-                <span className="select-all font-mono text-[16px] font-semibold tracking-wide">{result.password}</span>
-                <button
-                  type="button"
-                  onClick={() => doCopy('pw', result.password)}
-                  aria-label="Copier le mot de passe"
-                  className="flex h-7 w-7 items-center justify-center rounded-md text-[var(--app-muted)] hover:bg-[var(--app-hover)]"
-                >
-                  {copied === 'pw' ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />}
-                </button>
-              </span>
-            </div>
-            <p className="mt-2 text-[12px] text-secondary-700 dark:text-secondary-300">
-              Il ne sera plus affiché après fermeture : transmettez-le maintenant.
-              {result.account_created ? ' Le compte vient d’être créé et activé.' : ''}
-            </p>
-          </div>
-
-          {result.email ? (
-            <p className="flex items-center gap-2">
-              <Mail size={14} aria-hidden className="shrink-0" />
-              {result.email_sent
-                ? <>E-mail envoyé à <strong>{result.email}</strong>.</>
-                : result.email_error
-                  ? <span className="text-red-700 dark:text-red-300">{result.email_error}</span>
-                  : <>E-mail non envoyé (non demandé).</>}
-            </p>
-          ) : null}
-
-          <div className="flex flex-wrap gap-2">
-            {phoneDigits ? (
-              <>
-                <Button
-                  as="a"
-                  href={`https://wa.me/${phoneDigits}?text=${encodeURIComponent(message)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  variant="ghost"
-                  size="sm"
-                >
-                  <MessageCircle size={14} aria-hidden /> WhatsApp
-                </Button>
-                <Button as="a" href={`sms:+${phoneDigits}?body=${encodeURIComponent(message)}`} variant="ghost" size="sm">
-                  <MessageSquare size={14} aria-hidden /> SMS
-                </Button>
-              </>
-            ) : (
-              <span className="self-center text-[12px] text-[var(--app-muted)]">Pas de téléphone sur la fiche.</span>
-            )}
-            <Button variant="ghost" size="sm" onClick={() => doCopy('msg', message)}>
-              {copied === 'msg' ? <Check size={14} aria-hidden /> : <Copy size={14} aria-hidden />} Copier le message
-            </Button>
-          </div>
-          {phoneDigits ? (
-            <p className="-mt-2 text-[11.5px] text-[var(--app-muted)]">
-              WhatsApp et SMS s’ouvrent sur votre appareil avec le message prêt, pour le {result.phone}.
-            </p>
-          ) : null}
+        <div className="flex flex-col gap-2 text-[13px]">
+          <p>Un mot de passe aléatoire va remplacer l’actuel : l’ancien ne fonctionnera plus.</p>
+          {person.hasAccount ? null : (
+            <p className="rounded-lg bg-[var(--app-subtle)] px-3 py-2">Cette personne n’a pas encore de compte : il sera créé et activé.</p>
+          )}
+          <p className="text-[12.5px] text-[var(--app-muted)]">Vous choisirez ensuite comment le lui envoyer (e-mail, WhatsApp, SMS) et pourrez modifier le message.</p>
         </div>
       )}
     </Dialog>

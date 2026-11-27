@@ -26,6 +26,7 @@ export const endpoints = {
     mePhoto: `${API_PREFIX}/auth/me/photo/`,
     mePassword: `${API_PREFIX}/auth/me/password/`,
     adminPasswordReset: `${API_PREFIX}/auth/password/admin-reset/`,
+    adminSendCredentials: `${API_PREFIX}/auth/password/send-credentials/`,
   },
   academics: {
     academicYears: `${API_PREFIX}/academics/academic-years/`,
