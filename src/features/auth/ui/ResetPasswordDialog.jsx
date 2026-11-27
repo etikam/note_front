@@ -50,20 +50,54 @@ async function copy(text) {
 const inputClass =
   'h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 text-[13px] outline-none focus:border-brand-500'
 
+/** Bandeau de réussite : matricule et mot de passe généré, copiable. */
+function SuccessBanner({ result, hint }) {
+  const [copiedPw, setCopiedPw] = useState(false)
+  return (
+    <div className="flex items-start gap-3 rounded-xl bg-green-50 p-3 text-[13px] dark:bg-green-500/10">
+      <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-green-700 dark:text-green-300" aria-hidden />
+      <div className="min-w-0 flex-1">
+        <p className="font-semibold text-green-900 dark:text-green-100">
+          {result.account_created ? 'Compte créé et activé.' : 'Mot de passe réinitialisé.'}
+        </p>
+        <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span>Matricule <span className="font-mono font-semibold">{result.matricule}</span></span>
+          <span className="flex items-center gap-1">
+            Mot de passe <span className="select-all font-mono text-[15px] font-semibold tracking-wide">{result.password}</span>
+            <button
+              type="button"
+              aria-label="Copier le mot de passe"
+              onClick={async () => {
+                if (await copy(result.password)) {
+                  setCopiedPw(true)
+                  setTimeout(() => setCopiedPw(false), 2000)
+                }
+              }}
+              className="flex h-6 w-6 items-center justify-center rounded-md text-green-800 hover:bg-green-100 dark:text-green-200 dark:hover:bg-green-500/20"
+            >
+              {copiedPw ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
+            </button>
+          </span>
+        </div>
+        {hint ? <p className="mt-1 text-[12px] text-green-800/80 dark:text-green-200/80">{hint}</p> : null}
+      </div>
+    </div>
+  )
+}
+
 /** Modale de succès : mot de passe généré + envoi par le canal choisi, avec un message modifiable. */
 function SendStep({ person, result }) {
   const hasEmail = Boolean(result.email)
-  const [channel, setChannel] = useState(hasEmail ? 'email' : result.phone ? 'whatsapp' : 'copy')
+  const [channel, setChannel] = useState(null)
   const [message, setMessage] = useState(() => defaultMessage(result))
   const [subject, setSubject] = useState(DEFAULT_SUBJECT)
   const [phone, setPhone] = useState(result.phone || '')
   const [busy, setBusy] = useState(false)
   const [sent, setSent] = useState([])
-  const [copiedPw, setCopiedPw] = useState(false)
 
   const digits = internationalDigits(phone)
   const missingPassword = !message.includes(result.password)
-  const canSend = message.trim() && (channel === 'email' ? hasEmail : channel === 'copy' ? true : digits.length >= 8)
+  const canSend = Boolean(channel) && message.trim() && (channel === 'email' ? hasEmail : channel === 'copy' ? true : digits.length >= 8)
   const mark = (label) => setSent((list) => (list.includes(label) ? list : [...list, label]))
 
   const send = async () => {
@@ -92,38 +126,11 @@ function SendStep({ person, result }) {
     }
   }
 
-  const sendLabel = { email: 'Envoyer l’e-mail', whatsapp: 'Ouvrir WhatsApp', sms: 'Ouvrir les SMS', copy: 'Copier le message' }[channel]
+  const sendLabel = { email: 'Envoyer l’e-mail', whatsapp: 'Ouvrir WhatsApp', sms: 'Ouvrir les SMS', copy: 'Copier le message' }[channel] ?? 'Choisissez un canal'
 
   return (
     <div className="flex flex-col gap-4 text-[13px]">
-      <div className="flex items-start gap-3 rounded-xl bg-green-50 p-3 dark:bg-green-500/10">
-        <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-green-700 dark:text-green-300" aria-hidden />
-        <div className="min-w-0 flex-1">
-          <p className="font-semibold text-green-900 dark:text-green-100">
-            {result.account_created ? 'Compte créé et activé.' : 'Mot de passe réinitialisé.'}
-          </p>
-          <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span>Matricule <span className="font-mono font-semibold">{result.matricule}</span></span>
-            <span className="flex items-center gap-1">
-              Mot de passe <span className="select-all font-mono text-[15px] font-semibold tracking-wide">{result.password}</span>
-              <button
-                type="button"
-                aria-label="Copier le mot de passe"
-                onClick={async () => {
-                  if (await copy(result.password)) {
-                    setCopiedPw(true)
-                    setTimeout(() => setCopiedPw(false), 2000)
-                  }
-                }}
-                className="flex h-6 w-6 items-center justify-center rounded-md text-green-800 hover:bg-green-100 dark:text-green-200 dark:hover:bg-green-500/20"
-              >
-                {copiedPw ? <Check size={13} aria-hidden /> : <Copy size={13} aria-hidden />}
-              </button>
-            </span>
-          </div>
-          <p className="mt-1 text-[12px] text-green-800/80 dark:text-green-200/80">Il ne sera plus affiché après fermeture : envoyez-le maintenant.</p>
-        </div>
-      </div>
+      <SuccessBanner result={result} hint="Il ne sera plus affiché après fermeture." />
 
       <div className="flex flex-col gap-2">
         <span className="text-[12.5px] font-semibold">Envoyer le nouveau mot de passe par</span>
@@ -220,9 +227,11 @@ function SendStep({ person, result }) {
 export function ResetPasswordDialog({ open, onClose, onDone, person }) {
   const [busy, setBusy] = useState(false)
   const [result, setResult] = useState(null)
+  const [step, setStep] = useState('confirm') // confirm → success → send
 
   const close = () => {
     setResult(null)
+    setStep('confirm')
     onClose()
   }
 
@@ -230,6 +239,7 @@ export function ResetPasswordDialog({ open, onClose, onDone, person }) {
     setBusy(true)
     try {
       setResult(await adminResetPassword({ [person.kind]: person.id }))
+      setStep('success')
       onDone?.()
     } catch (err) {
       dispatchToast({ type: 'error', message: err?.message ?? 'Réinitialisation impossible.' })
@@ -239,35 +249,58 @@ export function ResetPasswordDialog({ open, onClose, onDone, person }) {
   }
 
   if (!person) return null
+  const footer = {
+    confirm: (
+      <div className="flex justify-end gap-2">
+        <Button variant="ghost" onClick={close} disabled={busy}>Annuler</Button>
+        <Button onClick={run} disabled={busy}>{busy ? 'Réinitialisation…' : 'Réinitialiser'}</Button>
+      </div>
+    ),
+    success: (
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="ghost" onClick={close}>Non, ne pas envoyer</Button>
+        <Button onClick={() => setStep('send')}><Send size={14} aria-hidden /> Oui, envoyer le mot de passe</Button>
+      </div>
+    ),
+    send: (
+      <div className="flex justify-between gap-2">
+        <Button variant="ghost" onClick={() => setStep('success')}>Retour</Button>
+        <Button variant="ghost" onClick={close}>Fermer</Button>
+      </div>
+    ),
+  }[step]
+
   return (
     <Dialog
       open={open}
       onClose={close}
-      size={result ? 'lg' : 'sm'}
-      icon={result ? CheckCircle2 : KeyRound}
-      title={result ? 'Nouveau mot de passe' : 'Réinitialiser le mot de passe'}
+      size={step === 'send' ? 'lg' : 'md'}
+      icon={step === 'confirm' ? KeyRound : CheckCircle2}
+      title={step === 'confirm' ? 'Réinitialiser le mot de passe' : step === 'success' ? 'Réinitialisation réussie' : 'Envoyer le nouveau mot de passe'}
       description={person.name}
       dismissible={!busy}
-      footer={
-        result ? (
-          <div className="flex justify-end"><Button variant="ghost" onClick={close}>Fermer</Button></div>
-        ) : (
-          <div className="flex justify-end gap-2">
-            <Button variant="ghost" onClick={close} disabled={busy}>Annuler</Button>
-            <Button onClick={run} disabled={busy}>{busy ? 'Réinitialisation…' : 'Réinitialiser'}</Button>
-          </div>
-        )
-      }
+      footer={footer}
     >
-      {result ? (
+      {step === 'send' && result ? (
         <SendStep person={person} result={result} />
+      ) : step === 'success' && result ? (
+        <div className="flex flex-col gap-4 text-[13px]">
+          <SuccessBanner result={result} hint="Il ne sera plus affiché après fermeture de cette fenêtre." />
+          <div className="rounded-xl border border-[var(--app-border)] p-3">
+            <p className="font-semibold">Faut-il envoyer ce mot de passe à {result.full_name} ?</p>
+            <p className="mt-1 text-[12.5px] text-[var(--app-muted)]">
+              Oui : vous choisirez le canal (e-mail, WhatsApp, SMS) et pourrez relire et modifier le message avant l’envoi.
+              Non : rien n’est envoyé, vous le transmettez vous-même.
+            </p>
+          </div>
+        </div>
       ) : (
         <div className="flex flex-col gap-2 text-[13px]">
           <p>Un mot de passe aléatoire va remplacer l’actuel : l’ancien ne fonctionnera plus.</p>
           {person.hasAccount ? null : (
             <p className="rounded-lg bg-[var(--app-subtle)] px-3 py-2">Cette personne n’a pas encore de compte : il sera créé et activé.</p>
           )}
-          <p className="text-[12.5px] text-[var(--app-muted)]">Vous choisirez ensuite comment le lui envoyer (e-mail, WhatsApp, SMS) et pourrez modifier le message.</p>
+          <p className="text-[12.5px] text-[var(--app-muted)]">Rien n’est envoyé automatiquement : on vous demandera ensuite s’il faut transmettre le mot de passe.</p>
         </div>
       )}
     </Dialog>
