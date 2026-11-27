@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { Award, Ban, Bell, BookOpen, Copy, Download, FileImage, FileText, GraduationCap, Layers, Pencil, Sigma } from 'lucide-react'
+import { Award, Ban, Bell, BookOpen, Copy, Download, FileImage, FileText, GraduationCap, KeyRound, Layers, Pencil, Sigma } from 'lucide-react'
 
 import { useAccess } from '@/features/access/model/useAccess'
+import { ResetPasswordDialog } from '@/features/auth/ui/ResetPasswordDialog'
 import { StudentTrajectory } from '@/features/notes/ui/StudentTrajectory'
 import { useStudentDetail } from '@/features/teacher/students/hooks/useStudentDetail'
 import { STUDENT_STATUS } from '@/features/teacher/students/ui/directory/studentDirectory.constants'
@@ -197,6 +198,7 @@ export function TeacherStudentDetailPage() {
   const { validId, loading, error, student, reload } = useStudentDetail(studentId)
   const access = useAccess()
   const canEdit = access.canManage('students.edit_dossier')
+  const canResetPassword = access.can('accounts.reset_password')
   const [tab, setTab] = useState('grades')
   const [modal, setModal] = useState(null)
 
@@ -268,6 +270,11 @@ export function TeacherStudentDetailPage() {
             <Button variant="ghost" onClick={() => setModal('notify')}>
               <Bell size={15} aria-hidden /> Notifier
             </Button>
+            {canResetPassword ? (
+              <Button variant="ghost" onClick={() => setModal('password')}>
+                <KeyRound size={15} aria-hidden /> Mot de passe
+              </Button>
+            ) : null}
             {canEdit ? (
               <>
                 <Button variant="ghost" className="text-red-700 dark:text-red-300" onClick={() => setModal('suspend')}>
@@ -385,6 +392,12 @@ export function TeacherStudentDetailPage() {
       <StudentSuspendModal open={modal === 'suspend'} onClose={() => setModal(null)} studentLabel={label} />
       <StudentEditModal open={modal === 'edit'} onClose={() => setModal(null)} student={s} onSaved={reload} />
       <StudentNotifyModal open={modal === 'notify'} onClose={() => setModal(null)} studentLabel={label} />
+      <ResetPasswordDialog
+        open={modal === 'password'}
+        onClose={() => setModal(null)}
+        onDone={reload}
+        person={{ kind: 'student', id: s.id, name: label, email: s.email, phone: s.phone, hasAccount: Boolean(s.is_activated) }}
+      />
     </div>
   )
 }

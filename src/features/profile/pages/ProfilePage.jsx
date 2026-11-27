@@ -3,6 +3,7 @@ import { Bell, Globe, Mail, MessageSquare, Palette, Save, Trash2, Upload, User2 
 
 import { useAuth } from '@/features/auth/model/AuthContext'
 import { primaryRole } from '@/features/access/model/access'
+import { ChangePasswordCard } from '@/features/profile/ui/ChangePasswordCard'
 import { MyMandatesSection } from '@/features/profile/ui/MyMandatesSection'
 import { StudentProfileSection } from '@/features/profile/ui/StudentProfileSection'
 import { useStudentProfile } from '@/features/student/hooks/useStudentResources'
@@ -204,6 +205,7 @@ export function ProfilePage() {
             onReload={reloadStudentProfile}
           />
         ) : null}
+        <ChangePasswordCard />
         {user.role === 'teacher' ? <MyMandatesSection /> : null}
         </div>
 

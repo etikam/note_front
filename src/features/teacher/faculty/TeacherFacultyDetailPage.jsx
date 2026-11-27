@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Award, BookOpen, Camera, GraduationCap, Layers, Pencil, ShieldCheck, Trash2 } from 'lucide-react'
+import { Award, BookOpen, Camera, GraduationCap, KeyRound, Layers, Pencil, ShieldCheck, Trash2 } from 'lucide-react'
 
 import { useAccess } from '@/features/access/model/useAccess'
+import { ResetPasswordDialog } from '@/features/auth/ui/ResetPasswordDialog'
 import { deleteTeacherPhoto, fetchTeacherDetail, patchTeacherPhoto } from '@/features/teacher/faculty/api/teachersApi'
 import { TEACHER_STATUS } from '@/features/teacher/faculty/facultyList.constants'
 import { MandatesHint, TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
@@ -43,6 +44,8 @@ export function TeacherFacultyDetailPage() {
   const access = useAccess()
   const canEdit = access.canGlobal('teachers.provision')
   const canAssign = access.canManage('courses.assign')
+  const canResetPassword = access.can('accounts.reset_password')
+  const [resetOpen, setResetOpen] = useState(false)
   const { academicYearLabel } = useAcademicYear()
   const [detail, setDetail] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -199,6 +202,11 @@ export function TeacherFacultyDetailPage() {
                 <BookOpen size={15} aria-hidden /> Affectations
               </Button>
             ) : null}
+            {canResetPassword ? (
+              <Button variant="ghost" onClick={() => setResetOpen(true)}>
+                <KeyRound size={15} aria-hidden /> Mot de passe
+              </Button>
+            ) : null}
             {canEdit ? (
               <Button onClick={() => setEditOpen(true)}>
                 <Pencil size={15} aria-hidden /> Modifier
@@ -206,6 +214,12 @@ export function TeacherFacultyDetailPage() {
             ) : null}
           </>
         }
+      />
+      <ResetPasswordDialog
+        open={resetOpen}
+        onClose={() => setResetOpen(false)}
+        onDone={() => void load()}
+        person={{ kind: 'teacher', id: d.id, name: `${d.first_name} ${d.last_name} · ${d.matricule}`, email: d.email, phone: d.phone, hasAccount: Boolean(d.is_activated) }}
       />
 
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">

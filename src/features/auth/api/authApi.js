@@ -42,6 +42,21 @@ export async function patchMyPhoto(formData) {
   return data
 }
 
+/** @param {{ current_password: string, new_password: string, new_password_confirm: string }} body */
+export async function changeMyPassword(body) {
+  const { data } = await apiClient.post(endpoints.auth.mePassword, body)
+  return data
+}
+
+/**
+ * Nouveau mot de passe pour un enseignant ou un étudiant (droit « réinitialiser les mots de passe »).
+ * @param {{ teacher?: number, student?: number, send_email?: boolean }} body
+ */
+export async function adminResetPassword(body) {
+  const { data } = await apiClient.post(endpoints.auth.adminPasswordReset, body)
+  return data
+}
+
 export async function deleteMyPhoto() {
   const { data } = await apiClient.delete(endpoints.auth.mePhoto)
   return data
