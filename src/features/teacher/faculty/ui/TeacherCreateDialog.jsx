@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
-import { UserPlus } from 'lucide-react'
+import { CheckCircle2, Send, UserPlus } from 'lucide-react'
 
 import { fetchTeacherGrades, postTeacher } from '@/features/teacher/faculty/api/teachersApi'
+import { CredentialsChoice, CredentialsSent } from '@/features/teacher/faculty/ui/SendCredentials'
+import { sendButtonLabel, useSendCredentials } from '@/features/teacher/faculty/ui/useSendCredentials'
 import { MandatesHint } from '@/features/teacher/faculty/ui/TeacherMandates'
 import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
@@ -56,13 +58,15 @@ function Section({ title, children }) {
   )
 }
 
-/** Création d'une fiche enseignant (compte inactif jusqu'à l'activation par l'intéressé). */
+/** Création d'une fiche enseignant, puis proposition d'envoyer ses identifiants (e-mail ; SMS à venir). */
 export function TeacherCreateDialog({ open, onClose, onCreated }) {
   const [form, setForm] = useState(EMPTY)
   const [errors, setErrors] = useState({})
   const [error, setError] = useState('')
   const [saving, setSaving] = useState(false)
   const [grades, setGrades] = useState([])
+  const [created, setCreated] = useState(null)
+  const credentials = useSendCredentials(created)
 
   useEffect(() => {
     if (!open) return undefined
@@ -95,9 +99,9 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
     setError('')
     setErrors({})
     try {
-      const created = await postTeacher(buildPayload(form))
-      onCreated?.(created)
-      onClose()
+      const teacher = await postTeacher(buildPayload(form))
+      onCreated?.(teacher)
+      setCreated(teacher)
     } catch (ex) {
       setErrors(ex?.fieldErrors && typeof ex.fieldErrors === 'object' ? ex.fieldErrors : {})
       setError(ex?.message?.trim() || 'Création impossible.')
@@ -106,20 +110,71 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
     }
   }
 
+  const close = () => {
+    if (saving || credentials.busy) return
+    setCreated(null)
+    credentials.reset()
+    onClose()
+  }
+
+  if (created) {
+    const sent = credentials.result
+    return (
+      <Dialog
+        open={open}
+        onClose={close}
+        dismissible={!credentials.busy}
+        size="md"
+        icon={CheckCircle2}
+        title={sent ? 'C’est envoyé' : 'Fiche enregistrée'}
+        footer={
+          sent ? (
+            <Button onClick={close}>Fermer</Button>
+          ) : (
+            <>
+              <Button variant="ghost" onClick={close} disabled={credentials.busy}>
+                Plus tard
+              </Button>
+              <Button onClick={credentials.send} disabled={!credentials.channel || credentials.busy}>
+                <Send size={14} aria-hidden /> {sendButtonLabel(credentials)}
+              </Button>
+            </>
+          )
+        }
+      >
+        {sent ? (
+          <CredentialsSent result={sent} />
+        ) : (
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center gap-3 rounded-xl bg-green-50 px-3 py-2.5 text-[13px] dark:bg-green-500/10">
+              <CheckCircle2 size={18} className="shrink-0 text-green-700 dark:text-green-300" aria-hidden />
+              <span className="text-green-900 dark:text-green-100">
+                Fiche de <span className="font-semibold">{created.first_name} {created.last_name}</span> enregistrée · matricule{' '}
+                <span className="font-mono font-semibold">{created.matricule}</span>
+              </span>
+            </div>
+            <CredentialsChoice teacher={created} state={credentials} />
+            <p className="text-[12px] text-[var(--app-muted)]">Pas maintenant ? Le bouton « Envoyer les identifiants » reste disponible sur sa fiche.</p>
+          </div>
+        )}
+      </Dialog>
+    )
+  }
+
   const ready = form.matricule.trim() && form.first_name.trim() && form.last_name.trim() && form.email.trim()
 
   return (
     <Dialog
       open={open}
-      onClose={onClose}
+      onClose={close}
       dismissible={!saving}
       size="lg"
       icon={UserPlus}
       title="Ajouter un enseignant"
-      description="La fiche est créée sans accès : l’enseignant active lui-même son compte avec son e-mail."
+      description="Après l’enregistrement, vous pourrez lui envoyer ses identifiants de connexion."
       footer={
         <>
-          <Button variant="ghost" onClick={onClose} disabled={saving}>
+          <Button variant="ghost" onClick={close} disabled={saving}>
             Annuler
           </Button>
           <Button type="submit" form="teacher-create-form" disabled={saving || !ready}>

@@ -68,6 +68,19 @@ export async function postTeacher(body, config = {}) {
 }
 
 /**
+ * Crée le compte d'une fiche sans compte et lui envoie ses identifiants (mot de passe provisoire).
+ * @param {number} id
+ * @param {'email' | 'sms'} channel
+ */
+export async function sendTeacherCredentials(id, channel = 'email', config = {}) {
+  const { data } = await apiClient.post(endpoints.teachers.credentials(id), { channel }, {
+    skipErrorToast: true,
+    ...config,
+  })
+  return data
+}
+
+/**
  * @param {number} id
  * @param {Record<string, unknown>} body
  * @param {import('axios').AxiosRequestConfig} [config]

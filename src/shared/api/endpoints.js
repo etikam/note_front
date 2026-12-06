@@ -122,6 +122,7 @@ export const endpoints = {
     grades: `${API_PREFIX}/teachers/grades/`,
     detail: (id) => `${API_PREFIX}/teachers/${id}/`,
     photo: (id) => `${API_PREFIX}/teachers/${id}/photo/`,
+    credentials: (id) => `${API_PREFIX}/teachers/${id}/credentials/`,
     import: `${API_PREFIX}/teachers/import/`,
     importTemplate: `${API_PREFIX}/teachers/import/template/`,
     courses: (id) => `${API_PREFIX}/teachers/${id}/courses/`,

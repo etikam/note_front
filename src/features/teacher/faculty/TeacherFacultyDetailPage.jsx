@@ -1,9 +1,10 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Award, BookOpen, Camera, GraduationCap, KeyRound, Layers, Pencil, ShieldCheck, Trash2 } from 'lucide-react'
+import { Award, BookOpen, Camera, GraduationCap, KeyRound, Layers, Pencil, Send, ShieldCheck, Trash2 } from 'lucide-react'
 
 import { useAccess } from '@/features/access/model/useAccess'
 import { ResetPasswordDialog } from '@/features/auth/ui/ResetPasswordDialog'
+import { SendCredentialsDialog } from '@/features/teacher/faculty/ui/SendCredentials'
 import { deleteTeacherPhoto, fetchTeacherDetail, patchTeacherPhoto } from '@/features/teacher/faculty/api/teachersApi'
 import { TEACHER_STATUS } from '@/features/teacher/faculty/facultyList.constants'
 import { MandatesHint, TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
@@ -46,6 +47,7 @@ export function TeacherFacultyDetailPage() {
   const canAssign = access.canManage('courses.assign')
   const canResetPassword = access.can('accounts.reset_password')
   const [resetOpen, setResetOpen] = useState(false)
+  const [credentialsOpen, setCredentialsOpen] = useState(false)
   const { academicYearLabel } = useAcademicYear()
   const [detail, setDetail] = useState(null)
   const [loading, setLoading] = useState(true)
@@ -202,6 +204,11 @@ export function TeacherFacultyDetailPage() {
                 <BookOpen size={15} aria-hidden /> Affectations
               </Button>
             ) : null}
+            {canEdit && !d.is_activated ? (
+              <Button variant="ghost" onClick={() => setCredentialsOpen(true)}>
+                <Send size={15} aria-hidden /> Envoyer les identifiants
+              </Button>
+            ) : null}
             {canResetPassword ? (
               <Button variant="ghost" onClick={() => setResetOpen(true)}>
                 <KeyRound size={15} aria-hidden /> Mot de passe
@@ -214,6 +221,12 @@ export function TeacherFacultyDetailPage() {
             ) : null}
           </>
         }
+      />
+      <SendCredentialsDialog
+        open={credentialsOpen}
+        onClose={() => setCredentialsOpen(false)}
+        onSent={() => void load()}
+        teacher={d}
       />
       <ResetPasswordDialog
         open={resetOpen}
