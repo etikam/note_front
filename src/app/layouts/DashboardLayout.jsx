@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
-import { Calendar, ChevronDown, ChevronsLeft, ChevronsRight, LogOut, Menu, Settings, X } from 'lucide-react'
+import { Calendar, ChevronDown, ChevronsLeft, ChevronsRight, Download, LogOut, Menu, Settings, X } from 'lucide-react'
 
 import { buildStaffNavigation, buildStudentNavigation } from '@/app/layouts/navigation'
 import { homePathFor, primaryRole } from '@/features/access/model/access'
@@ -10,6 +10,9 @@ import { AcademicYearNavPicker } from '@/features/academicYear/ui/AcademicYearNa
 import { UserProfileMenu } from '@/features/auth/ui/UserProfileMenu'
 import { SearchTrigger } from '@/features/search/ui/CommandPalette'
 import { useAuth } from '@/features/auth/model/AuthContext'
+import { InstallAppPrompt } from '@/features/pwa/InstallAppPrompt'
+import { openInstallPrompt } from '@/features/pwa/pwa'
+import { usePwaInstall } from '@/features/pwa/usePwaInstall'
 import { ThemeLampToggle } from '@/features/theme/ui/ThemeControls'
 import { cn } from '@/shared/lib/cn'
 import { Avatar } from '@/shared/ui/Avatar'
@@ -183,6 +186,7 @@ export function DashboardLayout() {
 
   const isStudent = user?.role === 'student'
   const isDesktop = useIsDesktop()
+  const { canInstall } = usePwaInstall()
   const isMobile = !isDesktop
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(
@@ -338,6 +342,20 @@ export function DashboardLayout() {
           {!isStudent ? (
             <NavItem item={{ to: '/settings', label: 'Paramètres', icon: Settings }} collapsed={effectiveCollapsed} onNavigate={onNavigate} />
           ) : null}
+          {isStudent && canInstall ? (
+            <button
+              type="button"
+              onClick={() => {
+                onNavigate?.()
+                openInstallPrompt()
+              }}
+              title={effectiveCollapsed ? 'Installer l’application' : undefined}
+              className={cn(navItemClass({ isActive: false, collapsed: effectiveCollapsed }), 'w-full text-left text-brand-700 dark:text-brand-200')}
+            >
+              <Download size={effectiveCollapsed ? 19 : 17} className="shrink-0" aria-hidden />
+              <SidebarLabel collapsed={effectiveCollapsed}>Installer l’application</SidebarLabel>
+            </button>
+          ) : null}
           <button
             type="button"
             onClick={handleSignOut}
@@ -427,6 +445,7 @@ export function DashboardLayout() {
         </main>
 
         {isStudent ? <StudentBottomNav items={studentItems} /> : null}
+        {isStudent ? <InstallAppPrompt /> : null}
       </div>
     </div>
   )

@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import App from '@/app/App'
 import { AppProviders } from '@/app/providers/AppProviders'
 import { resolveProgramHost } from '@/features/programs/programHosts'
+import { setupPwa } from '@/features/pwa/pwa'
 import 'react-day-picker/style.css'
 import '@/app/styles/globals.css'
 
@@ -20,6 +21,8 @@ if (programSlug) {
     </React.StrictMode>,
   )
 } else {
+  // Application installable : plateforme de notes uniquement (pas les sites de programmes).
+  setupPwa()
   root.render(
     <React.StrictMode>
       <AppProviders>
