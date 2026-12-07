@@ -37,10 +37,11 @@ function SelectAllBox({ checked, indeterminate, disabled, onChange }) {
 
 /**
  * Onglet « Demandes d’inscriptions » : demandes en attente, à accepter ou refuser une par une,
- * par sélection ou toutes d’un coup.
- * @param {{ courseId: string, enrollments: Array<Record<string, unknown>>, onUpdated: () => void }} props
+ * par sélection ou toutes d’un coup. Sans le droit ``canApprove`` (enseignant du cours), lecture seule :
+ * le traitement revient au directeur de programme ou à la direction.
+ * @param {{ courseId: string, enrollments: Array<Record<string, unknown>>, canApprove?: boolean, onUpdated: () => void }} props
  */
-export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], onUpdated }) {
+export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], canApprove = false, onUpdated }) {
   const pending = useMemo(() => enrollments.filter((e) => e.status === 'pending'), [enrollments])
   const [q, setQ] = useState('')
   const [ordering, setOrdering] = useState('enrolled_at')
@@ -191,10 +192,12 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], on
         subtitle={
           q
             ? `${rows.length} sur ${pending.length} correspondent à la recherche`
-            : 'En attente de validation · les plus anciennes en premier'
+            : canApprove
+              ? 'En attente de validation · les plus anciennes en premier'
+              : 'Consultation seule : la validation revient au directeur de programme ou à la direction'
         }
         actions={
-          selectedRows.length > 0 ? (
+          !canApprove ? null : selectedRows.length > 0 ? (
             <>
               <Button type="button" variant="ghost" disabled={busy} onClick={() => setSelected(new Set())}>
                 Désélectionner
@@ -228,25 +231,29 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], on
           <div className="px-4 py-16 text-center text-sm text-zinc-500 dark:text-zinc-400">Aucune demande ne correspond à cette recherche.</div>
         ) : (
           <TableScroll>
-            <table className="w-full min-w-[48rem] text-left text-[13px] leading-snug">
+            <table className="w-full min-w-[40rem] text-left text-[13px] leading-snug">
               <thead>
                 <tr>
-                  <th scope="col" className={cn(TH_STICKY, 'w-10 pl-4 pr-1')}>
-                    <SelectAllBox
-                      checked={allVisibleSelected}
-                      indeterminate={visibleSelected > 0 && !allVisibleSelected}
-                      disabled={busy}
-                      onChange={toggleVisible}
-                    />
-                  </th>
-                  <SortTh label="Étudiant" field="last_name" {...sortProps} />
+                  {canApprove ? (
+                    <th scope="col" className={cn(TH_STICKY, 'w-10 pl-4 pr-1')}>
+                      <SelectAllBox
+                        checked={allVisibleSelected}
+                        indeterminate={visibleSelected > 0 && !allVisibleSelected}
+                        disabled={busy}
+                        onChange={toggleVisible}
+                      />
+                    </th>
+                  ) : null}
+                  <SortTh label="Étudiant" field="last_name" {...sortProps} className={canApprove ? undefined : 'pl-4'} />
                   <SortTh label="Matricule" field="matricule" {...sortProps} />
                   <SortTh label="Niveau" field="level" {...sortProps} />
                   {showCohort ? <SortTh label="Cohorte" field="cohorte" {...sortProps} /> : null}
                   <SortTh label="Demandé le" field="enrolled_at" {...sortProps} />
-                  <th scope="col" className={cn(TH_STICKY, 'pr-4 text-right')}>
-                    Décision
-                  </th>
+                  {canApprove ? (
+                    <th scope="col" className={cn(TH_STICKY, 'pr-4 text-right')}>
+                      Décision
+                    </th>
+                  ) : null}
                 </tr>
               </thead>
               <tbody className="divide-y divide-[var(--app-border)]">
@@ -261,17 +268,19 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], on
                         isSelected && 'bg-brand-50/60 dark:bg-brand-500/[0.07]',
                       )}
                     >
-                      <td className="py-2.5 pl-4 pr-1 align-middle">
-                        <input
-                          type="checkbox"
-                          className={CHECKBOX}
-                          checked={isSelected}
-                          disabled={busy}
-                          onChange={() => toggleOne(row.id)}
-                          aria-label={`Sélectionner ${row.first_name} ${row.last_name}`}
-                        />
-                      </td>
-                      <td className="px-3 py-2.5 align-middle">
+                      {canApprove ? (
+                        <td className="py-2.5 pl-4 pr-1 align-middle">
+                          <input
+                            type="checkbox"
+                            className={CHECKBOX}
+                            checked={isSelected}
+                            disabled={busy}
+                            onChange={() => toggleOne(row.id)}
+                            aria-label={`Sélectionner ${row.first_name} ${row.last_name}`}
+                          />
+                        </td>
+                      ) : null}
+                      <td className={cn('py-2.5 pr-3 align-middle', canApprove ? 'pl-3' : 'pl-4')}>
                         <StudentCell row={row} />
                       </td>
                       <td className="whitespace-nowrap px-3 py-2.5 align-middle font-mono text-[12px] tabular-nums text-zinc-700 dark:text-zinc-200">
@@ -288,32 +297,34 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], on
                       <td className="whitespace-nowrap px-3 py-2.5 align-middle text-[12.5px] tabular-nums text-zinc-500 dark:text-zinc-400">
                         {formatDateTime(row.enrolled_at)}
                       </td>
-                      <td className="whitespace-nowrap py-2 pr-4 text-right align-middle">
-                        <div className="inline-flex gap-1.5">
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="primary"
-                            disabled={disabled}
-                            onClick={() => handleApprove(row)}
-                            className="gap-1"
-                          >
-                            <Check size={14} aria-hidden />
-                            {busyId === row.id ? '…' : 'Accepter'}
-                          </Button>
-                          <Button
-                            type="button"
-                            size="sm"
-                            variant="ghost"
-                            disabled={disabled}
-                            onClick={() => openReject(row)}
-                            className="gap-1 text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10"
-                          >
-                            <X size={14} aria-hidden />
-                            Refuser
-                          </Button>
-                        </div>
-                      </td>
+                      {canApprove ? (
+                        <td className="whitespace-nowrap py-2 pr-4 text-right align-middle">
+                          <div className="inline-flex gap-1.5">
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="primary"
+                              disabled={disabled}
+                              onClick={() => handleApprove(row)}
+                              className="gap-1"
+                            >
+                              <Check size={14} aria-hidden />
+                              {busyId === row.id ? '…' : 'Accepter'}
+                            </Button>
+                            <Button
+                              type="button"
+                              size="sm"
+                              variant="ghost"
+                              disabled={disabled}
+                              onClick={() => openReject(row)}
+                              className="gap-1 text-red-700 hover:bg-red-50 dark:text-red-300 dark:hover:bg-red-500/10"
+                            >
+                              <X size={14} aria-hidden />
+                              Refuser
+                            </Button>
+                          </div>
+                        </td>
+                      ) : null}
                     </tr>
                   )
                 })}

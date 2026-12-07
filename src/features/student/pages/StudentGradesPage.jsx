@@ -29,7 +29,7 @@ export function StudentGradesPage() {
     <div className="flex flex-col gap-6 pb-20 md:pb-6">
       <StudentPageHeader
         title="Mes notes"
-        description="Toutes vos notes saisies, avec le statut pédagogique, le niveau de validation et la publication."
+        description="Vos notes par cours. Une note devient visible quand la fiche du cours a été validée et publiée."
       />
 
       <StudentFiltersBar>
@@ -53,7 +53,7 @@ export function StudentGradesPage() {
           <Spinner size="lg" label="Chargement des notes" />
         </div>
       ) : filtered.length === 0 ? (
-        <StudentEmptyState title="Aucune note" description="Vos notes apparaîtront ici dès qu'un enseignant les saisira." />
+        <StudentEmptyState title="Aucune note" description="Vos notes apparaîtront ici dès qu'elles seront enregistrées pour l'un de vos cours." />
       ) : (
         <>
           <div className="flex flex-col gap-4 lg:hidden">

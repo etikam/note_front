@@ -5,6 +5,35 @@ import {
 import { GRADE_STATUS_UI, STUDENT_BADGE } from '@/features/student/student.constants'
 import { cn } from '@/shared/lib/cn'
 
+const NOTE_KEYS = ['note1', 'note2', 'note3', 'note4']
+
+export const PENDING_GRADE_HINT = 'Note en cours de validation : elle sera visible ici dès sa publication.'
+
+/** Badge d'une note pas encore publiée (l'API n'en renvoie pas la valeur). */
+export function PendingGradeBadge() {
+  return (
+    <span className={cn(STUDENT_BADGE, 'border-orange-200 bg-orange-50 text-orange-800 dark:border-orange-900 dark:bg-orange-950/40 dark:text-orange-200')}>
+      En cours de validation
+    </span>
+  )
+}
+
+/** Notes partielles publiées (Note 1 à Note 4), sans les cases vides. */
+export function GradeNotesList({ grade, className, itemClassName = 'font-semibold tabular-nums' }) {
+  return (
+    <dl className={className}>
+      {NOTE_KEYS.map((key, i) =>
+        grade[key] != null ? (
+          <div key={key}>
+            <dt className="text-[11px] font-medium text-[var(--app-muted)]">Note {i + 1}</dt>
+            <dd className={itemClassName}>{grade[key]}</dd>
+          </div>
+        ) : null,
+      )}
+    </dl>
+  )
+}
+
 export function StudentGradeCard({ grade }) {
   return (
     <article className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-5">
@@ -17,25 +46,28 @@ export function StudentGradeCard({ grade }) {
           </p>
         </div>
         <div className="flex max-w-full flex-wrap justify-end gap-1">
-          <NotationGradeStatusBadge grade={grade} />
-          <NotationPublicationBadges grade={grade} />
+          {grade.published ? (
+            <>
+              <NotationGradeStatusBadge grade={grade} />
+              <NotationPublicationBadges grade={grade} />
+            </>
+          ) : (
+            <PendingGradeBadge />
+          )}
         </div>
       </div>
 
-      <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:mt-4 sm:grid-cols-4 sm:gap-3">
-        {['note1', 'note2', 'note3', 'note4'].map((key) =>
-          grade[key] != null ? (
-            <div key={key}>
-              <dt className="text-[10px] font-bold uppercase tracking-wide text-[var(--app-muted)]">{key}</dt>
-              <dd className="font-semibold tabular-nums">{grade[key]}</dd>
-            </div>
-          ) : null,
-        )}
-        <div>
-          <dt className="text-[10px] font-bold uppercase tracking-wide text-[var(--app-muted)]">Moyenne</dt>
-          <dd className="font-heading text-lg font-bold tabular-nums sm:text-xl">{grade.average ?? '—'}</dd>
+      {grade.published ? (
+        <div className="mt-3 flex flex-wrap items-end gap-x-6 gap-y-2 text-sm sm:mt-4">
+          <div>
+            <p className="text-[11px] font-medium text-[var(--app-muted)]">Moyenne</p>
+            <p className="font-heading text-lg font-bold tabular-nums sm:text-xl">{grade.average ?? '—'}</p>
+          </div>
+          <GradeNotesList grade={grade} className="flex flex-wrap gap-x-5 gap-y-2" />
         </div>
-      </dl>
+      ) : (
+        <p className="mt-3 text-sm text-[var(--app-muted)] sm:mt-4">{PENDING_GRADE_HINT}</p>
+      )}
     </article>
   )
 }
@@ -65,9 +97,13 @@ export function StudentGradesTable({ grades }) {
                   <span className="ml-2 font-medium">{g.course_name}</span>
                 </td>
                 <td className="px-4 py-3">{g.academic_year}</td>
-                <td className="px-4 py-3 font-semibold tabular-nums">{g.average ?? '—'}</td>
+                <td className="px-4 py-3 font-semibold tabular-nums">{g.published ? (g.average ?? '—') : '—'}</td>
                 <td className="px-4 py-3">
-                  <span className={cn(STUDENT_BADGE, statusUi.className)}>{statusUi.label}</span>
+                  {g.published ? (
+                    <span className={cn(STUDENT_BADGE, statusUi.className)}>{statusUi.label}</span>
+                  ) : (
+                    <PendingGradeBadge />
+                  )}
                 </td>
                 <td className="px-4 py-3 text-xs">{valLabel ?? '—'}</td>
                 <td className="px-4 py-3 text-xs">{g.published ? 'Publiée' : 'Non publiée'}</td>

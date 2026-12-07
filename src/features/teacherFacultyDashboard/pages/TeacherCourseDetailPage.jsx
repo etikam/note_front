@@ -415,7 +415,12 @@ export function TeacherCourseDetailPage() {
       {tab === 'enrollments' ? <CourseEnrollmentsSection enrollments={enrollments} /> : null}
 
       {tab === 'enrollment_requests' ? (
-        <CourseEnrollmentRequestsSection courseId={courseId} enrollments={enrollments} onUpdated={reload} />
+        <CourseEnrollmentRequestsSection
+          courseId={courseId}
+          enrollments={enrollments}
+          canApprove={Boolean(rights.approve_enrollments)}
+          onUpdated={reload}
+        />
       ) : null}
 
       {tab === 'grades' ? (

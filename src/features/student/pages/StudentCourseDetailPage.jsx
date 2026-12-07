@@ -6,6 +6,7 @@ import { fetchCourseArchives, fetchCourseDetail } from '@/features/student/api/s
 import { useStudentGrades } from '@/features/student/hooks/useStudentResources'
 import { ENROLLMENT_STATUS_UI, STUDENT_BADGE } from '@/features/student/student.constants'
 import { StudentEmptyState } from '@/features/student/ui/StudentEmptyState'
+import { GradeNotesList, PENDING_GRADE_HINT, PendingGradeBadge } from '@/features/student/ui/StudentGradeCard'
 import {
   NotationGradeStatusBadge,
   NotationPublicationBadges,
@@ -145,7 +146,12 @@ export function StudentCourseDetailPage() {
 
       {tab === 'grade' ? (
         <section id={`${tabsId}-panel-grade`} role="tabpanel" aria-labelledby={`${tabsId}-grade`}>
-          {myGrade ? (
+          {myGrade && !myGrade.published ? (
+            <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6">
+              <PendingGradeBadge />
+              <p className="mt-3 text-sm text-[var(--app-muted)]">{PENDING_GRADE_HINT}</p>
+            </div>
+          ) : myGrade ? (
             <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6">
               <div className="mb-3 flex flex-wrap gap-2">
                 <NotationGradeStatusBadge grade={myGrade} />
@@ -153,16 +159,7 @@ export function StudentCourseDetailPage() {
               </div>
               <p className="text-sm text-[var(--app-muted)]">Moyenne</p>
               <p className="mt-2 font-heading text-4xl font-bold tabular-nums">{myGrade.average ?? '—'}</p>
-              <dl className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-                {['note1', 'note2', 'note3', 'note4'].map((key) =>
-                  myGrade[key] != null ? (
-                    <div key={key}>
-                      <dt className="text-[10px] font-bold uppercase text-[var(--app-muted)]">{key}</dt>
-                      <dd className="font-semibold tabular-nums">{myGrade[key]}</dd>
-                    </div>
-                  ) : null,
-                )}
-              </dl>
+              <GradeNotesList grade={myGrade} className="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4" />
             </div>
           ) : (
             <StudentEmptyState title="Pas encore de note" description="Aucune note saisie pour ce cours." />
