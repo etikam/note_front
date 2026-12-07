@@ -80,6 +80,15 @@ export const IMPORT_REQUIRED_HEADERS = [
   'level_number',
 ]
 
+/** En-têtes acceptés pour le programme de la ligne (alignés sur l'API). */
+const PROGRAM_COLUMN_KEYS = ['program_code', 'programme', 'program', 'code_programme', 'programme_code']
+
+/** Le fichier a une colonne programme : le département devient facultatif (déduit du programme). */
+export function csvHasProgramColumn(text) {
+  const first = parseCsv(text)[0] ?? []
+  return first.some((h) => PROGRAM_COLUMN_KEYS.includes(NORM(String(h))))
+}
+
 /**
  * @param {string} text — contenu CSV
  * @param {number} maxRows — lignes de données à afficher (hors en-tête)

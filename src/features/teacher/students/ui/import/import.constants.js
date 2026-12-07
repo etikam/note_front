@@ -9,8 +9,13 @@ export const REQUIRED_COLUMNS = [
   'level_number',
 ]
 
-/** Colonnes facultatives (API import) : gender, phone, birth_date, dad_name, mum_name, cohorte_promotion (cohorte_annee_entree ignorée). */
+/**
+ * Colonnes facultatives (API import). ``program_code`` (DF, IASE…) remplace ``department_code`` et lève
+ * l'ambiguïté quand un département a plusieurs programmes. Une promotion absente est créée
+ * (année d'entrée : ``cohorte_annee_entree`` ou déduite du niveau).
+ */
 export const OPTIONAL_COLUMNS = [
+  'program_code',
   'gender',
   'phone',
   'birth_date',

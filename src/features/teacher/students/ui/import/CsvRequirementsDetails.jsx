@@ -36,7 +36,10 @@ export function CsvRequirementsDetails() {
           </li>
           <li>
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">department_code</code>
-            &nbsp;: code département institutionnel (ex.&nbsp;DL, NTIC).
+            &nbsp;: code département (ex.&nbsp;DL, NTIC), ou{' '}
+            <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">program_code</code>
+            &nbsp;: code programme (ex.&nbsp;DF, IASE, NTIC, BIOIF). Le programme est nécessaire quand le département en
+            compte plusieurs&nbsp;; avec lui, le département devient facultatif.
           </li>
           <li>
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">level_number</code>
@@ -54,9 +57,10 @@ export function CsvRequirementsDetails() {
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">nom_pere</code>,{' '}
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">nom_mere</code>),{' '}
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">cohorte_promotion</code>{' '}
-            (numéro métier de la cohorte ex.&nbsp;18, 15). La colonne{' '}
+            (numéro de promotion ex.&nbsp;17, 18). Une promotion absente du programme est créée&nbsp;: son année
+            d’entrée vient de{' '}
             <code className="rounded bg-white px-1 py-0.5 font-mono text-xs dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)]">cohorte_annee_entree</code>{' '}
-            est ignorée si elle est encore présente dans le fichier.
+            (ex.&nbsp;2024-2025) ou, à défaut, du niveau (un L3 en 2026-2027 est entré en 2024-2025).
           </li>
         </ul>
       </div>

@@ -2,8 +2,7 @@ import { useCallback, useRef, useState } from 'react'
 import { Link, Navigate, useSearchParams } from 'react-router-dom'
 
 import { useAccess } from '@/features/access/model/useAccess'
-import { IMPORT_REQUIRED_HEADERS } from '@/features/teacher/students/csvPreview'
-import { buildCsvPreview } from '@/features/teacher/students/csvPreview'
+import { IMPORT_REQUIRED_HEADERS, buildCsvPreview, csvHasProgramColumn } from '@/features/teacher/students/csvPreview'
 import { validateStudentImportCsv } from '@/features/teacher/students/studentCsvValidation'
 import { TeacherImportRowIssuesPanel } from '@/features/teacher/faculty/ui/TeacherImportRowIssuesPanel'
 import {
@@ -36,7 +35,8 @@ export function TeacherStudentsImportPage() {
   // Import lancé depuis un programme du référentiel : le département et le programme sont déduits.
   const [searchParams] = useSearchParams()
   const programId = searchParams.get('program') ?? ''
-  const requiredHeaders = programId ? IMPORT_REQUIRED_HEADERS.filter((h) => h !== 'department_code') : IMPORT_REQUIRED_HEADERS
+  const withoutDepartment = IMPORT_REQUIRED_HEADERS.filter((h) => h !== 'department_code')
+  const baseRequiredHeaders = programId ? withoutDepartment : IMPORT_REQUIRED_HEADERS
   const inputRef = useRef(null)
   const resultRef = useRef(null)
   const [drag, setDrag] = useState(false)
@@ -61,9 +61,11 @@ export function TeacherStudentsImportPage() {
     const reader = new FileReader()
     reader.onload = () => {
       const text = typeof reader.result === 'string' ? reader.result : ''
-      const base = buildCsvPreview(text, PREVIEW_ROW_CAP, requiredHeaders)
-      const rowValidation = validateStudentImportCsv(text, requiredHeaders)
-      setPreview({ ...base, rowValidation })
+      // Une colonne programme (program_code) rend le département facultatif.
+      const required = csvHasProgramColumn(text) ? withoutDepartment : baseRequiredHeaders
+      const base = buildCsvPreview(text, PREVIEW_ROW_CAP, required)
+      const rowValidation = validateStudentImportCsv(text, required)
+      setPreview({ ...base, rowValidation, requiredHeaders: required })
     }
     reader.onerror = () => {
       setError('Lecture du fichier impossible.')
@@ -143,6 +145,7 @@ export function TeacherStudentsImportPage() {
     if (f) readFilePreview(f)
   }
 
+  const requiredHeaders = preview?.requiredHeaders ?? baseRequiredHeaders
   const rowIssuesCount = preview?.rowValidation?.totalIssueCount ?? 0
   const importAlreadyDone = Boolean(result)
   const canStartImport =

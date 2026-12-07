@@ -25,6 +25,21 @@ export function ImportResultPanel({ result }) {
 
   return (
     <div className="flex flex-col gap-5">
+      {result.created_cohorts?.length || result.created_years?.length ? (
+        <div className="rounded-xl border border-brand-200 bg-brand-50/70 px-4 py-3 text-sm text-brand-950 dark:border-brand-500/30 dark:bg-brand-500/10 dark:text-brand-100" role="status">
+          {result.created_cohorts?.length ? (
+            <p>
+              Promotion{result.created_cohorts.length > 1 ? 's' : ''} créée{result.created_cohorts.length > 1 ? 's' : ''} :{' '}
+              {result.created_cohorts.map((c) => `${c.program} n° ${c.promotion} (entrée ${c.entry_year})`).join(', ')}.
+            </p>
+          ) : null}
+          {result.created_years?.length ? (
+            <p className="mt-1 text-[13px] opacity-90">
+              Année{result.created_years.length > 1 ? 's' : ''} d’entrée ajoutée{result.created_years.length > 1 ? 's' : ''} au calendrier : {result.created_years.join(', ')}.
+            </p>
+          ) : null}
+        </div>
+      ) : null}
       {!clean ? (
         <div
           className={cn(
