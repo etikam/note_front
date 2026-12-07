@@ -1,7 +1,7 @@
 import { cn } from '@/shared/lib/cn'
 
 /** Puces de filtre : défilement horizontal sur téléphone, retour à la ligne dès que la place le permet. */
-export function StudentFiltersBar({ children, className }) {
+export function StudentFiltersBar({ children, className, 'aria-label': ariaLabel = 'Filtres' }) {
   return (
     <div
       className={cn(
@@ -10,7 +10,7 @@ export function StudentFiltersBar({ children, className }) {
         className,
       )}
       role="toolbar"
-      aria-label="Filtres"
+      aria-label={ariaLabel}
     >
       {children}
     </div>

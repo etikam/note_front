@@ -57,14 +57,31 @@ export function useStudentStats() {
   return useAsyncResource(() => fetchStudentStats())
 }
 
+/** L'API plafonne à 100 lignes par page : on enchaîne les pages pour avoir la liste complète. */
+const MAX_PAGES = 20
+
+async function fetchAllPages(fetcher, params) {
+  const pageSize = Math.min(Number(params?.page_size) || 100, 100)
+  const results = []
+  let count = 0
+  for (let page = 1; page <= MAX_PAGES; page += 1) {
+    const data = await fetcher({ ...params, page_size: pageSize, page })
+    const rows = Array.isArray(data) ? data : data?.results ?? []
+    results.push(...rows)
+    count = Array.isArray(data) ? rows.length : data?.count ?? results.length
+    if (Array.isArray(data) || !data?.next || rows.length === 0) break
+  }
+  return { count, results }
+}
+
 export function useStudentCourses(params) {
   const paramsKey = JSON.stringify(params ?? {})
-  return useAsyncResource(() => fetchStudentCourses(params), [paramsKey])
+  return useAsyncResource(() => fetchAllPages(fetchStudentCourses, params), [paramsKey])
 }
 
 export function useStudentGrades(params) {
   const paramsKey = JSON.stringify(params ?? {})
-  return useAsyncResource(() => fetchStudentGrades(params), [paramsKey])
+  return useAsyncResource(() => fetchAllPages(fetchStudentGrades, params), [paramsKey])
 }
 
 export function useStudentCohort(enabled = true) {
