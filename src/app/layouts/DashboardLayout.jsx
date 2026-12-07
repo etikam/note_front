@@ -270,13 +270,13 @@ export function DashboardLayout() {
             to={homePathFor(user)}
             onClick={onNavigate}
             className="flex min-w-0 items-center gap-2.5 rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
-            title="Gestion CI — accueil"
+            title="Centre Informatique — accueil"
           >
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br from-brand-600 to-brand-700 font-heading text-[13px] font-bold text-white shadow-sm" aria-hidden>
               CI
             </span>
             {!effectiveCollapsed ? (
-              <span className="truncate font-heading text-[15px] font-semibold tracking-tight text-[var(--app-sidebar-fg)]">Gestion CI</span>
+              <span className="truncate font-heading text-[15px] font-semibold tracking-tight text-[var(--app-sidebar-fg)]">Centre Informatique</span>
             ) : null}
           </Link>
           {!effectiveCollapsed ? (

@@ -1,6 +1,6 @@
 const DEFAULT_IMAGE = '/images/auth_image.png'
 
-export function AuthLayout({ imageSrc = DEFAULT_IMAGE, imageAlt = 'Gestion CI', children }) {
+export function AuthLayout({ imageSrc = DEFAULT_IMAGE, imageAlt = '', children }) {
   return (
     <section className="min-h-screen flex">
       {/* Panneau visuel gauche */}
@@ -17,7 +17,7 @@ export function AuthLayout({ imageSrc = DEFAULT_IMAGE, imageAlt = 'Gestion CI', 
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm border border-white/20 mb-6">
             <span className="text-2xl font-bold tracking-tight">CI</span>
           </div>
-          <h2 className="text-3xl font-bold mb-3 tracking-tight">Gestion CI</h2>
+          <h2 className="text-3xl font-bold mb-3 tracking-tight">Centre Informatique</h2>
           <p className="text-brand-200 text-base leading-relaxed max-w-xs mx-auto">
             Plateforme de gestion académique — étudiants, notes et workflow de validation.
           </p>
@@ -32,7 +32,7 @@ export function AuthLayout({ imageSrc = DEFAULT_IMAGE, imageAlt = 'Gestion CI', 
             <span className="flex items-center justify-center w-9 h-9 rounded-xl bg-brand-600 text-white dark:bg-brand-500 dark:text-white text-sm font-bold">
               CI
             </span>
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100">Gestion CI</span>
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">Centre Informatique</span>
           </div>
           {children}
         </div>
