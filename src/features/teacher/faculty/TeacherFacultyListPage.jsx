@@ -4,7 +4,7 @@ import { RotateCcw, Upload, UserPlus } from 'lucide-react'
 
 import { useAccess } from '@/features/access/model/useAccess'
 import { ScopeSelect } from '@/features/access/ui/ScopeSelect'
-import { TEACHER_ROLE_OPTIONS, TEACHER_STATUS } from '@/features/teacher/faculty/facultyList.constants'
+import { TEACHER_ROLE_OPTIONS, TEACHER_STATUS, accountStateOf } from '@/features/teacher/faculty/facultyList.constants'
 import { useTeacherDirectoryList } from '@/features/teacher/faculty/hooks/useTeacherDirectoryList'
 import { TeacherCreateDialog } from '@/features/teacher/faculty/ui/TeacherCreateDialog'
 import { TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
@@ -95,9 +95,14 @@ export function TeacherFacultyListPage() {
     {
       key: 'account',
       header: 'Compte',
-      cell: (t) => (
-        <span className={cn('text-[12.5px]', t.is_active ? 'text-[var(--app-fg-soft)]' : 'text-[var(--app-muted)]')}>{t.is_active ? 'Activé' : 'Non activé'}</span>
-      ),
+      cell: (t) => {
+        const acc = accountStateOf(t)
+        return (
+          <span className={cn('text-[12.5px]', acc.tone === 'success' ? 'text-[var(--app-fg-soft)]' : acc.tone === 'danger' ? 'text-red-700 dark:text-red-300' : acc.tone === 'warning' ? 'text-orange-700 dark:text-orange-300' : 'text-[var(--app-muted)]')}>
+            {acc.short}
+          </span>
+        )
+      },
     },
     {
       key: 'status',

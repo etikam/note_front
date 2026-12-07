@@ -230,31 +230,16 @@ export function ActivationWizard() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Activation de compte</h1>
+        <h1 className="text-2xl font-bold text-zinc-900 dark:text-zinc-100 tracking-tight">Activer mon compte étudiant</h1>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">Suivez les étapes pour activer votre accès.</p>
       </div>
 
       {!flow.isSuccess ? (
         <>
-          {/* Toggle étudiant / enseignant */}
-          <div className="flex gap-2 p-1 bg-zinc-100 dark:bg-[color-mix(in_srgb,var(--app-elevated)_78%,white)] rounded-xl border border-transparent dark:border-[var(--app-border)]">
-            {['student', 'teacher'].map((type) => (
-              <button
-                key={type}
-                type="button"
-                className={cn(
-                  'flex-1 flex items-center justify-center gap-2 h-9 rounded-lg text-sm font-medium transition-colors',
-                  flow.profileType === type
-                    ? 'bg-white dark:bg-[var(--app-elevated)] text-secondary-700 dark:text-secondary-200 shadow-sm'
-                    : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200'
-                )}
-                onClick={() => flow.switchProfileType(type)}
-              >
-                {type === 'student' ? <GraduationCap size={16} /> : <User size={16} />}
-                {type === 'student' ? 'Je suis Étudiant' : 'Je suis Enseignant'}
-              </button>
-            ))}
-          </div>
+          <p className="rounded-lg border border-[var(--app-border)] bg-zinc-50 px-4 py-3 text-[13px] leading-relaxed text-zinc-600 dark:bg-white/5 dark:text-zinc-300">
+            <span className="font-medium text-zinc-800 dark:text-zinc-100">Vous êtes enseignant ?</span> Rien à activer : votre compte
+            est créé par la direction et vos identifiants vous arrivent par e-mail. Connectez-vous directement avec eux.
+          </p>
 
           <Stepper steps={STEPS_LABELS} currentStep={flow.step} completedSteps={flow.completedSteps} />
 

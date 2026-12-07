@@ -1,11 +1,15 @@
+import { matriculeError } from '@/shared/lib/matricule'
+
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 const OTP_REGEX = /^\d{6}$/
 
 export function validateMatricule(value) {
-  const trimmed = String(value ?? '').trim()
-  if (!trimmed) return 'Le matricule est requis.'
-  if (trimmed.length < 6 ) return 'Le matricule doit contenir au moins 6 caracteres.'
-  return ''
+  return matriculeError(value)
+}
+
+/** Connexion : seul le caractère obligatoire compte (les règles de complexité s'appliquent à la création). */
+export function validateLoginPassword(value) {
+  return String(value ?? '') ? '' : 'Le mot de passe est requis.'
 }
 
 export function validateDepartmentId(value) {

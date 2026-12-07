@@ -8,6 +8,7 @@ import { apiErrorMessage } from '@/features/curriculum/api/curriculaApi'
 import { createStudent } from '@/features/referential/api/referentialApi'
 import { fetchStudentsList } from '@/features/teacher/students/api/studentsApi'
 import { cn } from '@/shared/lib/cn'
+import { matriculeError } from '@/shared/lib/matricule'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { Button } from '@/shared/ui/Button'
 import { Dialog } from '@/shared/ui/Dialog'
@@ -28,9 +29,14 @@ function StudentDialog({ open, onClose, program, levels, onCreated }) {
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.value }))
   const submit = async (e) => {
     e.preventDefault()
+    const matError = matriculeError(form.matricule)
+    if (matError) {
+      dispatchToast({ type: 'error', message: matError })
+      return
+    }
     setBusy(true)
     try {
-      const body = { ...form, level: Number(form.level) }
+      const body = { ...form, matricule: form.matricule.trim(), level: Number(form.level) }
       if (!body.birth_date) delete body.birth_date
       const saved = await createStudent(body)
       dispatchToast({ type: 'success', message: `${saved.first_name} ${saved.last_name} ajouté·e à ${program.code}.` })

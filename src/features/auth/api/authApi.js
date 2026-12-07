@@ -86,17 +86,3 @@ export async function studentActivate(payload) {
   return data
 }
 
-export async function teacherLookup(payload) {
-  const { data } = await apiClient.post(endpoints.auth.teacherActivationLookup, payload)
-  return data
-}
-
-export async function teacherRequestOtp(payload) {
-  const { data } = await apiClient.post(endpoints.auth.teacherActivationRequestOtp, payload)
-  return data
-}
-
-export async function teacherActivate(payload) {
-  const { data } = await apiClient.post(endpoints.auth.teacherActivationActivate, payload)
-  return data
-}

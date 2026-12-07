@@ -68,7 +68,20 @@ export async function postTeacher(body, config = {}) {
 }
 
 /**
- * Crée le compte d'une fiche sans compte et lui envoie ses identifiants (mot de passe provisoire).
+ * Désactive (``active: false``) ou réactive le compte d'un enseignant. Renvoie la fiche détaillée.
+ * @param {number} id
+ * @param {boolean} active
+ */
+export async function setTeacherAccountActive(id, active, config = {}) {
+  const { data } = await apiClient.post(endpoints.teachers.accountStatus(id), { active }, {
+    skipErrorToast: true,
+    ...config,
+  })
+  return data
+}
+
+/**
+ * Envoie ses identifiants (mot de passe provisoire) à un enseignant qui ne s'est jamais connecté.
  * @param {number} id
  * @param {'email' | 'sms'} channel
  */

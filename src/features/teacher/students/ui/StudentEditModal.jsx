@@ -5,6 +5,7 @@ import { fetchCohorts, fetchDepartments, fetchLevels } from '@/features/academic
 import { patchStudentDetail } from '@/features/teacher/students/api/studentsApi'
 import { apiDateToIsoField } from '@/shared/lib/datesFr'
 import { cn } from '@/shared/lib/cn'
+import { matriculeError } from '@/shared/lib/matricule'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { Button } from '@/shared/ui/Button'
 import { DateInputFr } from '@/shared/ui/DateInputFr'
@@ -183,6 +184,11 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!student?.id) return
+    const matError = form.matricule.trim() !== student.matricule ? matriculeError(form.matricule) : ''
+    if (matError) {
+      setFieldErrors({ matricule: matError })
+      return
+    }
     setSubmitting(true)
     setFormError('')
     setFieldErrors({})

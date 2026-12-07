@@ -6,6 +6,7 @@ import { CredentialsChoice, CredentialsSent } from '@/features/teacher/faculty/u
 import { sendButtonLabel, useSendCredentials } from '@/features/teacher/faculty/ui/useSendCredentials'
 import { MandatesHint } from '@/features/teacher/faculty/ui/TeacherMandates'
 import { cn } from '@/shared/lib/cn'
+import { MATRICULE_HINT, matriculeError } from '@/shared/lib/matricule'
 import { Button } from '@/shared/ui/Button'
 import { Checkbox } from '@/shared/ui/Checkbox'
 import { DateInputFr } from '@/shared/ui/DateInputFr'
@@ -95,6 +96,11 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
 
   async function submit(e) {
     e.preventDefault()
+    const matError = matriculeError(form.matricule)
+    if (matError) {
+      setErrors({ matricule: matError })
+      return
+    }
     setSaving(true)
     setError('')
     setErrors({})
@@ -186,7 +192,7 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
       <form id="teacher-create-form" onSubmit={submit} noValidate className="flex flex-col gap-6">
         <Section title="Identité et contact">
           <div className="grid gap-4 sm:grid-cols-2">
-            <Field label="Matricule" error={errors.matricule}>
+            <Field label="Matricule" error={errors.matricule} hint={errors.matricule ? undefined : MATRICULE_HINT}>
               <Input value={form.matricule} onChange={(e) => set('matricule')(e.target.value)} className={cn('font-mono', err('matricule'))} autoComplete="off" data-autofocus="" />
             </Field>
             <Field label="E-mail professionnel" error={errors.email}>

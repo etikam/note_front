@@ -1,18 +1,20 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Award, BookOpen, Camera, GraduationCap, KeyRound, Layers, Pencil, Send, ShieldCheck, Trash2 } from 'lucide-react'
+import { Award, BookOpen, Camera, GraduationCap, KeyRound, Layers, Pencil, Send, ShieldCheck, Trash2, UserCheck, UserX } from 'lucide-react'
 
 import { useAccess } from '@/features/access/model/useAccess'
+import { useAuth } from '@/features/auth/model/AuthContext'
 import { ResetPasswordDialog } from '@/features/auth/ui/ResetPasswordDialog'
 import { SendCredentialsDialog } from '@/features/teacher/faculty/ui/SendCredentials'
-import { deleteTeacherPhoto, fetchTeacherDetail, patchTeacherPhoto } from '@/features/teacher/faculty/api/teachersApi'
-import { TEACHER_STATUS } from '@/features/teacher/faculty/facultyList.constants'
+import { deleteTeacherPhoto, fetchTeacherDetail, patchTeacherPhoto, setTeacherAccountActive } from '@/features/teacher/faculty/api/teachersApi'
+import { TEACHER_STATUS, accountStateOf } from '@/features/teacher/faculty/facultyList.constants'
 import { MandatesHint, TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
 import { TeacherEditModal } from '@/features/teacher/faculty/ui/TeacherEditModal'
 import { useAcademicYear } from '@/features/academicYear/model/AcademicYearContext'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
+import { ConfirmModal } from '@/shared/ui/ConfirmModal'
 import { DataTable } from '@/shared/ui/DataTable'
 import { EmptyState } from '@/shared/ui/EmptyState'
 import { PageHeader } from '@/shared/ui/PageHeader'
@@ -46,6 +48,9 @@ export function TeacherFacultyDetailPage() {
   const canEdit = access.canGlobal('teachers.provision')
   const canAssign = access.canManage('courses.assign')
   const canResetPassword = access.can('accounts.reset_password')
+  const canToggleAccount = access.can('accounts.deactivate')
+  const { user: me } = useAuth()
+  const [toggleOpen, setToggleOpen] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
   const [credentialsOpen, setCredentialsOpen] = useState(false)
   const { academicYearLabel } = useAcademicYear()
@@ -194,7 +199,7 @@ export function TeacherFacultyDetailPage() {
           <>
             {status ? <StatusPill tone={status.tone}>{status.label}</StatusPill> : null}
             <span className="font-mono text-[12px] text-[var(--app-muted)]">{d.matricule}</span>
-            <span className="text-[12px] text-[var(--app-muted)]">{d.is_activated ? 'Compte activé' : 'Compte non activé'}</span>
+            <StatusPill tone={accountStateOf(d).tone} dot={false}>{accountStateOf(d).label}</StatusPill>
           </>
         }
         actions={
@@ -204,9 +209,15 @@ export function TeacherFacultyDetailPage() {
                 <BookOpen size={15} aria-hidden /> Affectations
               </Button>
             ) : null}
-            {canEdit && !d.is_activated ? (
+            {canEdit && d.can_send_credentials ? (
               <Button variant="ghost" onClick={() => setCredentialsOpen(true)}>
-                <Send size={15} aria-hidden /> Envoyer les identifiants
+                <Send size={15} aria-hidden /> {d.account_state === 'invited' ? 'Renvoyer les identifiants' : 'Envoyer les identifiants'}
+              </Button>
+            ) : null}
+            {canToggleAccount && d.matricule !== me?.matricule ? (
+              <Button variant="ghost" onClick={() => setToggleOpen(true)}>
+                {d.account_state === 'disabled' ? <UserCheck size={15} aria-hidden /> : <UserX size={15} aria-hidden />}{' '}
+                {d.account_state === 'disabled' ? 'Réactiver' : 'Désactiver'}
               </Button>
             ) : null}
             {canResetPassword ? (
@@ -221,6 +232,28 @@ export function TeacherFacultyDetailPage() {
             ) : null}
           </>
         }
+      />
+      <ConfirmModal
+        open={toggleOpen}
+        onClose={() => setToggleOpen(false)}
+        variant={d.account_state === 'disabled' ? 'primary' : 'danger'}
+        title={d.account_state === 'disabled' ? 'Réactiver le compte ?' : 'Désactiver le compte ?'}
+        message={
+          d.account_state === 'disabled'
+            ? `${d.first_name} ${d.last_name} pourra de nouveau se connecter avec son mot de passe actuel.`
+            : `${d.first_name} ${d.last_name} ne pourra plus se connecter, et sa session en cours sera coupée. Sa fiche, ses cours et ses notes sont conservés ; vous pourrez le réactiver à tout moment.`
+        }
+        confirmLabel={d.account_state === 'disabled' ? 'Réactiver' : 'Désactiver'}
+        onConfirm={async () => {
+          const disabling = d.account_state !== 'disabled'
+          try {
+            const updated = await setTeacherAccountActive(d.id, !disabling)
+            setDetail(updated)
+            dispatchToast({ type: 'success', message: disabling ? 'Compte désactivé.' : 'Compte réactivé.' })
+          } catch (err) {
+            dispatchToast({ type: 'error', message: err?.message ?? 'Action impossible.' })
+          }
+        }}
       />
       <SendCredentialsDialog
         open={credentialsOpen}

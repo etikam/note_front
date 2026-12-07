@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight, Mail } from 'lucide-react'
 
-import { TEACHER_STATUS } from '@/features/teacher/faculty/facultyList.constants'
+import { TEACHER_STATUS, accountStateOf } from '@/features/teacher/faculty/facultyList.constants'
 import { TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
 import { Avatar } from '@/shared/ui/Avatar'
 import { Button } from '@/shared/ui/Button'
@@ -52,8 +52,8 @@ export function TeacherPreviewDrawer({ teacher, onClose }) {
             <Avatar name={`${t.first_name} ${t.last_name}`} src={t.photo_url} size="lg" />
             <div className="flex flex-wrap gap-1.5">
               {status ? <StatusPill tone={status.tone}>{status.label}</StatusPill> : null}
-              <StatusPill tone={t.is_active ? 'success' : 'neutral'} dot={false}>
-                {t.is_active ? 'Compte activé' : 'Compte non activé'}
+              <StatusPill tone={accountStateOf(t).tone} dot={false}>
+                {accountStateOf(t).label}
               </StatusPill>
             </div>
           </div>

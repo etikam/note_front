@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { Lock, LogIn, User, Eye, EyeOff } from 'lucide-react'
 
 import { login } from '@/features/auth/api/authApi'
-import { validateMatricule, validatePassword } from '@/features/auth/lib/validation'
+import { validateLoginPassword, validateMatricule } from '@/features/auth/lib/validation'
 import { useAuth } from '@/features/auth/model/AuthContext'
 import { homePathFor as getRoleHomePath } from '@/features/access/model/access'
 import { authInputUnderline } from '@/features/auth/ui/authInputClasses'
@@ -17,11 +17,12 @@ export function LoginForm() {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [isSubmitting, setIsSubmitting] = useState(false)
+  const [forgotOpen, setForgotOpen] = useState(false)
 
   const fieldErrors = useMemo(
     () => ({
       matricule: validateMatricule(form.matricule),
-      password: validatePassword(form.password),
+      password: validateLoginPassword(form.password),
     }),
     [form.matricule, form.password]
   )
@@ -131,7 +132,12 @@ export function LoginForm() {
       </form>
 
       <div className="flex items-center justify-between text-xs">
-        <button type="button" className="text-zinc-500 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors">
+        <button
+          type="button"
+          aria-expanded={forgotOpen}
+          onClick={() => setForgotOpen((v) => !v)}
+          className="text-zinc-500 dark:text-zinc-400 hover:text-brand-600 dark:hover:text-brand-400 transition-colors"
+        >
           Mot de passe oublié ?
         </button>
         <button
@@ -139,9 +145,15 @@ export function LoginForm() {
           className="text-brand-600 hover:text-brand-700 dark:text-brand-400 dark:hover:text-brand-300 font-medium transition-colors"
           onClick={() => navigate('/auth/activate')}
         >
-          Activer mon compte
+          Activer mon compte étudiant
         </button>
       </div>
+      {forgotOpen ? (
+        <p className="rounded-lg bg-zinc-50 px-3 py-2.5 text-[12.5px] leading-relaxed text-zinc-600 dark:bg-white/5 dark:text-zinc-300" role="status">
+          Adressez-vous à la direction du Centre Informatique : elle réinitialise votre mot de passe et vous en envoie un
+          nouveau par e-mail. Vous le changerez ensuite dans « Mon profil ».
+        </p>
+      ) : null}
     </div>
   )
 }

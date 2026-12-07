@@ -14,3 +14,16 @@ export const TEACHER_STATUS = {
   suspended: { label: 'Suspendu', tone: 'danger', statKey: 'suspended' },
   on_leave: { label: 'En congé', tone: 'warning', statKey: 'on_leave' },
 }
+
+/** État du compte (API ``account_state``) : les comptes sont actifs dès la création de la fiche. */
+export const ACCOUNT_STATE = {
+  credentials_pending: { label: 'Identifiants à envoyer', short: 'À envoyer', tone: 'warning' },
+  invited: { label: 'Identifiants envoyés', short: 'Envoyés', tone: 'neutral' },
+  active: { label: 'Compte actif', short: 'Actif', tone: 'success' },
+  disabled: { label: 'Compte désactivé', short: 'Désactivé', tone: 'danger' },
+  none: { label: 'Sans compte', short: 'Sans compte', tone: 'neutral' },
+}
+
+export function accountStateOf(teacher) {
+  return ACCOUNT_STATE[teacher?.account_state] ?? ACCOUNT_STATE.none
+}

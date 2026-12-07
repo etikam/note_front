@@ -1,13 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 
-import {
-  studentActivate,
-  studentLookup,
-  studentRequestOtp,
-  teacherActivate,
-  teacherLookup,
-  teacherRequestOtp,
-} from '@/features/auth/api/authApi'
+import { studentActivate, studentLookup, studentRequestOtp } from '@/features/auth/api/authApi'
 import {
   validateDepartmentId,
   validateEmail,
@@ -18,7 +11,11 @@ import {
 } from '@/features/auth/lib/validation'
 import { useOtpResendTimer } from '@/features/auth/hooks/useOtpResendTimer'
 
-const PROFILE_TYPE = { STUDENT: 'student', TEACHER: 'teacher' }
+/**
+ * Activation du compte étudiant (matricule + département → code par e-mail → mot de passe).
+ * Les enseignants n'activent rien : leur compte est créé actif et leurs identifiants leur sont envoyés.
+ */
+const PROFILE_TYPE = 'student'
 const STEP = { LOOKUP: 1, OTP: 2, ACTIVATE: 3 }
 
 const INITIAL_FORM = {
@@ -31,7 +28,6 @@ const INITIAL_FORM = {
 }
 
 export function useActivationFlow() {
-  const [profileType, setProfileType] = useState(PROFILE_TYPE.STUDENT)
   const [step, setStep] = useState(STEP.LOOKUP)
   const [formData, setFormData] = useState(INITIAL_FORM)
   const [profile, setProfile] = useState(null)
@@ -40,8 +36,6 @@ export function useActivationFlow() {
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSuccess, setIsSuccess] = useState(false)
   const otpTimer = useOtpResendTimer(45)
-
-  const isStudent = profileType === PROFILE_TYPE.STUDENT
 
   function clearFeedback() {
     setError('')
@@ -64,139 +58,96 @@ export function useActivationFlow() {
     return set
   }, [step, isSuccess])
 
-  function switchProfileType(type) {
-    if (type === profileType) return
-    setProfileType(type)
-    setStep(STEP.LOOKUP)
-    setFormData(INITIAL_FORM)
-    setProfile(null)
-    clearFeedback()
-    setIsSuccess(false)
-  }
+  const otpPayload = useCallback(
+    () => ({
+      matricule: formData.matricule.trim(),
+      department_id: Number.parseInt(formData.department_id, 10),
+      email: formData.email.trim(),
+    }),
+    [formData.matricule, formData.department_id, formData.email],
+  )
 
   const submitLookup = useCallback(async () => {
     clearFeedback()
     const matriculeErr = validateMatricule(formData.matricule)
     if (matriculeErr) { setError(matriculeErr); return }
-
-    if (isStudent) {
-      const deptErr = validateDepartmentId(formData.department_id)
-      if (deptErr) { setError(deptErr); return }
-    }
+    const deptErr = validateDepartmentId(formData.department_id)
+    if (deptErr) { setError(deptErr); return }
 
     setIsSubmitting(true)
     try {
-      const lookupFn = isStudent ? studentLookup : teacherLookup
-      const payload = isStudent
-        ? { matricule: formData.matricule.trim(), department_id: Number.parseInt(formData.department_id, 10) }
-        : { matricule: formData.matricule.trim() }
-
-      const data = await lookupFn(payload)
+      const data = await studentLookup({
+        matricule: formData.matricule.trim(),
+        department_id: Number.parseInt(formData.department_id, 10),
+      })
       setProfile(data)
       setStep(STEP.OTP)
-      setMessage('Profil identifie avec succes.')
+      setMessage('Profil identifié.')
     } catch (httpError) {
       setError(httpError.message || 'Profil introuvable.')
     } finally {
       setIsSubmitting(false)
     }
-  }, [formData.matricule, formData.department_id, isStudent])
+  }, [formData.matricule, formData.department_id])
 
   const submitOtp = useCallback(async () => {
     clearFeedback()
-
-    if (isStudent) {
-      const emailErr = validateEmail(formData.email)
-      if (emailErr) { setError(emailErr); return }
-    }
+    const emailErr = validateEmail(formData.email)
+    if (emailErr) { setError(emailErr); return }
 
     setIsSubmitting(true)
     try {
-      const requestFn = isStudent ? studentRequestOtp : teacherRequestOtp
-      const payload = isStudent
-        ? {
-            matricule: formData.matricule.trim(),
-            department_id: Number.parseInt(formData.department_id, 10),
-            email: formData.email.trim(),
-          }
-        : { matricule: formData.matricule.trim() }
-
-      await requestFn(payload)
+      await studentRequestOtp(otpPayload())
       setStep(STEP.ACTIVATE)
-      setMessage('Code OTP envoye. Verifiez votre boite mail.')
+      setMessage('Code envoyé. Vérifiez votre boîte mail.')
       otpTimer.start()
     } catch (httpError) {
-      setError(httpError.message || 'Impossible d\'envoyer le code OTP.')
+      setError(httpError.message || 'Impossible d’envoyer le code.')
     } finally {
       setIsSubmitting(false)
     }
-  }, [formData.matricule, formData.email, isStudent, otpTimer])
+  }, [formData.email, otpPayload, otpTimer])
 
   const resendOtp = useCallback(async () => {
     if (!otpTimer.canResend) return
     clearFeedback()
     setIsSubmitting(true)
     try {
-      const requestFn = isStudent ? studentRequestOtp : teacherRequestOtp
-      const payload = isStudent
-        ? {
-            matricule: formData.matricule.trim(),
-            department_id: Number.parseInt(formData.department_id, 10),
-            email: formData.email.trim(),
-          }
-        : { matricule: formData.matricule.trim() }
-
-      await requestFn(payload)
-      setMessage('Nouveau code OTP envoye.')
+      await studentRequestOtp(otpPayload())
+      setMessage('Nouveau code envoyé.')
       otpTimer.start()
     } catch (httpError) {
-      setError(httpError.message || 'Echec du renvoi.')
+      setError(httpError.message || 'Échec du renvoi.')
     } finally {
       setIsSubmitting(false)
     }
-  }, [formData.matricule, formData.email, isStudent, otpTimer])
+  }, [otpPayload, otpTimer])
 
   const submitActivation = useCallback(async () => {
     clearFeedback()
     const otpErr = validateOtp(formData.otp)
     const pwdErr = validatePassword(formData.password)
-    const matchErr = isStudent
-      ? validatePasswordMatch(formData.password, formData.password_confirm)
-      : ''
+    const matchErr = validatePasswordMatch(formData.password, formData.password_confirm)
     if (otpErr) { setError(otpErr); return }
     if (pwdErr) { setError(pwdErr); return }
     if (matchErr) { setError(matchErr); return }
 
     setIsSubmitting(true)
     try {
-      const activateFn = isStudent ? studentActivate : teacherActivate
-      const payload = isStudent
-        ? {
-            matricule: formData.matricule.trim(),
-            otp: formData.otp,
-            password: formData.password,
-            password_confirm: formData.password_confirm,
-          }
-        : {
-            matricule: formData.matricule.trim(),
-            otp: formData.otp,
-            password: formData.password,
-          }
-      const data = await activateFn(payload)
-      setMessage(data.detail || 'Compte active avec succes !')
+      const data = await studentActivate({
+        matricule: formData.matricule.trim(),
+        otp: formData.otp,
+        password: formData.password,
+        password_confirm: formData.password_confirm,
+      })
+      setMessage(data.detail || 'Compte activé !')
       setIsSuccess(true)
     } catch (httpError) {
-      setError(httpError.message || 'Echec de l\'activation.')
+      setError(httpError.message || 'Échec de l’activation.')
     } finally {
       setIsSubmitting(false)
     }
-  }, [
-    formData.matricule,
-    formData.otp,
-    formData.password,
-    formData.password_confirm,
-    isStudent,
-  ])
+  }, [formData.matricule, formData.otp, formData.password, formData.password_confirm])
 
   function goBack() {
     clearFeedback()
@@ -213,7 +164,7 @@ export function useActivationFlow() {
   }
 
   return {
-    profileType,
+    profileType: PROFILE_TYPE,
     step,
     formData,
     profile,
@@ -221,11 +172,10 @@ export function useActivationFlow() {
     message,
     isSubmitting,
     isSuccess,
-    isStudent,
+    isStudent: true,
     completedSteps,
     otpTimer,
 
-    switchProfileType,
     updateField,
     submitLookup,
     submitOtp,

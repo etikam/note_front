@@ -5,6 +5,7 @@ import { fetchTeacherGrades, patchTeacher } from '@/features/teacher/faculty/api
 import { MandatesHint, TeacherMandates } from '@/features/teacher/faculty/ui/TeacherMandates'
 import { apiDateToIsoField } from '@/shared/lib/datesFr'
 import { cn } from '@/shared/lib/cn'
+import { matriculeError } from '@/shared/lib/matricule'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { Button } from '@/shared/ui/Button'
 import { DateInputFr } from '@/shared/ui/DateInputFr'
@@ -152,6 +153,11 @@ export function TeacherEditModal({ open, onClose, teacher, onSaved }) {
   async function handleSubmit(e) {
     e.preventDefault()
     if (!teacher?.id) return
+    const matError = form.matricule.trim() !== teacher.matricule ? matriculeError(form.matricule) : ''
+    if (matError) {
+      setFieldErrors({ matricule: matError })
+      return
+    }
     setSubmitting(true)
     setFormError('')
     setFieldErrors({})

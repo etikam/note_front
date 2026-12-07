@@ -52,8 +52,8 @@ export function CredentialsChoice({ teacher, state }) {
           Envoyer ses identifiants de connexion à {teacher?.first_name} {teacher?.last_name} ?
         </p>
         <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--app-muted)]">
-          Un compte est créé avec un mot de passe provisoire, envoyé directement à l’enseignant dans un e-mail à
-          son nom. Vous ne verrez pas ce mot de passe ; il le changera à sa première connexion.
+          Son compte est déjà actif. Un mot de passe provisoire est généré et envoyé directement à l’enseignant,
+          dans un e-mail à son nom. Vous ne le verrez pas ; il le changera à sa première connexion.
         </p>
       </div>
       <div className="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Canal d’envoi">
