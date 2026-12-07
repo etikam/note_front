@@ -32,7 +32,7 @@ export function setupPwa() {
   addHeadTag('meta', { name: 'theme-color', content: '#4f46e5' })
   addHeadTag('meta', { name: 'apple-mobile-web-app-capable', content: 'yes' })
   addHeadTag('meta', { name: 'mobile-web-app-capable', content: 'yes' })
-  addHeadTag('meta', { name: 'apple-mobile-web-app-title', content: 'Notes CI' })
+  addHeadTag('meta', { name: 'apple-mobile-web-app-title', content: 'Centre Informatique' })
   addHeadTag('meta', { name: 'apple-mobile-web-app-status-bar-style', content: 'default' })
 
   window.addEventListener('beforeinstallprompt', (event) => {

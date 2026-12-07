@@ -20,7 +20,7 @@ function IosSteps() {
   const steps = [
     { icon: Share, text: <>Touchez <strong>Partager</strong> dans la barre du navigateur.</> },
     { icon: PlusSquare, text: <>Choisissez <strong>Sur l’écran d’accueil</strong>.</> },
-    { icon: null, text: <>Touchez <strong>Ajouter</strong> : l’icône Notes CI apparaît sur votre écran.</> },
+    { icon: null, text: <>Touchez <strong>Ajouter</strong> : l’icône Centre Informatique apparaît sur votre écran.</> },
   ]
   return (
     <ol className="mt-4 space-y-2.5">
@@ -94,7 +94,7 @@ export function InstallAppPrompt({ isStudent = false }) {
   async function onInstall() {
     const outcome = await install()
     if (outcome === 'accepted') {
-      dispatchToast({ type: 'success', message: 'Notes CI est installée : retrouvez-la sur votre écran d’accueil.' })
+      dispatchToast({ type: 'success', message: 'L’application Centre Informatique est installée : retrouvez-la sur votre écran d’accueil.' })
       setOpen(false)
     } else {
       later()
@@ -119,7 +119,7 @@ export function InstallAppPrompt({ isStudent = false }) {
           <img src="/icons/icon-192.png" alt="" width={48} height={48} className="size-12 shrink-0 rounded-xl" />
           <div className="min-w-0 flex-1 pt-0.5">
             <h2 id={titleId} className="font-heading text-[15.5px] font-semibold leading-tight text-[var(--app-fg)]">
-              Installez l’application Notes CI
+              Installez l’application Centre Informatique
             </h2>
             <p className="mt-1 text-[13px] leading-snug text-[var(--app-muted)]">
               {isStudent

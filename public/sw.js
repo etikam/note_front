@@ -1,5 +1,5 @@
 /*
- * Service worker de Notes CI (application installable).
+ * Service worker de l’application Centre Informatique (application installable).
  *
  * - Pages : réseau d'abord ; sans réseau, dernière version connue de l'application, sinon la page hors ligne.
  * - Fichiers /assets/* (noms versionnés par Vite, donc immuables) : cache d'abord.
@@ -7,7 +7,7 @@
  *
  * Changer VERSION invalide les caches à la prochaine visite.
  */
-const VERSION = 'v2'
+const VERSION = 'v3'
 const SHELL_CACHE = `notes-ci-shell-${VERSION}`
 const ASSET_CACHE = `notes-ci-assets-${VERSION}`
 const OFFLINE_URL = '/offline.html'
