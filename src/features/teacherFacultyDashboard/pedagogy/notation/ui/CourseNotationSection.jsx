@@ -48,7 +48,6 @@ export function CourseNotationSection({
   onRosterReload,
 }) {
   const [q, setQ] = useState('')
-  const [rowSaving, setRowSaving] = useState(null)
   const [importBusy, setImportBusy] = useState(false)
   const [importWizard, setImportWizard] = useState(
     /** @type {{ data: Record<string, unknown>, fileName: string } | null} */ (null),
@@ -169,8 +168,6 @@ export function CourseNotationSection({
           rows={filtered}
           editable={canEditGrades}
           grading={grading}
-          rowSaving={rowSaving}
-          setRowSaving={setRowSaving}
           onGradeSaved={onGradeSaved}
         />
       )}
