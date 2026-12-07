@@ -41,7 +41,7 @@ function FeedSection({ icon: Icon, title, subtitle, count, children, emptyMessag
           <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-700 dark:text-brand-200">
             <Icon size={17} strokeWidth={2} aria-hidden />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="text-sm font-semibold text-[var(--app-fg)]">{title}</h2>
             <p className="text-xs text-[var(--app-muted)]">{subtitle}</p>
           </div>
@@ -76,9 +76,9 @@ function FeedRow({ item }) {
             <Badge tone={badgeTone} className="text-[10px] uppercase tracking-wide">
               {SEVERITY_LABEL[severity] ?? 'Info'}
             </Badge>
-            <p className="text-sm font-semibold text-[var(--app-fg)]">{item.title}</p>
+            <p className="min-w-0 text-sm font-semibold text-[var(--app-fg)] [overflow-wrap:anywhere]">{item.title}</p>
           </div>
-          <p className="text-sm leading-relaxed text-[var(--app-muted)]">{item.message}</p>
+          <p className="text-sm leading-relaxed text-[var(--app-muted)] [overflow-wrap:anywhere]">{item.message}</p>
         </div>
         {item.action_href && item.action_label ? (
           <Button asChild variant="ghost" size="sm" className="min-h-[40px] w-fit shrink-0 px-0">
@@ -99,7 +99,7 @@ export function StudentDashboardFeed({ alerts = [], notifications = [], loading 
     return (
       <div
         className={cn(
-          'flex min-h-[11rem] items-center justify-center rounded-2xl border border-[var(--app-border)] py-12 md:col-span-2',
+          'flex min-h-[11rem] items-center justify-center rounded-2xl border border-[var(--app-border)] py-12',
           className,
         )}
       >
@@ -110,7 +110,7 @@ export function StudentDashboardFeed({ alerts = [], notifications = [], loading 
 
   return (
     <section
-      className={cn('grid grid-cols-1 gap-4 md:grid-cols-2 md:items-stretch', className)}
+      className={cn('grid grid-cols-1 gap-4 xl:grid-cols-2 xl:items-stretch', className)}
       aria-label="Notifications et alertes"
     >
       <FeedSection

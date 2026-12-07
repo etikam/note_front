@@ -20,7 +20,7 @@ export function StudentDashboardPage() {
   const academicContext = stats?.academic_context
 
   return (
-    <div className="flex flex-col gap-6 pb-20 md:gap-8 md:pb-6">
+    <div className="flex flex-col gap-6 lg:gap-8">
       <StudentPageHeader
         title={me ? `${me.first_name} ${me.last_name}` : 'Accueil'}
         description={

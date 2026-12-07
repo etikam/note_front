@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Plus } from 'lucide-react'
+import { Plus, X } from 'lucide-react'
 
 import { postStudentEnrollment } from '@/features/student/api/studentApi'
 import { useEnrollmentCandidates, useStudentCourses } from '@/features/student/hooks/useStudentResources'
@@ -50,7 +50,7 @@ export function StudentEnrollmentsPage() {
   }, [drawerOpen])
 
   return (
-    <div className="flex flex-col gap-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6">
       <StudentPageHeader
         title="Inscriptions"
         description="Suivez vos demandes et inscrivez-vous aux cours ouverts."
@@ -75,16 +75,16 @@ export function StudentEnrollmentsPage() {
               <h2 className="mb-3 text-sm font-bold uppercase tracking-wide text-[var(--app-muted)]">
                 {ENROLLMENT_STATUS_UI[status]?.label ?? status}
               </h2>
-              <ul className="space-y-2">
+              <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-2">
                 {list.map((row) => {
                   const ui = ENROLLMENT_STATUS_UI[row.status] ?? ENROLLMENT_STATUS_UI.pending
                   return (
                     <li
                       key={row.id}
-                      className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-3"
+                      className="flex min-w-0 flex-wrap items-center justify-between gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-3"
                     >
-                      <div>
-                        <p className="font-medium">{row.course_name}</p>
+                      <div className="min-w-0 flex-1">
+                        <p className="font-medium [overflow-wrap:anywhere]">{row.course_name}</p>
                         <p className="text-xs text-[var(--app-muted)]">{row.course_code}</p>
                       </div>
                       <span className={cn(STUDENT_BADGE, ui.className)}>{ui.label}</span>
@@ -100,15 +100,25 @@ export function StudentEnrollmentsPage() {
       {drawerOpen ? (
         <div className="fixed inset-0 z-[120] flex justify-end" role="dialog" aria-modal="true" aria-labelledby="enroll-drawer-title">
           <button type="button" className="absolute inset-0 bg-black/40" aria-label="Fermer" onClick={() => setDrawerOpen(false)} />
-          <div className="relative flex h-full w-full max-w-md flex-col bg-[var(--app-elevated)] shadow-xl">
+          <div className="relative flex h-full w-full max-w-md flex-col bg-[var(--app-elevated)] pb-[env(safe-area-inset-bottom)] shadow-xl">
             <div className="border-b border-[var(--app-border)] p-4">
-              <h2 id="enroll-drawer-title" className="font-heading text-lg font-semibold">
-                Demander une inscription
-              </h2>
+              <div className="flex items-center justify-between gap-3">
+                <h2 id="enroll-drawer-title" className="font-heading text-lg font-semibold">
+                  Demander une inscription
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Fermer"
+                  className="flex size-10 shrink-0 items-center justify-center rounded-lg text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]"
+                >
+                  <X size={18} aria-hidden />
+                </button>
+              </div>
               <input
                 type="search"
                 placeholder="Rechercher un cours…"
-                className="mt-3 w-full min-h-[44px] rounded-lg border border-[var(--app-border)] px-3 text-sm"
+                className="mt-3 min-h-[44px] w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 text-base sm:text-sm"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
@@ -122,7 +132,7 @@ export function StudentEnrollmentsPage() {
                 <ul className="space-y-2">
                   {candidates.map((c) => (
                     <li key={c.id} className="rounded-lg border border-[var(--app-border)] p-3">
-                      <p className="font-medium">{c.code} — {c.name}</p>
+                      <p className="font-medium [overflow-wrap:anywhere]">{c.code} — {c.name}</p>
                       <p className="text-xs text-[var(--app-muted)]">{c.academic_year}</p>
                       <Button
                         type="button"

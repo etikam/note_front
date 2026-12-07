@@ -18,10 +18,12 @@ import { Spinner } from '@/shared/ui/Spinner'
 const SIDEBAR_STORAGE_KEY = 'gestion_ci.sidebar.collapsed'
 const SECTIONS_STORAGE_KEY = 'gestion_ci.sidebar.folded-sections'
 const MOBILE_MAX_BREAKPOINT = 768
+/** Espace étudiant : navigation basse jusqu'à 1024 px (tablette portrait), barre latérale au-delà. */
+const STUDENT_MOBILE_MAX_BREAKPOINT = 1024
 const SIDEBAR_W = { expanded: 264, collapsed: 72 }
 
-function useIsDesktop() {
-  const query = `(min-width: ${MOBILE_MAX_BREAKPOINT}px)`
+function useIsDesktop(breakpoint = MOBILE_MAX_BREAKPOINT) {
+  const query = `(min-width: ${breakpoint}px)`
   const [isDesktop, setIsDesktop] = useState(() => (typeof window !== 'undefined' ? window.matchMedia(query).matches : true))
   useEffect(() => {
     const mq = window.matchMedia(query)
@@ -133,7 +135,7 @@ function NavSection({ section, collapsed, folded, onToggle, pathname, onNavigate
 function StudentBottomNav({ items }) {
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-[95] border-t border-[var(--app-border)] bg-[var(--app-elevated)]/95 backdrop-blur-md md:hidden"
+      className="fixed bottom-0 left-0 right-0 z-[95] border-t border-[var(--app-border)] bg-[var(--app-elevated)]/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden"
       aria-label="Navigation mobile étudiant"
     >
       <ul className="flex items-stretch justify-around px-1 py-1">
@@ -177,7 +179,8 @@ export function DashboardLayout() {
   const location = useLocation()
   const { academicYearLabel, academicYearId, isAcademicYearSwitching } = useAcademicYear()
 
-  const isDesktop = useIsDesktop()
+  const isStudent = user?.role === 'student'
+  const isDesktop = useIsDesktop(isStudent ? STUDENT_MOBILE_MAX_BREAKPOINT : MOBILE_MAX_BREAKPOINT)
   const isMobile = !isDesktop
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(
@@ -230,7 +233,6 @@ export function DashboardLayout() {
   }, [isMobile, mobileOpen])
 
   const closeMobile = useCallback(() => setMobileOpen(false), [])
-  const isStudent = user?.role === 'student'
   const effectiveCollapsed = isMobile ? false : collapsed
   const sidebarWidth = isMobile || !collapsed ? SIDEBAR_W.expanded : SIDEBAR_W.collapsed
   const identity = useMemo(() => identityOf(user), [user])
@@ -388,7 +390,10 @@ export function DashboardLayout() {
             <div className="flex min-w-0 flex-1 items-center gap-2">
               <button
                 type="button"
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--app-hover)] md:hidden"
+                className={cn(
+                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--app-hover)]',
+                  isStudent ? 'lg:hidden' : 'md:hidden',
+                )}
                 onClick={() => setMobileOpen((o) => !o)}
                 aria-expanded={mobileOpen}
                 aria-controls="dashboard-sidebar-nav"
@@ -416,7 +421,7 @@ export function DashboardLayout() {
           </div>
         </header>
 
-        <main className={cn('min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8', isAcademicYearSwitching && 'pointer-events-none', isStudent && 'pb-24 md:pb-6')}>
+        <main className={cn('min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8', isAcademicYearSwitching && 'pointer-events-none', isStudent && 'pb-[calc(6rem+env(safe-area-inset-bottom))] lg:pb-6')}>
           <div className="mx-auto w-full max-w-[1400px]">
             <Outlet key={isStudent ? 'student' : academicYearId ?? 'ay-none'} />
           </div>

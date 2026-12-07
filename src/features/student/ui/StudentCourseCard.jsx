@@ -8,12 +8,14 @@ export function StudentCourseCard({ enrollment }) {
   return (
     <Link
       to={`/student/courses/${enrollment.course_id}`}
-      className="block rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 shadow-sm transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+      className="block min-w-0 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-5 transition-shadow hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
     >
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-xs font-semibold text-[var(--app-muted)]">{enrollment.course_code}</p>
-          <h3 className="mt-1 font-heading text-lg font-semibold text-[var(--app-fg)]">{enrollment.course_name}</h3>
+          <h3 className="mt-1 font-heading text-base font-semibold text-[var(--app-fg)] [overflow-wrap:anywhere] sm:text-lg">
+            {enrollment.course_name}
+          </h3>
           <p className="mt-1 text-sm text-[var(--app-muted)]">
             {enrollment.teaching_unit_code} · S{enrollment.semester_number ?? '—'} · {enrollment.academic_year}
           </p>

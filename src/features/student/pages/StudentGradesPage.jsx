@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { useStudentGrades } from '@/features/student/hooks/useStudentResources'
 import { GRADE_STATUS_UI } from '@/features/student/student.constants'
 import { StudentEmptyState } from '@/features/student/ui/StudentEmptyState'
-import { StudentFilterChip, StudentFiltersBar } from '@/features/student/ui/StudentFiltersBar'
+import { StudentFilterChip, StudentFiltersBar, StudentFiltersDivider } from '@/features/student/ui/StudentFiltersBar'
 import { StudentGradeCard, StudentGradesTable } from '@/features/student/ui/StudentGradeCard'
 import { StudentPageHeader } from '@/features/student/ui/StudentPageHeader'
 import { Spinner } from '@/shared/ui/Spinner'
@@ -13,7 +13,7 @@ export function StudentGradesPage() {
   const [yearFilter, setYearFilter] = useState('all')
   const [statusFilter, setStatusFilter] = useState('all')
 
-  const rows = data?.results ?? []
+  const rows = useMemo(() => data?.results ?? [], [data])
   const years = useMemo(
     () => [...new Set(rows.map((r) => r.academic_year).filter(Boolean))].sort().reverse(),
     [rows],
@@ -26,7 +26,7 @@ export function StudentGradesPage() {
   })
 
   return (
-    <div className="flex flex-col gap-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6">
       <StudentPageHeader
         title="Mes notes"
         description="Vos notes par cours. Une note devient visible quand la fiche du cours a été validée et publiée."
@@ -41,8 +41,10 @@ export function StudentGradesPage() {
             {y}
           </StudentFilterChip>
         ))}
+        <StudentFiltersDivider />
+        {/* Un second clic sur un résultat retire le filtre. */}
         {Object.entries(GRADE_STATUS_UI).map(([s, ui]) => (
-          <StudentFilterChip key={s} active={statusFilter === s} onClick={() => setStatusFilter(s)}>
+          <StudentFilterChip key={s} active={statusFilter === s} onClick={() => setStatusFilter(statusFilter === s ? 'all' : s)}>
             {ui.label}
           </StudentFilterChip>
         ))}
@@ -56,7 +58,7 @@ export function StudentGradesPage() {
         <StudentEmptyState title="Aucune note" description="Vos notes apparaîtront ici dès qu'elles seront enregistrées pour l'un de vos cours." />
       ) : (
         <>
-          <div className="flex flex-col gap-4 lg:hidden">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,22rem),1fr))] gap-4 xl:hidden">
             {filtered.map((grade) => (
               <StudentGradeCard key={grade.id} grade={grade} />
             ))}

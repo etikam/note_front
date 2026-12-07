@@ -3,7 +3,8 @@ import { GraduationCap } from 'lucide-react'
 import { cn } from '@/shared/lib/cn'
 
 /**
- * Bandeau métriques académiques — scroll horizontal sur mobile, grille sur desktop.
+ * Bandeau métriques académiques : grille fluide (2 colonnes sur téléphone, jusqu'à 5 sur grand écran)
+ * qui suit la largeur réellement disponible, barre latérale comprise.
  */
 export function StudentMetricsScroll({ summary, academicContext, className }) {
   const gpa = summary?.average_gpa
@@ -60,21 +61,11 @@ export function StudentMetricsScroll({ summary, academicContext, className }) {
         <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--app-muted)]">Synthèse académique</h2>
       </div>
 
-      <div
-        className={cn(
-          'flex gap-3 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden',
-          'md:grid md:overflow-visible md:gap-3',
-          items.length <= 4 ? 'md:grid-cols-4' : 'md:grid-cols-5',
-        )}
-      >
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2.5 sm:gap-3">
         {items.map((item) => (
           <article
             key={item.id}
-            className={cn(
-              'shrink-0 w-[9.5rem] rounded-xl border border-brand-500/20 bg-gradient-to-br from-brand-600 to-brand-800 p-3 text-white shadow-sm',
-              'md:w-auto md:min-w-0',
-              item.compact && 'w-[11.5rem] md:w-auto',
-            )}
+            className="min-w-0 rounded-xl border border-brand-500/20 bg-gradient-to-br from-brand-600 to-brand-800 p-3 text-white shadow-sm"
           >
             <p className="text-[10px] font-semibold uppercase tracking-wide text-white/75">
               {item.label}
@@ -88,7 +79,7 @@ export function StudentMetricsScroll({ summary, academicContext, className }) {
               className={cn(
                 'mt-1.5 font-heading font-bold tabular-nums leading-tight',
                 item.emphasize ? 'text-2xl' : 'text-xl',
-                item.compact && 'text-sm font-semibold leading-snug',
+                item.compact && 'text-sm font-semibold leading-snug [overflow-wrap:anywhere]',
               )}
             >
               {item.value}

@@ -30,13 +30,13 @@ export function StudentPromotionPage() {
   const counts = data.enrollment_status_counts ?? {}
 
   return (
-    <div className="flex flex-col gap-6 pb-20 md:pb-6">
+    <div className="flex flex-col gap-6">
       <StudentPageHeader
         title="Ma promotion"
         description={data.cohorte_label || 'Effectif de votre cohorte (sans notes des pairs).'}
       />
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,13rem),1fr))] gap-3 sm:gap-4">
         <StudentKpiCard label="Effectif" value={data.headcount ?? 0} icon={Users} />
         <StudentKpiCard label="Inscriptions en attente" value={counts.pending ?? 0} icon={Users} />
         <StudentKpiCard label="Inscriptions approuvées" value={counts.approved ?? 0} icon={Users} />
@@ -53,8 +53,8 @@ export function StudentPromotionPage() {
         <h2 className="mb-3 font-heading text-lg font-semibold">Étudiants de la promotion</h2>
         <ul className="divide-y divide-[var(--app-border)] rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
           {(data.peers ?? []).map((peer) => (
-            <li key={peer.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 text-sm">
-              <span>
+            <li key={peer.id} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-3 text-sm">
+              <span className="min-w-0">
                 {peer.first_name} {peer.last_name}
                 <span className="ml-2 font-mono text-xs text-[var(--app-muted)]">{peer.matricule}</span>
               </span>

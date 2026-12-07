@@ -36,16 +36,16 @@ export function GradeNotesList({ grade, className, itemClassName = 'font-semibol
 
 export function StudentGradeCard({ grade }) {
   return (
-    <article className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-5">
+    <article className="min-w-0 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-5">
       <div className="flex flex-wrap items-start justify-between gap-2">
-        <div className="min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="font-mono text-xs font-semibold text-[var(--app-muted)]">{grade.course_code}</p>
-          <h3 className="mt-1 font-heading text-base font-semibold sm:text-lg">{grade.course_name}</h3>
+          <h3 className="mt-1 font-heading text-base font-semibold [overflow-wrap:anywhere] sm:text-lg">{grade.course_name}</h3>
           <p className="mt-1 text-xs text-[var(--app-muted)] sm:text-sm">
             {grade.academic_year} · S{grade.semester_number ?? '—'}
           </p>
         </div>
-        <div className="flex max-w-full flex-wrap justify-end gap-1">
+        <div className="flex max-w-full flex-wrap gap-1 sm:justify-end">
           {grade.published ? (
             <>
               <NotationGradeStatusBadge grade={grade} />
@@ -74,7 +74,7 @@ export function StudentGradeCard({ grade }) {
 
 export function StudentGradesTable({ grades }) {
   return (
-    <div className="hidden lg:block overflow-x-auto rounded-2xl border border-[var(--app-border)]">
+    <div className="hidden overflow-x-auto rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] xl:block">
       <table className="w-full min-w-[720px] text-sm">
         <thead className="bg-[var(--app-elevated)] text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
           <tr>
@@ -93,10 +93,10 @@ export function StudentGradesTable({ grades }) {
             return (
               <tr key={g.id} className="border-t border-[var(--app-border)]">
                 <td className="px-4 py-3">
-                  <span className="font-mono text-xs text-[var(--app-muted)]">{g.course_code}</span>
-                  <span className="ml-2 font-medium">{g.course_name}</span>
+                  <span className="block font-mono text-xs text-[var(--app-muted)]">{g.course_code}</span>
+                  <span className="font-medium">{g.course_name}</span>
                 </td>
-                <td className="px-4 py-3">{g.academic_year}</td>
+                <td className="whitespace-nowrap px-4 py-3">{g.academic_year}</td>
                 <td className="px-4 py-3 font-semibold tabular-nums">{g.published ? (g.average ?? '—') : '—'}</td>
                 <td className="px-4 py-3">
                   {g.published ? (
