@@ -3,7 +3,7 @@ import { ArrowLeft, Download } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 
 import { fetchCourseArchives, fetchCourseDetail } from '@/features/student/api/studentApi'
-import { useStudentGrades } from '@/features/student/hooks/useStudentResources'
+import { useStudentCourses, useStudentGrades } from '@/features/student/hooks/useStudentResources'
 import { ENROLLMENT_STATUS_UI, STUDENT_BADGE } from '@/features/student/student.constants'
 import { StudentEmptyState } from '@/features/student/ui/StudentEmptyState'
 import { GradeNotesList, PENDING_GRADE_HINT, PendingGradeBadge } from '@/features/student/ui/StudentGradeCard'
@@ -32,6 +32,12 @@ export function StudentCourseDetailPage() {
   const [error, setError] = useState(null)
 
   const { data: gradesData } = useStudentGrades({ page_size: 200 })
+  /** Le détail du cours ne porte pas l'inscription : elle vient de la liste des inscriptions de l'étudiant. */
+  const { data: enrollmentsData } = useStudentCourses({ page_size: 200 })
+  const myEnrollment = useMemo(
+    () => (enrollmentsData?.results ?? []).find((e) => String(e.course_id) === String(courseId)),
+    [enrollmentsData, courseId],
+  )
   const myGrade = useMemo(
     () => (gradesData?.results ?? []).find((g) => String(g.course_id) === String(courseId)),
     [gradesData, courseId],
@@ -76,8 +82,7 @@ export function StudentCourseDetailPage() {
     )
   }
 
-  const enrollmentStatus = course.enrollment_status ?? course.my_enrollment_status
-  const statusUi = ENROLLMENT_STATUS_UI[enrollmentStatus] ?? ENROLLMENT_STATUS_UI.pending
+  const statusUi = myEnrollment ? ENROLLMENT_STATUS_UI[myEnrollment.status] : null
 
   return (
     <div className="flex flex-col gap-6 pb-20 md:pb-6">
@@ -139,7 +144,11 @@ export function StudentCourseDetailPage() {
           </p>
           <p className="flex items-center gap-2">
             <span className="text-[var(--app-muted)]">Inscription :</span>
-            <span className={cn(STUDENT_BADGE, statusUi.className)}>{statusUi.label}</span>
+            {statusUi ? (
+              <span className={cn(STUDENT_BADGE, statusUi.className)}>{statusUi.label}</span>
+            ) : (
+              <span>{enrollmentsData ? 'Non inscrit' : '…'}</span>
+            )}
           </p>
         </section>
       ) : null}
