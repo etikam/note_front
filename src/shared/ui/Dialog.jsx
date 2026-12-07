@@ -33,11 +33,11 @@ export function Dialog({ open, onClose, title, description, icon: Icon, children
         aria-describedby={description ? descId : undefined}
         tabIndex={-1}
         className={cn(
-          'ds-pop-in flex max-h-[92vh] w-full flex-col overflow-hidden rounded-t-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-2xl outline-none sm:rounded-2xl',
+          'ds-pop-in flex max-h-[92vh] max-h-[92dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-2xl outline-none sm:rounded-2xl',
           SIZES[size] ?? SIZES.md,
         )}
       >
-        <header className="flex items-start gap-3 border-b border-[var(--app-border)] px-5 py-4">
+        <header className="flex items-start gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
           {Icon ? (
             <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
               <Icon size={18} aria-hidden />
@@ -63,9 +63,9 @@ export function Dialog({ open, onClose, title, description, icon: Icon, children
             <X size={17} aria-hidden />
           </button>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-4">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5">{children}</div>
         {footer ? (
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-5 py-3">
+          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
             {footer}
           </footer>
         ) : null}

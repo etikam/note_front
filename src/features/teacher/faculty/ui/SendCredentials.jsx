@@ -30,7 +30,7 @@ function ChannelCard({ selected, disabled, icon: Icon, title, detail, badge, onS
         <Icon size={17} aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-2 text-[13.5px] font-semibold text-zinc-900 dark:text-zinc-50">
+        <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13.5px] font-semibold text-zinc-900 dark:text-zinc-50">
           {title}
           {badge ? (
             <span className="rounded-full bg-zinc-100 px-2 py-0.5 text-[11px] font-medium text-zinc-600 dark:bg-white/10 dark:text-zinc-300">{badge}</span>
@@ -48,7 +48,7 @@ export function CredentialsChoice({ teacher, state }) {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <p className="text-[14px] font-semibold text-zinc-900 dark:text-zinc-50">
+        <p className="text-[14px] font-semibold text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-50">
           Envoyer ses identifiants de connexion à {teacher?.first_name} {teacher?.last_name} ?
         </p>
         <p className="mt-1 text-[12.5px] leading-relaxed text-[var(--app-muted)]">
@@ -86,7 +86,7 @@ export function CredentialsSent({ result }) {
       <p className="text-[14px] font-semibold text-zinc-900 dark:text-zinc-50">Identifiants envoyés</p>
       <p className="max-w-sm text-[13px] leading-relaxed text-[var(--app-muted)]">
         Le compte <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-200">{result.matricule}</span> est actif. Un e-mail avec
-        le matricule et le mot de passe provisoire est parti vers <span className="font-medium text-zinc-800 dark:text-zinc-200">{result.email}</span>.
+        le matricule et le mot de passe provisoire est parti vers <span className="font-medium text-zinc-800 [overflow-wrap:anywhere] dark:text-zinc-200">{result.email}</span>.
       </p>
     </div>
   )

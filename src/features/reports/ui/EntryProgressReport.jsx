@@ -98,7 +98,7 @@ export function EntryProgressReport() {
     <div className="flex flex-col gap-4">
       <SectionCard title="Fiches de notes de l’année">{data ? <SheetProgressBar counts={data.counts} /> : <Skeleton className="h-16 w-full" />}</SectionCard>
       <ReportFilterBar filters={f}>
-        <select className={SELECT} value={status} onChange={(e) => setStatus(e.target.value)} aria-label="État">
+        <select className={`${SELECT} flex-1 sm:flex-none`} value={status} onChange={(e) => setStatus(e.target.value)} aria-label="État">
           <option value="">Tous les états</option>
           {Object.entries(SHEET_STATUS).map(([k, s]) => (
             <option key={k} value={k}>

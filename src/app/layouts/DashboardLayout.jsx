@@ -17,9 +17,11 @@ import { Spinner } from '@/shared/ui/Spinner'
 
 const SIDEBAR_STORAGE_KEY = 'gestion_ci.sidebar.collapsed'
 const SECTIONS_STORAGE_KEY = 'gestion_ci.sidebar.folded-sections'
-const MOBILE_MAX_BREAKPOINT = 768
-/** Espace étudiant : navigation basse jusqu'à 1024 px (tablette portrait), barre latérale au-delà. */
-const STUDENT_MOBILE_MAX_BREAKPOINT = 1024
+/**
+ * Barre latérale fixe à partir de 1024 px. En dessous (téléphone, tablette portrait), menu escamotable
+ * — et navigation basse pour les étudiants — afin de laisser toute la largeur au contenu.
+ */
+const MOBILE_MAX_BREAKPOINT = 1024
 const SIDEBAR_W = { expanded: 264, collapsed: 72 }
 
 function useIsDesktop(breakpoint = MOBILE_MAX_BREAKPOINT) {
@@ -180,7 +182,7 @@ export function DashboardLayout() {
   const { academicYearLabel, academicYearId, isAcademicYearSwitching } = useAcademicYear()
 
   const isStudent = user?.role === 'student'
-  const isDesktop = useIsDesktop(isStudent ? STUDENT_MOBILE_MAX_BREAKPOINT : MOBILE_MAX_BREAKPOINT)
+  const isDesktop = useIsDesktop()
   const isMobile = !isDesktop
   const [mobileOpen, setMobileOpen] = useState(false)
   const [collapsed, setCollapsed] = useState(
@@ -382,18 +384,15 @@ export function DashboardLayout() {
 
         <header
           className={cn(
-            'sticky top-0 z-40 flex h-14 items-center border-b border-[var(--app-border)] bg-[var(--app-elevated)]/90 px-4 backdrop-blur-md sm:px-6',
+            'sticky top-0 z-40 flex h-14 items-center border-b border-[var(--app-border)] bg-[var(--app-elevated)]/90 px-3 backdrop-blur-md sm:px-6',
             isAcademicYearSwitching && 'pointer-events-none opacity-50',
           )}
         >
-          <div className="flex w-full min-w-0 items-center justify-between gap-3">
-            <div className="flex min-w-0 flex-1 items-center gap-2">
+          <div className="flex w-full min-w-0 items-center justify-between gap-2 sm:gap-3">
+            <div className="flex min-w-0 flex-1 items-center gap-1.5 sm:gap-2">
               <button
                 type="button"
-                className={cn(
-                  'flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--app-hover)]',
-                  isStudent ? 'lg:hidden' : 'md:hidden',
-                )}
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-[var(--app-hover)] lg:hidden"
                 onClick={() => setMobileOpen((o) => !o)}
                 aria-expanded={mobileOpen}
                 aria-controls="dashboard-sidebar-nav"
@@ -405,10 +404,10 @@ export function DashboardLayout() {
                 <p className="min-w-0 flex-1 truncate text-sm font-medium text-[var(--app-muted)]">Année académique courante · espace étudiant</p>
               ) : (
                 <>
-                  <div className="shrink-0">
+                  <div className="min-w-0 shrink">
                     <AcademicYearNavPicker />
                   </div>
-                  <div className="flex min-w-0 flex-1 justify-center px-1">
+                  <div className="flex min-w-0 flex-1 justify-end px-1 sm:justify-center">
                     <SearchTrigger />
                   </div>
                 </>

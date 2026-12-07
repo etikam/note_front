@@ -92,7 +92,7 @@ export default function GradeCircuitPage() {
           <SkeletonLines lines={5} />
         </SectionCard>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_320px]">
           <SectionCard title="Étapes" description="Une étape par niveau ; à chaque étape, le titulaire du mandat de ce niveau (ou d’un niveau plus large) décide.">
             <ul className="divide-y divide-[var(--app-border)]">
               {STEP_LEVEL_ORDER.map((lvl) => {
@@ -112,7 +112,7 @@ export default function GradeCircuitPage() {
                       value={item.label}
                       disabled={!canEdit || !item.on}
                       onChange={(e) => setDraft((d) => ({ ...d, [lvl]: { ...d[lvl], label: e.target.value } }))}
-                      className="min-w-[12rem] flex-1"
+                      className="min-w-[min(100%,12rem)] flex-1"
                       aria-label={`Intitulé de l’étape ${STEP_LEVEL_LABELS[lvl]}`}
                     />
                     <span className="w-20 shrink-0 text-right text-[12px] text-[var(--app-muted)]">
@@ -123,7 +123,7 @@ export default function GradeCircuitPage() {
               })}
             </ul>
             {canEdit ? (
-              <div className="mt-4 flex justify-end gap-2">
+              <div className="mt-4 flex flex-wrap justify-end gap-2">
                 <Button variant="ghost" onClick={() => setDraft(toDraft(saved))} disabled={!dirty || saving}>
                   Annuler
                 </Button>
@@ -139,7 +139,7 @@ export default function GradeCircuitPage() {
           <SectionCard title="Aperçu">
             <ol className="space-y-3">
               <li className="flex items-center gap-3 text-[13px]">
-                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--app-subtle)] text-[11px] font-semibold text-[var(--app-muted)]">0</span>
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[var(--app-subtle)] text-[11px] font-semibold text-[var(--app-muted)]">0</span>
                 Saisie et soumission par l’enseignant
               </li>
               {steps.map((s, i) => {
@@ -148,13 +148,13 @@ export default function GradeCircuitPage() {
                   <li key={s.scope_level} className="flex items-center gap-3 text-[13px]">
                     <span
                       className={cn(
-                        'flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-semibold',
+                        'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-[11px] font-semibold',
                         last ? 'bg-brand-600 text-white dark:bg-brand-500' : 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200',
                       )}
                     >
                       {last ? <Upload size={12} aria-hidden /> : i + 1}
                     </span>
-                    <span>
+                    <span className="min-w-0 [overflow-wrap:anywhere]">
                       {s.label || '—'}
                       {last ? <span className="text-[var(--app-muted)]"> · publie</span> : null}
                     </span>

@@ -73,10 +73,10 @@ export function ImportResultPanel({ result }) {
         <span className="text-sm font-medium">Synthèse</span>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
         <div
           className={cn(
-            'flex items-center gap-3 rounded-xl border px-4 py-3',
+            'flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3',
             'border-brand-200/80 bg-brand-50/80 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_90%,black)]',
           )}
         >
@@ -90,7 +90,7 @@ export function ImportResultPanel({ result }) {
         </div>
         <div
           className={cn(
-            'flex items-center gap-3 rounded-xl border px-4 py-3',
+            'flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3',
             'border-zinc-200 bg-zinc-50/90 dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]',
           )}
         >
@@ -104,7 +104,7 @@ export function ImportResultPanel({ result }) {
         </div>
         <div
           className={cn(
-            'flex items-center gap-3 rounded-xl border px-4 py-3',
+            'flex min-w-0 items-center gap-3 rounded-xl border px-4 py-3',
             'border-orange-200 bg-orange-50/80 dark:border-orange-900/50 dark:bg-orange-950/30',
           )}
         >

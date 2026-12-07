@@ -74,7 +74,7 @@ export function StudentEnrollModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
       role="presentation"
       onClick={onClose}
     >
@@ -84,12 +84,12 @@ export function StudentEnrollModal({
         aria-labelledby={titleId}
         aria-describedby={descId}
         className={cn(
-          'relative w-full max-w-xl rounded-2xl border shadow-xl',
+          'relative max-h-[calc(100dvh-1.5rem)] w-full max-w-xl overflow-y-auto rounded-2xl border shadow-xl',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-2">
+        <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <div className="min-w-0">
             <h2 id={titleId} className="text-lg font-semibold tracking-tight">
               Inscription manuelle à un cours
@@ -102,17 +102,17 @@ export function StudentEnrollModal({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-[var(--app-nav-hover)] dark:text-zinc-400 transition-colors"
+            className="shrink-0 rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-[var(--app-nav-hover)] dark:text-zinc-400 transition-colors"
             aria-label="Fermer"
           >
             <X size={18} />
           </button>
         </div>
 
-        <div className="px-5 py-4 space-y-4">
+        <div className="px-4 py-4 space-y-4 sm:px-5">
           <div className="grid gap-1.5">
             <span className="text-xs font-medium text-[var(--app-muted)]">Département</span>
-            <div className="rounded-lg border border-[var(--app-border)] px-3 py-2 text-sm">
+            <div className="rounded-lg border border-[var(--app-border)] px-3 py-2 text-sm [overflow-wrap:anywhere]">
               {departmentName || '—'} {departmentCode ? `(${departmentCode})` : ''}
             </div>
           </div>
@@ -124,7 +124,7 @@ export function StudentEnrollModal({
               onChange={(e) => setCourseId(e.target.value)}
               disabled={loadingCourses || courses.length === 0}
               className={cn(
-                'w-full rounded-xl border px-3 py-2.5 text-sm',
+                'w-full rounded-xl border px-3 py-2.5 text-base sm:text-sm',
                 'bg-white dark:bg-[var(--app-elevated)] border-zinc-200 dark:border-[var(--app-border)]',
                 'text-zinc-900 dark:text-zinc-100',
               )}
@@ -147,7 +147,7 @@ export function StudentEnrollModal({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap justify-end gap-2 px-5 pb-5 pt-1 border-t border-[var(--app-border)] mt-2 pt-4">
+        <div className="flex flex-col-reverse gap-2 px-4 pb-4 pt-1 border-t border-[var(--app-border)] mt-2 pt-4 sm:flex-row sm:flex-wrap sm:justify-end sm:px-5 sm:pb-5">
           <Button type="button" variant="ghost" onClick={onClose} disabled={submitting}>
             Fermer
           </Button>

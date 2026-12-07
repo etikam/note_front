@@ -33,7 +33,7 @@ function LevelDialog({ open, program, onClose, onCreated }) {
       title="Nouveau niveau"
       description={`Niveau ouvert dans ${program.code} pour l’année.`}
       footer={
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onClose}>Annuler</Button>
           <Button
             disabled={busy}
@@ -55,10 +55,10 @@ function LevelDialog({ open, program, onClose, onCreated }) {
         </div>
       }
     >
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-3">
         <label className="text-[12.5px] font-medium">
           Cycle
-          <select value={cycle} onChange={(e) => setCycle(e.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-[13px]">
+          <select value={cycle} onChange={(e) => setCycle(e.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-base sm:text-[13px]">
             <option value="LICENCE">Licence</option>
             <option value="MASTER">Master</option>
             <option value="DOCTORAT">Doctorat</option>
@@ -66,7 +66,7 @@ function LevelDialog({ open, program, onClose, onCreated }) {
         </label>
         <label className="text-[12.5px] font-medium">
           Année du cycle
-          <input type="number" min={1} max={8} value={number} onChange={(e) => setNumber(e.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-[13px]" />
+          <input type="number" min={1} max={8} value={number} onChange={(e) => setNumber(e.target.value)} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-base sm:text-[13px]" />
         </label>
       </div>
     </Dialog>
@@ -127,7 +127,7 @@ export function CurriculumBoard({ program }) {
   const maquette = useMemo(() => (data ? buildMaquette(data) : null), [data])
   const shown = useMemo(() => (maquette ? filterMaquette(maquette, filters) : null), [maquette, filters])
 
-  if (!data) return <div className="grid gap-3 lg:grid-cols-2">{[0, 1].map((i) => <Skeleton key={i} className="h-72 rounded-2xl" />)}</div>
+  if (!data) return <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,22rem),1fr))] gap-3">{[0, 1].map((i) => <Skeleton key={i} className="h-72 rounded-2xl" />)}</div>
 
   const filterLabels = [
     ...maquette.semesters.filter((s) => filters.semesters.has(s.key)).map((s) => `S${s.semester}`),
@@ -210,11 +210,11 @@ export function CurriculumBoard({ program }) {
       </div>
 
       {locked ? (
-        <p className="flex items-center gap-2 rounded-xl bg-green-50 px-4 py-2.5 text-[12.5px] text-green-900 dark:bg-green-500/10 dark:text-green-100">
-          <Lock size={14} aria-hidden /> Maquette validée et verrouillée{curriculum.validated_by ? ` par ${curriculum.validated_by}` : ''}. L’affectation des enseignants reste possible.
+        <p className="flex items-start gap-2 rounded-xl bg-green-50 px-3 py-2.5 text-[12.5px] sm:items-center sm:px-4 text-green-900 dark:bg-green-500/10 dark:text-green-100">
+          <Lock size={14} className="mt-0.5 shrink-0 sm:mt-0" aria-hidden /> Maquette validée et verrouillée{curriculum.validated_by ? ` par ${curriculum.validated_by}` : ''}. L’affectation des enseignants reste possible.
         </p>
       ) : curriculum?.checks?.length ? (
-        <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-3"><ChecksList checks={curriculum.checks} /></div>
+        <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-3 sm:px-4"><ChecksList checks={curriculum.checks} /></div>
       ) : null}
 
       {!data.levels.length ? (

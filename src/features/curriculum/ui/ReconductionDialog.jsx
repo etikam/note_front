@@ -12,7 +12,7 @@ import { Skeleton } from '@/shared/ui/Skeleton'
 import { StatusPill } from '@/shared/ui/StatusPill'
 
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]'
+  'h-9 max-w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]'
 
 function Report({ report, sourceLabel, yearLabel }) {
   const rows = [
@@ -24,13 +24,13 @@ function Report({ report, sourceLabel, yearLabel }) {
   ]
   return (
     <div className="space-y-4">
-      <div className="flex items-center gap-3 rounded-xl bg-green-50 p-4 text-green-900 dark:bg-green-500/10 dark:text-green-100">
+      <div className="flex items-center gap-3 rounded-xl bg-green-50 p-3 text-green-900 sm:p-4 dark:bg-green-500/10 dark:text-green-100">
         <CheckCircle2 size={22} className="shrink-0" aria-hidden />
         <p className="text-[13px] leading-relaxed">
           La structure de {sourceLabel} a été recopiée dans {yearLabel}, en brouillon. Ajustez chaque maquette, puis faites-la valider.
         </p>
       </div>
-      <dl className="grid grid-cols-5 gap-2 text-center">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,5.5rem),1fr))] gap-2 text-center">
         {rows.map(([label, value]) => (
           <div key={label} className="rounded-lg bg-[var(--app-subtle)] px-2 py-2.5">
             <dd className="font-heading text-[19px] font-semibold tabular-nums">{value}</dd>
@@ -145,7 +145,7 @@ export function ReconductionDialog({ open, yearId, yearLabel, onClose, onDone })
             <p className="text-[12px] text-[var(--app-muted)]">
               {totals.programs} programme{totals.programs > 1 ? 's' : ''} · {totals.units} UE{withCourses ? ` · ${totals.courses} cours` : ''}
             </p>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="ghost" onClick={onClose} disabled={busy}>Annuler</Button>
               <Button onClick={run} disabled={busy || !sourceId || totals.programs === 0}>
                 {busy ? 'Reconduction…' : 'Reconduire'}
@@ -180,24 +180,24 @@ export function ReconductionDialog({ open, yearId, yearLabel, onClose, onDone })
               return (
                 <fieldset key={dept.id} className="rounded-xl border border-[var(--app-border)]">
                   <legend className="sr-only">{dept.name}</legend>
-                  <div className="flex items-center justify-between gap-2 border-b border-[var(--app-border)] bg-[var(--app-subtle)]/60 px-3 py-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--app-border)] bg-[var(--app-subtle)]/60 px-3 py-2">
                     <Checkbox
                       checked={allOn}
                       indeterminate={!allOn && someOn}
                       disabled={!open.length}
                       onChange={(on) => toggle(open.map((p) => p.id), on)}
-                      label={<span className="text-[13px] font-semibold">{dept.code} — {dept.name}</span>}
+                      label={<span className="text-[13px] font-semibold [overflow-wrap:anywhere]">{dept.code} — {dept.name}</span>}
                     />
                     {dept.present ? <StatusPill tone="neutral" dot={false}>déjà dans {yearLabel}</StatusPill> : null}
                   </div>
                   <ul className="divide-y divide-[var(--app-border)]">
                     {dept.programs.map((p) => (
-                      <li key={p.id} className={cn('flex items-center justify-between gap-3 py-2 pl-9 pr-3', p.present && 'opacity-60')}>
+                      <li key={p.id} className={cn('flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2 pl-6 pr-3 sm:pl-9', p.present && 'opacity-60')}>
                         <Checkbox
                           checked={p.present || selected.has(p.id)}
                           disabled={p.present}
                           onChange={(on) => toggle([p.id], on)}
-                          label={<span className="text-[13px]"><span className="font-mono text-[12px] font-semibold">{p.code}</span> {p.name}</span>}
+                          label={<span className="text-[13px] [overflow-wrap:anywhere]"><span className="font-mono text-[12px] font-semibold">{p.code}</span> {p.name}</span>}
                         />
                         <span className="shrink-0 text-[11.5px] tabular-nums text-[var(--app-muted)]">
                           {p.present ? 'déjà reconduit' : `${p.levels} niv. · ${p.units} UE · ${p.courses} cours`}

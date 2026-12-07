@@ -17,7 +17,7 @@ import { SearchInput } from '@/shared/ui/SearchInput'
 import { SectionCard } from '@/shared/ui/SectionCard'
 import { Skeleton } from '@/shared/ui/Skeleton'
 
-const INPUT = 'mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]'
+const INPUT = 'mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]'
 const EMPTY = { matricule: '', last_name: '', first_name: '', INE: '', gender: '', birth_date: '', phone: '', level: '' }
 
 function StudentDialog({ open, onClose, program, levels, onCreated }) {
@@ -56,7 +56,7 @@ function StudentDialog({ open, onClose, program, levels, onCreated }) {
       title={`Ajouter un étudiant à ${program.code}`}
       description="L’étudiant activera ensuite son compte avec son matricule."
       footer={
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onClose} disabled={busy}>Annuler</Button>
           <Button type="submit" form="form-student" disabled={busy}>{busy ? 'Ajout…' : 'Ajouter'}</Button>
         </div>
@@ -124,7 +124,7 @@ export function ProgramStudents({ program }) {
       description={`${count} étudiant${count > 1 ? 's' : ''} dans ${program.code}`}
       actions={
         canImport ? (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" as={Link} to={`/teacher/students/import-export?program=${program.id}`}>
               <FileUp size={14} aria-hidden /> Importer
             </Button>
@@ -137,7 +137,7 @@ export function ProgramStudents({ program }) {
       flush
     >
       <div className="flex flex-wrap items-center gap-2 border-b border-[var(--app-border)] p-3">
-        <SearchInput value={q} onChange={(v) => { setQ(v); setPage(1) }} placeholder="Nom, matricule, INE…" className="max-w-xs" />
+        <SearchInput value={q} onChange={(v) => { setQ(v); setPage(1) }} placeholder="Nom, matricule, INE…" className="w-full sm:w-auto sm:max-w-xs" />
         <div className="flex flex-wrap gap-1">
           {[{ id: '', name: 'Tous' }, ...levels].map((l) => (
             <button
@@ -164,7 +164,7 @@ export function ProgramStudents({ program }) {
         />
       ) : (
         <div className="overflow-x-auto">
-          <table className="w-full text-[13px]">
+          <table className="w-full min-w-[32rem] text-[13px]">
             <thead className="text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
               <tr className="border-b border-[var(--app-border)]">
                 <th className="px-4 py-2 font-semibold">Matricule</th>

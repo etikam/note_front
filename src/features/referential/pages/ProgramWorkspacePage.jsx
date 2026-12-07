@@ -44,16 +44,16 @@ import { SectionCard } from '@/shared/ui/SectionCard'
 function Tile({ icon: Icon, label, value, tone, to }) {
   const body = (
     <>
-      <span className={cn('flex h-9 w-9 items-center justify-center rounded-lg', tone === 'warning' ? 'bg-secondary-50 text-secondary-700 dark:bg-secondary-500/10 dark:text-secondary-200' : 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200')}>
+      <span className={cn('flex h-9 w-9 shrink-0 items-center justify-center rounded-lg', tone === 'warning' ? 'bg-secondary-50 text-secondary-700 dark:bg-secondary-500/10 dark:text-secondary-200' : 'bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200')}>
         <Icon size={17} aria-hidden />
       </span>
-      <span>
+      <span className="min-w-0">
         <span className="block font-heading text-[20px] font-semibold leading-none tabular-nums">{value}</span>
         <span className="mt-1 block text-[11.5px] text-[var(--app-muted)]">{label}</span>
       </span>
     </>
   )
-  const cls = 'flex items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4'
+  const cls = 'flex min-w-0 items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4'
   return to ? <Link to={to} className={cn(cls, 'transition-colors hover:border-brand-400/60')}>{body}</Link> : <div className={cls}>{body}</div>
 }
 
@@ -68,8 +68,8 @@ function Overview({ program }) {
   }
   return (
     <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex flex-col gap-5">
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="flex min-w-0 flex-col gap-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10rem),1fr))] gap-3">
           <Tile icon={Users} label="Étudiants" value={program.counts.students} to={refPaths.program(program, 'etudiants')} />
           <Tile icon={Layers} label="UE" value={c?.units ?? '—'} to={refPaths.program(program, 'maquette')} />
           <Tile icon={BookOpen} label="Cours" value={program.counts.courses} to={refPaths.program(program, 'cours')} />
@@ -80,18 +80,18 @@ function Overview({ program }) {
             title="Maquette de l’année"
             description={`${plural(c.levels, 'niveau')} · ${c.units} UE · ${c.credits} crédits`}
             actions={
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <CurriculumStatusPill curriculum={c} />
                 <Button size="sm" variant="ghost" as={Link} to={refPaths.program(program, 'maquette')}>Ouvrir <ArrowRight size={13} aria-hidden /></Button>
               </div>
             }
           >
             {byLevel.size ? (
-              <dl className="mb-4 grid gap-2 sm:grid-cols-3">
+              <dl className="mb-4 grid grid-cols-[repeat(auto-fill,minmax(min(100%,11rem),1fr))] gap-2">
                 {[...byLevel.entries()].map(([level, slots]) => (
                   <div key={level} className="rounded-xl bg-[var(--app-subtle)]/70 px-3 py-2">
                     <dt className="text-[12px] font-semibold">{level}</dt>
-                    <dd className="mt-1 flex gap-1">{slots.map((s) => <SemesterChip key={s.semester} slot={s} />)}</dd>
+                    <dd className="mt-1 flex flex-wrap gap-1">{slots.map((s) => <SemesterChip key={s.semester} slot={s} />)}</dd>
                   </div>
                 ))}
               </dl>
@@ -105,7 +105,7 @@ function Overview({ program }) {
           </SectionCard>
         ) : null}
       </div>
-      <div className="flex flex-col gap-5">
+      <div className="flex min-w-0 flex-col gap-5">
         {program.counts.unassigned_courses ? (
           <div className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-[12.5px] text-amber-900 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-100">
             <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden />
@@ -131,11 +131,11 @@ function Results({ program }) {
     { to: `/grades/transcripts?program=${program.id}`, icon: FileCheck2, title: 'Relevés de notes', text: 'Aperçu, délivrance et registre des relevés.' },
   ]
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-3">
       {links.map((l) => (
         <Link key={l.to} to={l.to} className="group flex items-start gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 transition-colors hover:border-brand-400/60 hover:bg-[var(--app-hover)]">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200"><l.icon size={18} aria-hidden /></span>
-          <span>
+          <span className="min-w-0">
             <span className="flex items-center gap-1 text-[13.5px] font-semibold">{l.title}<ArrowRight size={13} className="opacity-0 transition-opacity group-hover:opacity-100" aria-hidden /></span>
             <span className="mt-0.5 block text-[12px] text-[var(--app-muted)]">{l.text}</span>
           </span>
@@ -153,13 +153,13 @@ function Settings({ program }) {
   const canManage = program.can?.manage_structure
   const empty = !program.counts.levels && !program.counts.courses && !program.counts.students
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-2">
+    <div className="grid items-start gap-6 xl:grid-cols-2">
       <SectionCard title="Identité du programme" actions={canManage ? <Button size="sm" variant="ghost" onClick={() => setEdit(true)}><Pencil size={14} aria-hidden /> Modifier</Button> : null}>
         <dl className="space-y-2 text-[13px]">
           {[['Code', program.code], ['Intitulé', program.name], ['Département', `${program.department.code} — ${program.department.name}`], ['Année', ref.yearLabel]].map(([k, v]) => (
             <div key={k} className="flex justify-between gap-3 border-b border-[var(--app-border)] pb-2 last:border-0">
-              <dt className="text-[var(--app-muted)]">{k}</dt>
-              <dd className="text-right font-medium">{v}</dd>
+              <dt className="shrink-0 text-[var(--app-muted)]">{k}</dt>
+              <dd className="min-w-0 text-right font-medium [overflow-wrap:anywhere]">{v}</dd>
             </div>
           ))}
         </dl>
@@ -169,7 +169,7 @@ function Settings({ program }) {
       <div className="flex flex-col gap-5">
         <MandatesCard entity={program} title="Direction du programme" />
         <Link to="/settings/regulation" className="flex items-center gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 hover:border-brand-400/60">
-          <Scale size={18} className="text-brand-600" aria-hidden />
+          <Scale size={18} className="shrink-0 text-brand-600" aria-hidden />
           <span className="text-[13px]"><span className="font-semibold">Exceptions au règlement</span><span className="block text-[12px] text-[var(--app-muted)]">Règles de notation et de délibération propres à ce programme.</span></span>
         </Link>
         {canManage && empty ? (
@@ -238,9 +238,9 @@ export default function ProgramWorkspacePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6 pb-0">
+      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 pb-0 sm:p-6 sm:pb-0">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 items-start gap-4">
+          <div className="flex min-w-[min(100%,18rem)] flex-1 items-start gap-3 sm:gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
               <GraduationCap size={26} aria-hidden />
             </span>
@@ -248,7 +248,7 @@ export default function ProgramWorkspacePage() {
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-muted)]">
                 Programme · {dept ? <Link to={refPaths.department(dept)} className="hover:text-brand-700 hover:underline">{dept.code}</Link> : program.department.code} · {ref.yearLabel}
               </p>
-              <h1 className="mt-1 font-heading text-[24px] font-semibold leading-tight tracking-tight">
+              <h1 className="mt-1 font-heading text-[22px] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[24px]">
                 <span className="mr-2 font-mono text-[18px] text-brand-700 dark:text-brand-300">{program.code}</span>
                 {program.name}
               </h1>
@@ -260,7 +260,7 @@ export default function ProgramWorkspacePage() {
           </div>
           <CurriculumStatusPill curriculum={program.curriculum} />
         </div>
-        <nav aria-label="Sections du programme" className="-mb-px mt-5 flex gap-1 overflow-x-auto">
+        <nav aria-label="Sections du programme" className="-mx-4 -mb-px mt-5 flex gap-1 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:px-0">
           {tabs.map((t) => (
             <NavLink
               key={t.id || 'overview'}
@@ -268,7 +268,7 @@ export default function ProgramWorkspacePage() {
               end
               className={() =>
                 cn(
-                  'flex shrink-0 items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors',
+                  'flex shrink-0 items-center gap-1.5 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium transition-colors',
                   current.id === t.id ? 'border-brand-600 text-brand-700 dark:border-brand-400 dark:text-brand-200' : 'border-transparent text-[var(--app-muted)] hover:text-[var(--app-fg)]',
                 )
               }

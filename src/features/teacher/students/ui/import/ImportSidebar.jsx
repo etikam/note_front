@@ -26,7 +26,7 @@ function CheckItem({ state, title, detail, last }) {
       </span>
       <div className="min-w-0 pt-0.5">
         <p className={cn('text-[12.5px] font-semibold', state === 'todo' ? 'text-[var(--app-muted)]' : 'text-[var(--app-fg)]')}>{title}</p>
-        {detail ? <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--app-muted)]">{detail}</p> : null}
+        {detail ? <p className="mt-0.5 text-[11.5px] leading-snug text-[var(--app-muted)] [overflow-wrap:anywhere]">{detail}</p> : null}
       </div>
     </li>
   )
@@ -104,7 +104,7 @@ export function ImportSidebar({ pendingFile, preview, busy, uploadProgress, resu
       {globalError && !busy ? (
         <div className="flex gap-2 rounded-xl border border-red-200 bg-red-50 p-3 text-[12px] text-red-900 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-100" role="status">
           <ShieldAlert className="mt-0.5 shrink-0" size={15} aria-hidden />
-          <p className="leading-relaxed">{globalError}</p>
+          <p className="min-w-0 leading-relaxed [overflow-wrap:anywhere]">{globalError}</p>
         </div>
       ) : null}
 
@@ -124,7 +124,7 @@ export function ImportSidebar({ pendingFile, preview, busy, uploadProgress, resu
             ))}
           </dl>
           {(result.errors?.length ?? 0) > 0 || (result.skipped?.length ?? 0) > 0 ? (
-            <ul className="mt-3 max-h-44 space-y-1.5 overflow-y-auto text-[11.5px]">
+            <ul className="mt-3 max-h-44 space-y-1.5 overflow-y-auto text-[11.5px] [overflow-wrap:anywhere]">
               {(result.errors ?? []).slice(0, 8).map((row, i) => (
                 <li key={`err-${i}`} className="flex gap-1.5 leading-snug text-red-900 dark:text-red-100">
                   <span className="shrink-0 rounded bg-red-100 px-1 font-mono text-[10px] dark:bg-red-500/20">L.{row.row}</span>

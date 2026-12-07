@@ -148,8 +148,8 @@ function FacetGroup({ facet, values, selected, onToggle }) {
       <div className="space-y-1.5">
         {shown.map(([value, n]) => (
           <div key={value} className="flex items-center justify-between gap-2">
-            <Checkbox checked={selected?.has(value) ?? false} onChange={() => onToggle(facet.key, value)} label={<span className="text-[12.5px]">{value}</span>} />
-            <span className="text-[11px] tabular-nums text-[var(--app-muted)]">{n}</span>
+            <Checkbox checked={selected?.has(value) ?? false} onChange={() => onToggle(facet.key, value)} label={<span className="text-[12.5px] [overflow-wrap:anywhere]">{value}</span>} />
+            <span className="shrink-0 text-[11px] tabular-nums text-[var(--app-muted)]">{n}</span>
           </div>
         ))}
       </div>
@@ -216,7 +216,7 @@ function StudentsResults({ q, onOpen }) {
   }, [q, program])
   return (
     <SectionCard flush title={`${data?.count ?? '…'} étudiant${(data?.count ?? 0) > 1 ? 's' : ''}`} actions={
-      <select value={program} onChange={(e) => setProgram(e.target.value)} className="h-8 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-[12.5px]">
+      <select value={program} onChange={(e) => setProgram(e.target.value)} className="h-8 max-w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-base sm:text-[12.5px]">
         <option value="">Tous les programmes</option>
         {ref.programs.map((p) => <option key={p.id} value={p.id}>{p.code} — {p.name}</option>)}
       </select>
@@ -232,7 +232,7 @@ function ResultsTable({ columns, rows, onOpen }) {
   if (!rows.length) return <EmptyState compact title="Aucun résultat" description="Retirez un filtre ou modifiez la recherche." />
   return (
     <div className="overflow-x-auto">
-      <table className="w-full text-[13px]">
+      <table className="w-full min-w-[36rem] text-[13px]">
         <thead className="text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
           <tr className="border-b border-[var(--app-border)]">
             {columns.map((c) => <th key={c.label} className={cn('px-4 py-2 font-semibold', c.align === 'right' && 'text-right')}>{c.label}</th>)}
@@ -318,7 +318,7 @@ export default function ExplorerPage() {
             type="button"
             onClick={() => st.setType(id)}
             className={cn(
-              'flex items-center gap-2 rounded-xl px-3.5 py-2 text-[13px] font-medium transition-colors',
+              'flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-[13px] font-medium transition-colors sm:px-3.5',
               st.type === id ? 'bg-brand-600 text-white dark:bg-brand-500' : 'bg-[var(--app-elevated)] ring-1 ring-[var(--app-border)] hover:ring-brand-400',
             )}
           >
@@ -326,9 +326,9 @@ export default function ExplorerPage() {
             {id === 'programs' ? <span className="text-[11px] opacity-75">{ref.programs.length}</span> : null}
           </button>
         ))}
-        <div className="ml-auto flex min-w-[16rem] flex-1 items-center gap-2 rounded-xl bg-[var(--app-elevated)] px-3 ring-1 ring-[var(--app-border)] focus-within:ring-2 focus-within:ring-[var(--ring-focus)] sm:max-w-md">
-          <Search size={15} className="text-[var(--app-muted)]" aria-hidden />
-          <input value={st.q} onChange={(e) => st.setQ(e.target.value)} placeholder={`Rechercher dans ${def.label.toLowerCase()}…`} className="h-10 w-full bg-transparent text-[13px] outline-none" />
+        <div className="ml-auto flex min-w-[min(100%,16rem)] flex-1 items-center gap-2 rounded-xl bg-[var(--app-elevated)] px-3 ring-1 ring-[var(--app-border)] focus-within:ring-2 focus-within:ring-[var(--ring-focus)] sm:max-w-md">
+          <Search size={15} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
+          <input value={st.q} onChange={(e) => st.setQ(e.target.value)} placeholder={`Rechercher dans ${def.label.toLowerCase()}…`} className="h-10 w-full min-w-0 bg-transparent text-base outline-none sm:text-[13px]" />
         </div>
       </div>
 
@@ -372,8 +372,8 @@ export default function ExplorerPage() {
       {def.server ? (
         <StudentsResults q={st.q} onOpen={open} />
       ) : (
-        <div className="grid items-start gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]">
-          <aside className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 lg:sticky lg:top-20">
+        <div className="grid items-start gap-4 xl:grid-cols-[15rem_minmax(0,1fr)]">
+          <aside className="min-w-0 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 xl:sticky xl:top-20">
             {(def.facets ?? []).map((f) =>
               facetValues[f.key]?.length ? <FacetGroup key={f.key} facet={f} values={facetValues[f.key]} selected={st.selected[f.key]} onToggle={st.toggle} /> : null,
             )}

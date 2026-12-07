@@ -8,7 +8,7 @@ import { Field, Input } from '@/shared/ui/Field'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
 
 const inputCls =
-  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
+  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base sm:text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
 
 /** Crédits saisis dans les champs (chaînes autorisées pour l’input contrôlé). */
 function rowCreditsToNumber(value) {
@@ -339,7 +339,7 @@ export function CourseOfferingFormBlock({
         </Field>
       ) : null}
 
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,12rem),1fr))] gap-3">
         <Field label="Module">
           <select
             className={inputCls}
@@ -456,7 +456,7 @@ export function CourseOfferingFormBlock({
         <div className="space-y-2 rounded-xl border border-zinc-200/80 bg-white/40 p-3 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_90%,black)]">
           {offer.rows.map((row, i) => (
             <div key={row.id} className="grid grid-cols-12 gap-2 items-end">
-              <div className="col-span-12 sm:col-span-3">
+              <div className="col-span-12 sm:col-span-4 md:col-span-3">
                 <Field label={i === 0 ? 'Code' : ''}>
                   <Input
                     className={inputCls}
@@ -471,7 +471,7 @@ export function CourseOfferingFormBlock({
                   />
                 </Field>
               </div>
-              <div className="col-span-12 sm:col-span-4">
+              <div className="col-span-12 sm:col-span-8 md:col-span-4">
                 <Field label={i === 0 ? 'Intitulé' : ''}>
                   <Input
                     className={inputCls}
@@ -486,7 +486,7 @@ export function CourseOfferingFormBlock({
                   />
                 </Field>
               </div>
-              <div className="col-span-6 sm:col-span-2">
+              <div className="col-span-6 sm:col-span-4 md:col-span-2">
                 <Field label={i === 0 ? 'Cr.' : ''}>
                   <Input
                     type="number"
@@ -505,7 +505,7 @@ export function CourseOfferingFormBlock({
                   />
                 </Field>
               </div>
-              <div className="col-span-6 sm:col-span-1">
+              <div className="col-span-6 sm:col-span-4 md:col-span-1">
                 <Field label={i === 0 ? 'Sem. (parcours)' : ''}>
                   <select
                     className={inputCls}
@@ -529,7 +529,7 @@ export function CourseOfferingFormBlock({
                   </select>
                 </Field>
               </div>
-              <div className="col-span-12 sm:col-span-2 flex justify-end gap-1 pb-1">
+              <div className="col-span-12 sm:col-span-4 md:col-span-2 flex justify-end gap-1 pb-1">
                 <Button type="button" variant="ghost" size="sm" onClick={addOfferRow} aria-label="Ajouter une ligne">
                   <Plus size={14} />
                 </Button>

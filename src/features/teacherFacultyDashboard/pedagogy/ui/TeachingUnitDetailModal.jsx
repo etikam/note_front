@@ -144,7 +144,7 @@ export function TeachingUnitDetailModal({
               {canStructure ? ' Ajoutez des matières avec le formulaire ci-dessous.' : ''}
             </p>
           ) : (
-            <div className="overflow-hidden rounded-xl border border-zinc-200/90 dark:border-[var(--app-border)]">
+            <div className="overflow-x-auto rounded-xl border border-zinc-200/90 dark:border-[var(--app-border)]">
               <table className="w-full min-w-[40rem] text-left text-sm">
                 <thead>
                   <tr className="border-b border-zinc-200 bg-zinc-50/95 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] text-[11.5px] font-semibold text-zinc-500 dark:text-zinc-400">

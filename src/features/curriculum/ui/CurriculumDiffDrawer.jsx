@@ -33,10 +33,10 @@ function value(field, v) {
 
 function ChangeLine({ change }) {
   return (
-    <li className="flex flex-wrap items-center gap-1.5 text-[12px]">
+    <li className="flex flex-wrap items-center gap-1.5 text-[12px] [overflow-wrap:anywhere]">
       <span className="text-[var(--app-muted)]">{FIELD[change.field] ?? change.field}</span>
       <span className="rounded bg-red-50 px-1 text-red-800 line-through decoration-red-400/60 dark:bg-red-500/10 dark:text-red-200">{value(change.field, change.before)}</span>
-      <ArrowRight size={12} className="text-[var(--app-muted)]" aria-hidden />
+      <ArrowRight size={12} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
       <span className="rounded bg-green-50 px-1 font-medium text-green-800 dark:bg-green-500/10 dark:text-green-200">{value(change.field, change.after)}</span>
     </li>
   )
@@ -47,8 +47,8 @@ function UnitDiff({ unit }) {
   const { added, removed, changed } = unit.courses
   return (
     <li className={cn('rounded-lg border border-[var(--app-border)] border-l-[3px] bg-[var(--app-elevated)] px-3 py-2', s.bar)}>
-      <div className="flex items-center justify-between gap-2">
-        <p className="min-w-0 truncate text-[13px]">
+      <div className="flex items-start justify-between gap-2">
+        <p className="min-w-0 text-[13px] [overflow-wrap:anywhere]">
           <span className="font-mono text-[12px] font-semibold">{unit.code}</span> {unit.name}
         </p>
         <StatusPill tone={s.tone} dot={false}>{s.label}</StatusPill>
@@ -57,10 +57,10 @@ function UnitDiff({ unit }) {
         <ul className="mt-1.5 space-y-1">
           {unit.changes.map((c) => <ChangeLine key={c.field} change={c} />)}
           {added.map((c) => (
-            <li key={`a${c.code}`} className="text-[12px] text-green-800 dark:text-green-200">+ cours {c.code} {c.name} ({c.credits} cr.)</li>
+            <li key={`a${c.code}`} className="text-[12px] text-green-800 [overflow-wrap:anywhere] dark:text-green-200">+ cours {c.code} {c.name} ({c.credits} cr.)</li>
           ))}
           {removed.map((c) => (
-            <li key={`r${c.code}`} className="text-[12px] text-red-800 dark:text-red-200">− cours {c.code} {c.name} ({c.credits} cr.)</li>
+            <li key={`r${c.code}`} className="text-[12px] text-red-800 [overflow-wrap:anywhere] dark:text-red-200">− cours {c.code} {c.name} ({c.credits} cr.)</li>
           ))}
           {changed.map((c) => (
             <li key={`c${c.code}`} className="text-[12px]">
@@ -79,16 +79,16 @@ function ProgramDiff({ program }) {
   const levels = program.levels
   return (
     <section className="rounded-2xl border border-[var(--app-border)]">
-      <header className="flex items-center justify-between gap-3 border-b border-[var(--app-border)] px-4 py-3">
+      <header className="flex items-start justify-between gap-3 border-b border-[var(--app-border)] px-3 py-3 sm:px-4">
         <div className="min-w-0">
           <p className="text-[11px] uppercase tracking-wider text-[var(--app-muted)]">{program.department}</p>
-          <h3 className="truncate font-heading text-[14.5px] font-semibold">
+          <h3 className="font-heading text-[14.5px] font-semibold [overflow-wrap:anywhere]">
             <span className="font-mono text-[13px]">{program.code}</span> {program.name}
           </h3>
         </div>
         <StatusPill tone={s.tone}>{s.label}</StatusPill>
       </header>
-      <div className="space-y-3 p-4">
+      <div className="space-y-3 p-3 sm:p-4">
         {program.changes.length ? <ul className="space-y-1">{program.changes.map((c) => <ChangeLine key={c.field} change={c} />)}</ul> : null}
         {levels.added.length || levels.removed.length ? (
           <p className="text-[12px]">
@@ -154,7 +154,7 @@ export function CurriculumDiffDrawer({ open, onClose, programIdentity = null }) 
       ) : (
         <div className="space-y-4">
           {programIdentity ? null : (<>
-          <dl className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-2">
             {chips.map(([label, v, cls]) => (
               <div key={label} className="rounded-xl bg-[var(--app-subtle)] px-3 py-2">
                 <dd className={cn('font-heading text-[18px] font-semibold tabular-nums', cls)}>{v ?? 0}</dd>

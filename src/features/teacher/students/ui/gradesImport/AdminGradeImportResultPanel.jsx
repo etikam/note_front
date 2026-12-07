@@ -29,7 +29,7 @@ export function AdminGradeImportResultPanel({
     <div className="rounded-xl border border-brand-200/80 bg-brand-50/80 px-4 py-4 text-sm text-brand-950 dark:border-brand-900/40 dark:bg-brand-950/30 dark:text-brand-100">
       <p className="font-semibold">Import terminé</p>
       {(courseLabel || fileName) && (
-        <ul className="mt-2 space-y-0.5 text-[13px] text-brand-900/80 dark:text-brand-100/80">
+        <ul className="mt-2 space-y-0.5 text-[13px] text-brand-900/80 [overflow-wrap:anywhere] dark:text-brand-100/80">
           {courseLabel ? (
             <li>
               <span className="text-brand-800/70 dark:text-brand-200/70">Cours :</span> {courseLabel}

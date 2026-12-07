@@ -118,7 +118,8 @@ export function BatchTranscripts() {
           description={`${ready.length} relevé${ready.length > 1 ? 's' : ''} prêt${ready.length > 1 ? 's' : ''} sur ${items.length} · les autres attendent la publication de notes.`}
           flush
         >
-          <table className="w-full text-[13px]">
+          <div className="overflow-x-auto">
+          <table className="w-full min-w-[38rem] text-[13px]">
             <thead>
               <tr className="border-b border-[var(--app-border)] text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
                 <th className="w-10 px-4 py-2">
@@ -189,6 +190,7 @@ export function BatchTranscripts() {
               })}
             </tbody>
           </table>
+          </div>
         </SectionCard>
       )}
 

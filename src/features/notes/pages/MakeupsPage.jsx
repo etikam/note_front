@@ -78,7 +78,7 @@ function CourseCard({ course: c, kind, open, onToggle }) {
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-[13.5px] font-semibold text-[var(--app-fg)]">{c.name}</span>
-          <span className="text-[11.5px] text-[var(--app-muted)]">
+          <span className="block text-[11.5px] text-[var(--app-muted)] [overflow-wrap:anywhere]">
             <span className="font-mono">{c.code}</span> · {c.program_code} {c.level_name ?? ''}
             {c.semester ? ` · S${c.semester}` : ''} · {c.teacher_name ?? 'non affecté'}
           </span>
@@ -92,7 +92,7 @@ function CourseCard({ course: c, kind, open, onToggle }) {
           {list.map((s) => (
             <li key={s.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2">
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-medium text-[var(--app-fg)]">{fullName(s)}</span>
+                <span className="block text-[13px] font-medium text-[var(--app-fg)] [overflow-wrap:anywhere]">{fullName(s)}</span>
                 <span className="font-mono text-[11px] text-[var(--app-muted)]">{s.matricule}</span>
               </span>
               <NoteChips notes={s.notes} pass={c.grading.pass_mark} />
@@ -179,7 +179,7 @@ export default function MakeupsPage() {
       </NotesFilterBar>
 
       {data ? (
-        <div className="grid grid-cols-2 gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:grid-cols-5">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4">
           <Metric label="Étudiants concernés" value={data.totals.students} />
           <Metric label="Rattrapages" value={data.totals.makeup} />
           <Metric label="Dettes" value={data.totals.debt} />

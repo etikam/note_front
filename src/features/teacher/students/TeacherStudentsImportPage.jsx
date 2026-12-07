@@ -180,7 +180,7 @@ export function TeacherStudentsImportPage() {
         </p>
       ) : null}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         <div className="flex min-w-0 flex-col gap-5">
           <ImportStepCard step={1} title="Modèle CSV" state={pendingFile ? 'done' : 'current'} description="Partez du modèle officiel : les intitulés de colonnes sont ceux attendus par la plateforme.">
             <TemplateSection onDownload={downloadTemplate} />
@@ -250,7 +250,7 @@ export function TeacherStudentsImportPage() {
         </div>
 
         <aside
-          className="lg:sticky lg:top-20 lg:self-start"
+          className="min-w-0 xl:sticky xl:top-20 xl:self-start"
           aria-label="Résumé fichier et statut d’import"
         >
           <ImportSidebar

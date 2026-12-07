@@ -12,7 +12,7 @@ import { SectionCard } from '@/shared/ui/SectionCard'
 import { SkeletonLines } from '@/shared/ui/Skeleton'
 
 const INPUT =
-  'mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-60'
+  'mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 text-base text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-60 sm:text-[13px]'
 
 /** Relevé fictif pour l'aperçu de l'en-tête. */
 const SAMPLE = {
@@ -97,7 +97,7 @@ export default function DocumentSettingsPage() {
                   value={form.header_text}
                   onChange={set('header_text')}
                   placeholder={'République de Guinée\nMinistère de l’Enseignement supérieur'}
-                  className="mt-1 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+                  className="mt-1 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none sm:text-[13px] focus:ring-2 focus:ring-[var(--ring-focus)]"
                 />
               </label>
               <label className="text-[12.5px] font-medium text-[var(--app-fg-soft)]">

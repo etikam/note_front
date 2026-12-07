@@ -93,7 +93,7 @@ export function AcademicYearNavPicker({ className }) {
       <button
         type="button"
         className={cn(
-          'flex items-center gap-2 h-9 px-3 rounded-lg text-sm font-medium transition-colors',
+          'flex max-w-full min-w-0 items-center gap-1.5 h-9 px-2.5 rounded-lg text-sm font-medium transition-colors sm:gap-2 sm:px-3',
           'border border-[var(--app-border)] bg-[var(--app-elevated)] text-[var(--app-fg)] hover:bg-[var(--app-nav-hover)]',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-elevated)]',
           open && 'border-secondary-500 ring-2 ring-secondary-200/80 dark:ring-secondary-700/50',
@@ -110,9 +110,9 @@ export function AcademicYearNavPicker({ className }) {
         ) : (
           <CalendarRange size={15} className="text-[var(--app-muted)] shrink-0" aria-hidden />
         )}
-        <span className="flex items-center gap-1.5">
-          <span className="text-[var(--app-muted)] text-xs">Année</span>
-          <span className="font-semibold text-[var(--app-fg)]">{displayLabel}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          <span className="hidden text-[var(--app-muted)] text-xs sm:inline">Année</span>
+          <span className="truncate font-semibold text-[var(--app-fg)]">{displayLabel}</span>
         </span>
         <ChevronDown
           size={14}
@@ -126,7 +126,7 @@ export function AcademicYearNavPicker({ className }) {
           id={listId}
           role="listbox"
           aria-label="Année académique"
-          className="absolute left-0 top-full mt-2 w-72 z-50 bg-[var(--app-elevated)] rounded-xl border border-[var(--app-border)] shadow-lg overflow-hidden"
+          className="fixed inset-x-3 top-14 mt-1 z-50 sm:absolute sm:inset-x-auto sm:left-0 sm:top-full sm:mt-2 sm:w-72 bg-[var(--app-elevated)] rounded-xl border border-[var(--app-border)] shadow-lg overflow-hidden"
         >
           {/* Header panel */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-[var(--app-border)]">
@@ -142,7 +142,7 @@ export function AcademicYearNavPicker({ className }) {
             </button>
           </div>
 
-          <div className="p-1 max-h-64 overflow-y-auto">
+          <div className="p-1 max-h-[min(16rem,calc(100dvh-8rem))] overflow-y-auto">
             {academicYears.length === 0 && !isLoadingYears ? (
               <p className="text-xs text-[var(--app-muted)] px-3 py-4 text-center">
                 Aucune année. Exécutez <code className="bg-zinc-100 dark:bg-[color-mix(in_srgb,var(--app-elevated)_75%,white)] px-1 rounded text-[var(--app-fg)]">seed_academic_years</code>.

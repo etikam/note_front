@@ -1,7 +1,7 @@
 import { cn } from '@/shared/lib/cn'
 
 const BASE =
-  'w-full min-w-[4.5rem] rounded-lg border px-2 py-1.5 text-center text-sm tabular-nums transition-colors ' +
+  'w-full min-w-[4.5rem] rounded-lg border px-2 py-2 text-center text-base tabular-nums transition-colors sm:py-1.5 sm:text-sm ' +
   'border-zinc-200 bg-white focus:outline-none focus:ring-2 focus:ring-brand-500/40 ' +
   'dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_95%,black)]'
 

@@ -6,7 +6,7 @@ import { cn } from '@/shared/lib/cn'
 export function RouteTabs({ tabs, className, ariaLabel = 'Sous-sections' }) {
   if (tabs.length < 2) return null
   return (
-    <nav aria-label={ariaLabel} className={cn('mb-6 flex gap-1 overflow-x-auto border-b border-[var(--app-border)]', className)}>
+    <nav aria-label={ariaLabel} className={cn('mb-6 flex gap-1 overflow-x-auto overscroll-x-contain border-b border-[var(--app-border)] [scrollbar-width:thin]', className)}>
       {tabs.map((t) => {
         const Icon = t.icon
         return (
@@ -16,7 +16,7 @@ export function RouteTabs({ tabs, className, ariaLabel = 'Sous-sections' }) {
             end={t.end}
             className={({ isActive }) =>
               cn(
-                'relative -mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[13px] font-medium outline-none transition-colors',
+                'relative -mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium outline-none transition-colors',
                 'focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]',
                 isActive
                   ? 'border-brand-600 text-[var(--app-fg)] dark:border-brand-400'

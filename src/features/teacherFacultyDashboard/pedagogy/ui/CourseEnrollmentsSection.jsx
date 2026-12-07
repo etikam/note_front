@@ -91,10 +91,10 @@ export function CourseEnrollmentsSection({ enrollments = [] }) {
           : 'Inscriptions validées · cliquez sur un en-tête pour trier'
       }
       filters={
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+        <div className="flex flex-wrap items-end gap-3">
           <SearchField id="course-enrollments-search" value={q} onChange={setQ} />
           {showCohort ? (
-            <div className="min-w-0 sm:w-64">
+            <div className="w-full min-w-0 sm:w-64">
               <label htmlFor="course-enrollments-cohorte" className={FILTER_LABEL}>
                 Cohorte
               </label>

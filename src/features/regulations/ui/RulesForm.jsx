@@ -4,7 +4,7 @@ import { Checkbox } from '@/shared/ui/Checkbox'
 import { SectionCard } from '@/shared/ui/SectionCard'
 
 const INPUT =
-  'h-9 w-24 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] tabular-nums text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-60'
+  'h-9 w-24 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base tabular-nums text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-60'
 
 const num = (v) => (v === '' ? '' : Number(v))
 
@@ -21,7 +21,7 @@ function Choice({ options, value, onChange, disabled }) {
           )}
         >
           <input type="radio" className="mt-1 accent-brand-600" checked={value === o.value} onChange={() => onChange(o.value)} disabled={disabled} />
-          <span>
+          <span className="min-w-0">
             <span className="block font-medium text-[var(--app-fg)]">{o.label}</span>
             <span className="block text-[12px] text-[var(--app-muted)]">{o.help}</span>
           </span>
@@ -52,7 +52,7 @@ function MentionsEditor({ value, onChange, disabled, scale }) {
       {value.map((m, i) => (
         <div key={i} className="flex flex-wrap items-center gap-2">
           <input
-            className={cn(INPUT, 'w-44')}
+            className={cn(INPUT, 'w-44 max-w-full')}
             value={m.label}
             maxLength={40}
             disabled={disabled}
@@ -99,7 +99,7 @@ function Control({ section, field, value, onChange, disabled, rules, scaleLocked
   switch (`${section}.${field.key}`) {
     case 'notation.scale_max':
       return (
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <input type="number" min={1} max={100} className={INPUT} value={value} disabled={disabled || scaleLocked} onChange={(e) => onChange(num(e.target.value))} />
           {scaleLocked ? <span className="text-[12px] text-[var(--app-muted)]">Figé : des notes sont saisies.</span> : null}
         </div>
@@ -200,8 +200,8 @@ export function RulesForm({ value, onChange, base, mode = 'base', readOnly = fal
             {RULE_FIELDS[s.id].map((f) => {
               const overridden = override && value[s.id] && f.key in value[s.id]
               return (
-                <div key={f.key} className="grid gap-3 py-4 md:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
-                  <div>
+                <div key={f.key} className="grid gap-3 py-4 lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
+                  <div className="min-w-0">
                     <p className="text-[13px] font-semibold text-[var(--app-fg)]">{f.label}</p>
                     <p className="mt-0.5 text-[12px] leading-relaxed text-[var(--app-muted)]">{f.help}</p>
                     {override ? (
@@ -216,7 +216,7 @@ export function RulesForm({ value, onChange, base, mode = 'base', readOnly = fal
                       </div>
                     ) : null}
                   </div>
-                  <div className={cn(override && !overridden && 'opacity-50')}>
+                  <div className={cn('min-w-0', override && !overridden && 'opacity-50')}>
                     <Control
                       section={s.id}
                       field={f}

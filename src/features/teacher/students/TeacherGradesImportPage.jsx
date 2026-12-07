@@ -280,7 +280,7 @@ export function TeacherGradesImportPage({ embedded = false }) {
         />
       )}
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
       <div className="flex min-w-0 flex-col gap-5">
         <ImportStepCard step={1} title="Cours concerné" state={cardState(Boolean(selectedCourse), true)} description="Les notes importées sont rattachées à ce cours ; les étudiants absents du cours y sont inscrits.">
           <GradeImportCourseSelector
@@ -347,7 +347,7 @@ export function TeacherGradesImportPage({ embedded = false }) {
 
             {pendingFile && selectedCourse && !busy ? (
               <div className="flex flex-wrap items-center gap-3">
-                <Button type="button" variant="primary" disabled={!canAnalyze} onClick={runPreview}>
+                <Button type="button" variant="primary" disabled={!canAnalyze} onClick={runPreview} className="w-full sm:w-auto">
                   <FileSearch size={16} aria-hidden />
                   Analyser le fichier
                 </Button>
@@ -410,7 +410,7 @@ export function TeacherGradesImportPage({ embedded = false }) {
           </ImportStepCard>
         ) : null}
       </div>
-      <aside className="lg:sticky lg:top-20 lg:self-start" aria-label="Suivi de l’import">
+      <aside className="min-w-0 xl:sticky xl:top-20 xl:self-start" aria-label="Suivi de l’import">
         <ImportChecklist steps={steps} />
       </aside>
       </div>

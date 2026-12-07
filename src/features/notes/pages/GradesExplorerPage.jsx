@@ -83,9 +83,9 @@ function LevelSummary({ data }) {
   const podium = [...data.students].filter((s) => s.rank && s.rank <= 3).sort((a, b) => a.rank - b.rank)
   const scale = data.grading?.scale_max ?? 10
   return (
-    <div className="grid gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
-      <div className="flex flex-col gap-4">
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+    <div className="grid gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      <div className="flex min-w-0 flex-col gap-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4">
           <Metric label="Étudiants" value={summary.students} hint={`${data.courses_published}/${data.courses_total} fiches publiées`} />
           <Metric label="Moyenne de la promotion" value={fmtNote(summary.averages.mean)} hint={`médiane ${fmtNote(summary.averages.median)} / ${scale}`} />
           <Metric label="Réussite" value={fmtPct(summary.success_rate)} hint="admis, avec ou sans dette" />
@@ -93,7 +93,7 @@ function LevelSummary({ data }) {
         </div>
         <DecisionBar decisions={summary.decisions} total={summary.students} />
       </div>
-      <div className="border-t border-[var(--app-border)] pt-4 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+      <div className="min-w-0 border-t border-[var(--app-border)] pt-4 xl:border-l xl:border-t-0 xl:pl-4 xl:pt-0">
         <p className="text-[11.5px] font-medium text-[var(--app-muted)]">Meilleures moyennes</p>
         {podium.length ? (
           <ol className="mt-2 flex flex-col gap-1.5">

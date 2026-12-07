@@ -50,7 +50,7 @@ function ModulesTimeline({ year, modules }) {
           )
         })}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-[var(--app-muted)]">
+      <div className="mt-1 flex justify-between gap-2 text-[11px] text-[var(--app-muted)]">
         <span>{fmt(year.start_date)}</span>
         <span>{fmt(year.end_date)}</span>
       </div>
@@ -108,7 +108,7 @@ export function CalendarTab({ canEdit }) {
   }
 
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
+    <div className="grid items-start gap-6 xl:grid-cols-[300px_minmax(0,1fr)]">
       <SectionCard
         title="Années académiques"
         flush
@@ -135,7 +135,7 @@ export function CalendarTab({ canEdit }) {
                     focusId === y.id ? 'bg-brand-50/70 dark:bg-white/[0.05]' : 'hover:bg-[var(--app-hover)]',
                   )}
                 >
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-[13.5px] font-semibold text-[var(--app-fg)]">{y.year}</span>
                     <span className="block text-[11.5px] text-[var(--app-muted)]">
                       {fmt(y.start_date)} → {fmt(y.end_date)}
@@ -174,8 +174,8 @@ export function CalendarTab({ canEdit }) {
                 <ModulesTimeline year={focus} modules={modules} />
                 <ul className="mt-4 divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)]">
                   {modules.map((m) => (
-                    <li key={m.id} className="flex items-center justify-between gap-3 px-4 py-2.5 text-[13px]">
-                      <span>
+                    <li key={m.id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-[13px] sm:px-4">
+                      <span className="min-w-0">
                         <span className="font-semibold text-[var(--app-fg)]">Module {m.number}</span>
                         <span className="text-[var(--app-muted)]">
                           {' '}

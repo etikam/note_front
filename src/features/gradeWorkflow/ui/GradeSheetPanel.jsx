@@ -16,7 +16,7 @@ function StepNode({ label, sublabel, state, vacant, publishes, first }) {
   const done = state === 'done'
   const current = state === 'current'
   return (
-    <li className="relative flex min-w-0 flex-1 flex-col items-center text-center">
+    <li className="relative flex min-w-[5.5rem] flex-1 flex-col items-center text-center">
       {!first ? (
         <span
           aria-hidden
@@ -79,7 +79,7 @@ function History({ events }) {
                     {e.step_label ? <span className="text-[var(--app-muted)]"> · {e.step_label}</span> : null}
                     {e.actor ? <span className="text-[var(--app-muted)]"> · {e.actor}</span> : null}
                   </p>
-                  {e.comment ? <p className="mt-1 rounded-md bg-[var(--app-subtle)] px-2.5 py-1.5 text-[var(--app-fg-soft)]">{e.comment}</p> : null}
+                  {e.comment ? <p className="mt-1 rounded-md bg-[var(--app-subtle)] px-2.5 py-1.5 text-[var(--app-fg-soft)] [overflow-wrap:anywhere]">{e.comment}</p> : null}
                   <p className="mt-0.5 text-[11px] text-[var(--app-muted)]">{formatDateTime(e.created_at)}</p>
                 </div>
               </li>
@@ -197,7 +197,7 @@ export function GradeSheetPanel({ courseId, reloadKey = 0, onSheet }) {
   return (
     <section className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3 px-4 pb-2 pt-3.5">
-        <div className="min-w-0">
+        <div className="min-w-[min(100%,18rem)] flex-1">
           <h2 className="flex flex-wrap items-center gap-2 text-sm font-semibold text-[var(--app-fg)]">
             Fiche de notes
             <StatusPill tone={status.tone}>{sheetStatusText(sheet)}</StatusPill>
@@ -207,7 +207,7 @@ export function GradeSheetPanel({ courseId, reloadKey = 0, onSheet }) {
               </span>
             ) : null}
           </h2>
-          <p className={cn('mt-1 flex items-start gap-1.5 text-[12.5px]', hint.warn ? 'text-amber-800 dark:text-amber-200' : 'text-[var(--app-muted)]')}>
+          <p className={cn('mt-1 flex items-start gap-1.5 text-[12.5px] [overflow-wrap:anywhere]', hint.warn ? 'text-amber-800 dark:text-amber-200' : 'text-[var(--app-muted)]')}>
             {hint.warn ? <AlertTriangle size={14} className="mt-0.5 shrink-0" aria-hidden /> : null}
             {hint.text}
           </p>

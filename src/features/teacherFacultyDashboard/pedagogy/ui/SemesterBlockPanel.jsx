@@ -101,10 +101,10 @@ export function SemesterBlockPanel({ academicYearId, academicYearLabel, activeSe
   }
 
   return (
-    <Card className="rounded-2xl border border-[var(--app-border)] p-5 sm:p-6 shadow-sm overflow-hidden">
+    <Card className="rounded-2xl border border-[var(--app-border)] p-4 sm:p-6 shadow-sm overflow-hidden">
       <div className="relative">
-        <div className="relative flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div className="flex min-w-0 gap-3">
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
+          <div className="flex min-w-[min(100%,18rem)] flex-1 gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-500/15 text-brand-700 ring-1 ring-brand-500/20 dark:bg-brand-400/15 dark:text-brand-200 dark:ring-brand-400/25">
               <Layers size={22} strokeWidth={2} aria-hidden />
             </span>
@@ -133,7 +133,7 @@ export function SemesterBlockPanel({ academicYearId, academicYearLabel, activeSe
         </div>
       </div>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2">
+      <div className="mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-4">
         <div className="rounded-xl border border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_96%,var(--app-canvas))] p-4 dark:bg-white/[0.04]">
           <p className="text-[11px] font-bold uppercase tracking-wide text-violet-700 dark:text-violet-300">Bloc pair</p>
           <p className="mt-1.5 text-xs text-[var(--app-muted)]">Progression depuis les positions impaires S1, S3, S5.</p>

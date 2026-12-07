@@ -192,7 +192,7 @@ export default function NominationsPage() {
         </SectionCard>
       ) : (
         <>
-          <div className="mb-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
             <StatTile icon={BadgeCheck} tone="brand" label="Mandats actifs" value={stats.active} loading={loading} />
             <StatTile icon={UserRoundX} tone="warning" label="Postes vacants" value={stats.vacancies} hint="Rôles à titulaire limité" loading={loading} />
             <StatTile icon={Hourglass} label={`Fin sous ${SOON_DAYS} jours`} value={stats.soon} loading={loading} />

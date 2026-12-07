@@ -7,7 +7,8 @@ import { Popover, PopoverContent, PopoverTrigger } from '@/shared/ui/Popover'
 import { Highlight } from './MaquetteFilters'
 import { SEMESTER_CREDITS, hoursTotal } from './maquetteModel'
 
-const COLS = 'sm:grid-cols-[7.5rem_minmax(0,1fr)_3rem_12rem_6.5rem_11rem]'
+/** Colonnes alignées seulement quand la place réelle le permet (barre latérale comprise). */
+const COLS = 'xl:grid-cols-[7.5rem_minmax(0,1fr)_3rem_12rem_6.5rem_11rem]'
 
 function initials(name) {
   return (name || '?').split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join('').toUpperCase()
@@ -89,19 +90,19 @@ function CourseRow({ course, q }) {
           {hasDetails ? (open ? <ChevronDown size={12} aria-hidden /> : <ChevronRight size={12} aria-hidden />) : <span className="w-3" />}
           <Highlight text={course.code} q={q} />
         </span>
-        <span className="col-span-2 min-w-0 font-medium sm:col-span-1">
+        <span className="col-span-2 min-w-0 font-medium [overflow-wrap:anywhere] xl:col-span-1">
           <Highlight text={course.name} q={q} />
           {searchHitsDetails ? <span className="ml-2 text-[10.5px] font-normal text-[var(--app-muted)]">(voir le détail)</span> : null}
         </span>
-        <span className="tabular-nums sm:text-center">
-          <span className="font-semibold">{course.credits}</span> <span className="text-[var(--app-muted)] sm:hidden">crédits</span>
+        <span className="tabular-nums xl:text-center">
+          <span className="font-semibold">{course.credits}</span> <span className="text-[var(--app-muted)] xl:hidden">crédits</span>
         </span>
         <span className="text-[11.5px]"><Hours hours={info.hours} /></span>
         <span><Evaluation evaluation={info.evaluation} /></span>
         <span className="min-w-0 text-[12px]"><Teacher course={course} q={q} /></span>
       </button>
       {open ? (
-        <div className="grid gap-3 bg-[var(--app-subtle)]/50 px-3 pb-3 pt-2 text-[12.5px] leading-relaxed sm:grid-cols-2 sm:pl-[8.5rem]">
+        <div className="grid gap-3 bg-[var(--app-subtle)]/50 px-3 pb-3 pt-2 text-[12.5px] leading-relaxed sm:grid-cols-2 xl:pl-[8.5rem]">
           {info.objectives ? (
             <div>
               <p className="mb-0.5 text-[11.5px] font-semibold text-[var(--app-muted)]">Objectifs</p>
@@ -131,7 +132,7 @@ function UnitBlock({ unit, index, q, collapsed, onToggle, editable, onOpen, onEd
         unit.issue ? 'border-secondary-400/70' : 'border-[var(--app-border)]',
       )}
     >
-      <header className="flex items-center gap-3 px-3 py-2.5">
+      <header className="flex items-center gap-2 px-3 py-2.5 sm:gap-3">
         <span
           aria-hidden
           className={cn('h-8 w-1 shrink-0 rounded-full', unit.issue ? 'bg-secondary-500' : index % 2 ? 'bg-brand-400' : 'bg-brand-600 dark:bg-brand-500')}
@@ -141,9 +142,9 @@ function UnitBlock({ unit, index, q, collapsed, onToggle, editable, onOpen, onEd
         </button>
         <button type="button" onClick={onOpen} className="min-w-0 flex-1 text-left outline-none focus-visible:underline">
           <span className="font-mono text-[11.5px] font-bold text-brand-700 dark:text-brand-300"><Highlight text={unit.code} q={q} /></span>
-          <span className="block text-[13.5px] font-semibold leading-snug"><Highlight text={unit.name} q={q} /></span>
+          <span className="block text-[13.5px] font-semibold leading-snug [overflow-wrap:anywhere]"><Highlight text={unit.name} q={q} /></span>
         </button>
-        <span className="hidden shrink-0 text-[11.5px] text-[var(--app-muted)] sm:inline">
+        <span className="hidden shrink-0 text-[11.5px] text-[var(--app-muted)] sm:inline md:hidden lg:inline">
           {unit.courses.length} cours{unit.unassigned ? ` · ${unit.unassigned} sans enseignant` : ''}
         </span>
         <span
@@ -179,7 +180,7 @@ function UnitBlock({ unit, index, q, collapsed, onToggle, editable, onOpen, onEd
       </header>
       {collapsed ? null : courses.length ? (
         <>
-          <div className={cn('hidden gap-x-3 border-t border-[var(--app-border)] bg-[var(--app-subtle)]/60 px-3 py-1.5 text-[11px] font-medium text-[var(--app-muted)] sm:grid', COLS)}>
+          <div className={cn('hidden gap-x-3 border-t border-[var(--app-border)] bg-[var(--app-subtle)]/60 px-3 py-1.5 text-[11px] font-medium text-[var(--app-muted)] xl:grid', COLS)}>
             <span className="pl-4">Code</span>
             <span>Cours</span>
             <span className="text-center">Crédits</span>
@@ -227,7 +228,7 @@ export function ParcoursView({ view, q, editable, onAddUnit, onOpenUnit, onEditU
 
   if (!view.semesters.length && !view.unplaced.length) {
     return (
-      <p className="rounded-2xl border border-dashed border-[var(--app-border)] px-6 py-12 text-center text-[13px] text-[var(--app-muted)]">
+      <p className="rounded-2xl border border-dashed border-[var(--app-border)] px-4 py-12 text-center sm:px-6 text-[13px] text-[var(--app-muted)]">
         Aucun résultat pour ces filtres.
       </p>
     )
@@ -271,14 +272,14 @@ export function ParcoursView({ view, q, editable, onAddUnit, onOpenUnit, onEditU
                 <span className="flex h-7 min-w-7 items-center justify-center rounded-lg bg-brand-600 px-1.5 text-[11px] font-bold text-white dark:bg-brand-500">
                   {String(slot.level.cycle)[0]}{slot.level.number}
                 </span>
-                <h3 className="font-heading text-[15px] font-semibold">{slot.level.name}</h3>
+                <h3 className="min-w-0 font-heading text-[15px] font-semibold [overflow-wrap:anywhere]">{slot.level.name}</h3>
                 {levelAction?.(slot.level)}
                 <span className="h-px flex-1 bg-[var(--app-border)]" aria-hidden />
               </div>
             ) : null}
             <section aria-label={`Semestre ${slot.semester}`} className="flex flex-col gap-2">
               <header className="flex flex-wrap items-end justify-between gap-2">
-                <div>
+                <div className="min-w-0">
                   <h4 className="font-heading text-[14px] font-semibold">Semestre {slot.semester}</h4>
                   <p className="text-[12px] text-[var(--app-muted)]">
                     {[slot.moduleLabel, `${slot.units.length} UE`, `${slot.courseCount} cours`, slot.hours ? `${slot.hours} h` : null]

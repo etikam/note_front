@@ -115,7 +115,7 @@ export function CreateRoleDialog({ open, onClose, onCreated }) {
             value={form.description}
             onChange={(e) => set('description', e.target.value)}
             rows={2}
-            className="w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+            className="w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none sm:text-sm focus:ring-2 focus:ring-[var(--ring-focus)]"
           />
         </Field>
         {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-[13px] text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p> : null}

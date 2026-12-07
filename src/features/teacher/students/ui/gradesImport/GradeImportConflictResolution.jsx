@@ -54,7 +54,7 @@ export function GradeImportConflictResolution({ conflicts, disabled = false, onC
         </p>
       </div>
       <div className="max-h-[40vh] overflow-auto rounded-xl border border-[var(--app-border)]">
-        <table className="w-full text-left text-xs">
+        <table className="w-full min-w-[32rem] text-left text-xs">
           <thead>
             <tr className="border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,var(--app-canvas))] text-[11px] font-semibold text-[var(--app-muted)]">
               <th className="py-2 pl-3 pr-2">Étudiant</th>

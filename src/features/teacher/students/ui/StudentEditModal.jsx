@@ -30,7 +30,7 @@ const GENDER_OPTIONS = [
 ]
 
 const inputClass = cn(
-  'w-full rounded-xl border px-3 py-2.5 text-sm',
+  'w-full rounded-xl border px-3 py-2.5 text-base sm:text-sm',
   'bg-white dark:bg-[var(--app-elevated)] border-zinc-200 dark:border-[var(--app-border)]',
   'text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500',
   'focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-brand-400',
@@ -240,7 +240,7 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
       role="presentation"
       onClick={onClose}
     >
@@ -250,12 +250,12 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
         aria-labelledby={titleId}
         aria-describedby={descId}
         className={cn(
-          'relative w-full max-w-3xl max-h-[min(90vh,920px)] flex flex-col rounded-2xl border shadow-2xl',
+          'relative w-full max-w-3xl max-h-[min(92dvh,920px)] flex flex-col rounded-2xl border shadow-2xl',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 px-5 sm:px-6 pt-5 pb-3 border-b border-[var(--app-border)]">
+        <div className="flex shrink-0 items-start justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-[var(--app-border)]">
           <div className="flex items-start gap-3 min-w-0">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600/15 text-brand-600 dark:text-brand-400 ring-1 ring-brand-600/20">
               <Pencil size={22} aria-hidden />
@@ -280,7 +280,7 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1 overflow-y-auto px-5 sm:px-6 py-4 space-y-6">
+          <div className="min-h-0 flex-1 overflow-y-auto px-4 sm:px-6 py-4 space-y-6">
             {formError ? (
               <div
                 className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
@@ -598,11 +598,11 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
             </section>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] px-5 sm:px-6 py-4">
-            <div className="flex items-center gap-2 text-xs text-[var(--app-muted)]">
+          <div className="flex shrink-0 flex-wrap items-center justify-between gap-3 border-t border-[var(--app-border)] px-4 sm:px-6 py-3 sm:py-4">
+            <div className="flex min-w-0 items-center gap-2 text-xs text-[var(--app-muted)]">
               {!student.photo_url ? (
                 <span
-                  className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600/15 text-[10px] font-bold text-brand-700 dark:text-brand-300"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-600/15 text-[10px] font-bold text-brand-700 dark:text-brand-300"
                   aria-hidden
                 >
                   {initialsFromStudent(student)}
@@ -611,12 +611,12 @@ export function StudentEditModal({ open, onClose, student, onSaved }) {
                 <img
                   src={student.photo_url}
                   alt=""
-                  className="h-8 w-8 rounded-lg object-cover ring-1 ring-[var(--app-border)]"
+                  className="h-8 w-8 shrink-0 rounded-lg object-cover ring-1 ring-[var(--app-border)]"
                 />
               )}
               <span>Les modifications sont tracées côté serveur.</span>
             </div>
-            <div className="flex flex-wrap justify-end gap-2">
+            <div className="flex w-full flex-col-reverse gap-2 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-end">
               <Button type="button" variant="ghost" onClick={onClose} disabled={submitting}>
                 Annuler
               </Button>

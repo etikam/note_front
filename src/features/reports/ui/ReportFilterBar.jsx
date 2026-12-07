@@ -5,7 +5,7 @@ import { SEMESTERS } from '@/features/notes/model/notesModel'
 import { cn } from '@/shared/lib/cn'
 
 export const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
+  'h-9 min-w-0 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
 
 /**
  * Barre de filtres des rapports (``useReportFilters``) : périmètre en arbre (département ou
@@ -16,7 +16,7 @@ export function ReportFilterBar({ filters: f, programOnly = false, showLevel = t
   return (
     <div className={cn('flex flex-wrap items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-2', className)}>
       <ScopeSelect
-        className={cn(SELECT, 'max-w-[20rem]')}
+        className={cn(SELECT, 'w-full sm:w-auto sm:max-w-[20rem]')}
         options={f.scopeOptions}
         departmentId={programOnly ? '' : f.departmentId}
         programId={f.programId}
@@ -26,7 +26,7 @@ export function ReportFilterBar({ filters: f, programOnly = false, showLevel = t
       />
       {showLevel ? (
         <select
-          className={SELECT}
+          className={cn(SELECT, 'flex-1 sm:flex-none')}
           value={f.levelId}
           onChange={(e) => f.setLevel(e.target.value)}
           disabled={!f.levels.length}
@@ -42,7 +42,7 @@ export function ReportFilterBar({ filters: f, programOnly = false, showLevel = t
         </select>
       ) : null}
       {showSemester ? (
-        <select className={SELECT} value={f.semester} onChange={(e) => f.setSemester(e.target.value)} aria-label="Semestre">
+        <select className={cn(SELECT, 'flex-1 sm:flex-none')} value={f.semester} onChange={(e) => f.setSemester(e.target.value)} aria-label="Semestre">
           <option value="">Année entière</option>
           {SEMESTERS.map((n) => (
             <option key={n} value={n}>
@@ -56,7 +56,7 @@ export function ReportFilterBar({ filters: f, programOnly = false, showLevel = t
           <RotateCcw size={13} aria-hidden /> Réinitialiser
         </button>
       ) : null}
-      {children ? <div className="ml-auto flex flex-wrap items-center gap-2">{children}</div> : null}
+      {children ? <div className="flex w-full min-w-0 flex-wrap items-center gap-2 sm:ml-auto sm:w-auto">{children}</div> : null}
     </div>
   )
 }

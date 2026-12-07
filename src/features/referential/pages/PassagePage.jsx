@@ -66,7 +66,7 @@ function OverrideCell({ row, value, parity, onChange }) {
       <select
         value={value?.action ?? ''}
         onChange={(e) => onChange(e.target.value ? { ...value, action: e.target.value } : null)}
-        className="h-8 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-[12px]"
+        className="h-8 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2 text-base sm:text-[12px]"
         aria-label={`Ajuster la décision de ${row.student.name}`}
       >
         {options.map((o) => <option key={o.v} value={o.v}>{o.label}</option>)}
@@ -76,7 +76,7 @@ function OverrideCell({ row, value, parity, onChange }) {
           value={value.justification ?? ''}
           onChange={(e) => onChange({ ...value, justification: e.target.value })}
           placeholder="Justification (obligatoire)"
-          className={cn('h-8 rounded-lg border px-2 text-[12px]', value.justification?.trim() ? 'border-[var(--app-border)]' : 'border-red-400')}
+          className={cn('h-8 rounded-lg border px-2 text-base sm:text-[12px]', value.justification?.trim() ? 'border-[var(--app-border)]' : 'border-red-400')}
         />
       ) : null}
     </div>
@@ -90,7 +90,7 @@ function Report({ report, onClose }) {
       title={`Passage exécuté — ${report.parity_label}`}
       description={`${report.year.label}${report.source_year ? ` (depuis ${report.source_year.label})` : ''} · ${formatDate(report.executed_at)}${report.executed_by ? ` · ${report.executed_by}` : ''}`}
       actions={
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="ghost" onClick={() => downloadPassageCsv(report.id, `passage-${report.year.label}-${report.parity}.csv`)}>
             <Download size={14} aria-hidden /> Rapport CSV
           </Button>
@@ -98,7 +98,7 @@ function Report({ report, onClose }) {
         </div>
       }
     >
-      <dl className="grid grid-cols-2 gap-2 sm:grid-cols-6">
+      <dl className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2">
         {[
           ['Passent', (t.passed ?? 0) + (t.forced ?? 0), 'passed'],
           ['Redoublent', t.repeat ?? 0, 'repeat'],
@@ -118,7 +118,7 @@ function Report({ report, onClose }) {
           <h4 className="mb-2 text-[12.5px] font-semibold">Restés en attente</h4>
           <ul className="space-y-1 text-[12.5px]">
             {report.lines.filter((l) => l.decision === 'held').map((l) => (
-              <li key={l.student.id} className="flex flex-wrap gap-2">
+              <li key={l.student.id} className="flex min-w-0 flex-wrap gap-x-2 [overflow-wrap:anywhere]">
                 <span className="font-mono font-semibold">{l.student.matricule}</span> {l.student.name}
                 <span className="text-[var(--app-muted)]">— {l.reasons.join(' ')}</span>
               </li>
@@ -141,8 +141,8 @@ function History({ yearId, reloadKey }) {
       <ul className="divide-y divide-[var(--app-border)]">
         {rows.map((p) => (
           <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 py-2.5 text-[12.5px]">
-            <span className="flex items-center gap-2">
-              <FileClock size={15} className="text-[var(--app-muted)]" aria-hidden />
+            <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5">
+              <FileClock size={15} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
               <span className="font-semibold">{p.parity_label}</span>
               <span className="text-[var(--app-muted)]">{formatDate(p.executed_at)}{p.executed_by ? ` · ${p.executed_by}` : ''}</span>
             </span>
@@ -239,21 +239,21 @@ export default function PassagePage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6">
+      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:p-6">
         <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-brand-700 dark:text-brand-300">Passage de semestre · {ref.yearLabel}</p>
-        <h1 className="mt-1 font-heading text-[24px] font-semibold tracking-tight">Faire avancer les étudiants éligibles</h1>
+        <h1 className="mt-1 font-heading text-[22px] font-semibold tracking-tight sm:text-[24px]">Faire avancer les étudiants éligibles</h1>
         <p className="mt-1.5 max-w-3xl text-[13px] text-[var(--app-fg-soft)]">
           À l’ouverture d’un bloc du calendrier, chaque étudiant est examiné selon le règlement : il passe, redouble, est diplômé ou reste en attente.
           Simulez, ajustez si besoin, puis exécutez : le rapport est conservé.
         </p>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-3">
           {Object.entries(BLOCKS).map(([id, b]) => (
             <button
               key={id}
               type="button"
               onClick={() => { setReport(null); setParams({ parity: id }, { replace: true }) }}
               className={cn(
-                'rounded-2xl border p-4 text-left transition-colors',
+                'min-w-0 rounded-2xl border p-4 text-left transition-colors',
                 parity === id ? 'border-brand-500 bg-[var(--app-elevated)] shadow-md ring-2 ring-brand-500/20' : 'border-[var(--app-border)] bg-[var(--app-elevated)]/60 hover:border-brand-400/60',
               )}
             >
@@ -261,7 +261,7 @@ export default function PassagePage() {
                 <span className="flex items-center gap-2 font-heading text-[15px] font-semibold"><CalendarRange size={16} aria-hidden /> {b.title}</span>
                 {data?.year?.active_parity === id ? <span className="rounded-full bg-green-100 px-2 py-0.5 text-[10.5px] font-semibold uppercase text-green-800 dark:bg-green-500/15 dark:text-green-200">ouvert</span> : null}
               </span>
-              <span className="mt-1 block font-mono text-[12px] text-brand-700 dark:text-brand-300">{b.semesters}</span>
+              <span className="mt-1 block font-mono text-[12px] text-brand-700 [overflow-wrap:anywhere] dark:text-brand-300">{b.semesters}</span>
               <span className="mt-1 block text-[12px] text-[var(--app-muted)]">{b.when}</span>
             </button>
           ))}
@@ -322,36 +322,38 @@ export default function PassagePage() {
                   <span className="flex items-center gap-1"><DecisionPill decision={k} /><span className="pr-1 text-[12px] font-semibold tabular-nums">{totals[k]}</span></span>
                 </button>
               ))}
-              <SearchInput value={q} onChange={setQ} placeholder="Matricule ou nom" className="ml-auto max-w-xs" />
+              <SearchInput value={q} onChange={setQ} placeholder="Matricule ou nom" className="w-full sm:ml-auto sm:w-auto sm:max-w-xs" />
             </div>
             {groups.map((g) => (
               <div key={g.key}>
                 <h4 className="bg-[var(--app-subtle)]/60 px-4 py-1.5 text-[11.5px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">
                   {g.program.department} · {g.key}
                 </h4>
-                <table className="w-full text-[13px]">
-                  <tbody>
-                    {g.rows.map((r) => (
-                      <tr key={r.student.id} className="border-b border-[var(--app-border)] align-top last:border-0">
-                        <td className="w-[14rem] px-4 py-2.5">
-                          <Link to={`/teacher/students/${r.student.id}`} className="font-medium hover:underline">{r.student.name}</Link>
-                          <span className="block font-mono text-[11px] text-[var(--app-muted)]">{r.student.matricule}{r.status === 'repeating' ? ' · redoublant' : ''}</span>
-                        </td>
-                        <td className="w-[11rem] px-2 py-2.5 text-[12px] tabular-nums">
-                          S{r.from.semester}
-                          {r.to.semester ? <> <ArrowRight size={11} className="inline text-[var(--app-muted)]" aria-hidden /> S{r.to.semester}{r.to.level && r.to.level !== r.from.level ? <span className="text-[var(--app-muted)]"> · {r.to.level}</span> : null}</> : null}
-                        </td>
-                        <td className="w-[9rem] px-2 py-2.5"><DecisionPill decision={r.final} /></td>
-                        <td className="px-2 py-2.5 text-[12px] leading-snug text-[var(--app-fg-soft)]">{r.reasons.join(' ') || '—'}</td>
-                        <td className="px-4 py-2.5">
-                          {data.can_execute ? (
-                            <OverrideCell row={r} parity={parity} value={overrides[r.student.id]} onChange={(v) => setOverrides((o) => ({ ...o, [r.student.id]: v }))} />
-                          ) : null}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
+                <div className="overflow-x-auto">
+                  <table className="w-full min-w-[48rem] text-[13px]">
+                    <tbody>
+                      {g.rows.map((r) => (
+                        <tr key={r.student.id} className="border-b border-[var(--app-border)] align-top last:border-0">
+                          <td className="w-[14rem] px-4 py-2.5">
+                            <Link to={`/teacher/students/${r.student.id}`} className="font-medium hover:underline">{r.student.name}</Link>
+                            <span className="block font-mono text-[11px] text-[var(--app-muted)]">{r.student.matricule}{r.status === 'repeating' ? ' · redoublant' : ''}</span>
+                          </td>
+                          <td className="w-[11rem] px-2 py-2.5 text-[12px] tabular-nums">
+                            S{r.from.semester}
+                            {r.to.semester ? <> <ArrowRight size={11} className="inline text-[var(--app-muted)]" aria-hidden /> S{r.to.semester}{r.to.level && r.to.level !== r.from.level ? <span className="text-[var(--app-muted)]"> · {r.to.level}</span> : null}</> : null}
+                          </td>
+                          <td className="w-[9rem] px-2 py-2.5"><DecisionPill decision={r.final} /></td>
+                          <td className="px-2 py-2.5 text-[12px] leading-snug text-[var(--app-fg-soft)]">{r.reasons.join(' ') || '—'}</td>
+                          <td className="px-4 py-2.5">
+                            {data.can_execute ? (
+                              <OverrideCell row={r} parity={parity} value={overrides[r.student.id]} onChange={(v) => setOverrides((o) => ({ ...o, [r.student.id]: v }))} />
+                            ) : null}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             ))}
             {!groups.length ? <EmptyState compact title="Aucun étudiant pour ce filtre" /> : null}
@@ -368,13 +370,13 @@ export default function PassagePage() {
         title={`Exécuter le passage — ${BLOCKS[parity].title.toLowerCase()}`}
         description="Les inscriptions sont mises à jour et le bloc est ouvert pour l’année. Les étudiants en attente pourront être repris par un nouveau passage."
         footer={
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="ghost" onClick={() => setConfirm(false)} disabled={busy}>Annuler</Button>
             <Button onClick={run} disabled={busy}>{busy ? 'Exécution…' : 'Exécuter'}</Button>
           </div>
         }
       >
-        <dl className="mb-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
+        <dl className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-2">
           {['passed', 'forced', 'repeat', 'graduated', 'held'].filter((k) => totals[k]).map((k) => (
             <div key={k} className="rounded-lg bg-[var(--app-subtle)] px-3 py-2">
               <dd className="font-heading text-[18px] font-semibold tabular-nums">{totals[k]}</dd>
@@ -390,7 +392,7 @@ export default function PassagePage() {
         />
         <label className="mt-3 block text-[12.5px] font-medium">
           Note pour le rapport <span className="font-normal text-[var(--app-muted)]">(facultatif)</span>
-          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px]" placeholder="Ex. Après le jury du 2 février" />
+          <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} className="mt-1 h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base sm:text-[13px]" placeholder="Ex. Après le jury du 2 février" />
         </label>
       </Dialog>
     </div>

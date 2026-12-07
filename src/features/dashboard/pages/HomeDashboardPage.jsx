@@ -41,7 +41,7 @@ function KpiRow({ data, loading }) {
   const k = data?.kpis ?? {}
   const unassigned = data?.todo?.unassigned_courses ?? 0
   return (
-    <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-3">
       <StatTile icon={GraduationCap} tone="brand" label="Étudiants inscrits" value={k.students ?? 0} hint={loading ? null : `${k.students_active ?? 0} comptes activés`} loading={loading} />
       <StatTile icon={UsersRound} label="Enseignants intervenants" value={k.teachers ?? 0} hint={loading ? null : `sur ${k.programs ?? 0} programme(s)`} loading={loading} />
       <StatTile icon={BookOpen} label="Cours de l’année" value={k.courses ?? 0} hint={loading ? null : unassigned ? `${unassigned} sans enseignant` : 'tous affectés'} tone={unassigned ? 'warning' : 'neutral'} loading={loading} />
@@ -211,7 +211,7 @@ export default function HomeDashboardPage() {
       header: 'Programme',
       sortValue: (p) => p.code,
       cell: (p) => (
-        <span className="flex flex-col">
+        <span className="flex min-w-0 flex-col">
           <span className="font-medium text-[var(--app-fg)]">{p.code}</span>
           {p.name !== p.code ? <span className="truncate text-[11.5px] text-[var(--app-muted)]">{p.name}</span> : null}
         </span>
@@ -295,7 +295,7 @@ export default function HomeDashboardPage() {
                       <p className="mb-2 text-[12px] font-semibold text-[var(--app-fg-soft)]">En validation, par étape</p>
                       <ul className="flex flex-wrap gap-2">
                         {data.sheets.review_by_step.map((s) => (
-                          <li key={s.label} className="rounded-lg border border-[var(--app-border)] px-3 py-1.5 text-[12.5px]">
+                          <li key={s.label} className="max-w-full rounded-lg border border-[var(--app-border)] px-3 py-1.5 text-[12.5px] [overflow-wrap:anywhere]">
                             <span className="text-[var(--app-fg-soft)]">{s.label}</span>
                             <span className="ml-2 font-semibold tabular-nums text-[var(--app-fg)]">{s.count}</span>
                           </li>
@@ -324,7 +324,7 @@ export default function HomeDashboardPage() {
             />
           </SectionCard>
 
-          <div className="grid items-start gap-6 lg:grid-cols-2">
+          <div className="grid items-start gap-6 xl:grid-cols-2">
             <SectionCard title="Effectifs par niveau" description="Étudiants inscrits (hors exclus et diplômés)">
               {loading ? (
                 <SkeletonLines lines={5} />

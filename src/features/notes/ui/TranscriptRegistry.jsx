@@ -167,7 +167,7 @@ export function TranscriptRegistry() {
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-2">
         <SearchInput value={q} onChange={setQ} placeholder="Numéro, code, étudiant, matricule" className="w-full max-w-xs" ariaLabel="Rechercher un relevé" />
         <select
-          className={SELECT}
+          className={`${SELECT} flex-1 sm:flex-none`}
           value={stateFilter}
           onChange={(e) => {
             setStateFilter(e.target.value)
@@ -222,7 +222,7 @@ export function TranscriptRegistry() {
         <label className="block text-[12.5px] font-medium text-[var(--app-fg-soft)]">
           Motif de l’annulation
           <textarea
-            className="mt-1 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+            className="mt-1 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none sm:text-[13px] focus:ring-2 focus:ring-[var(--ring-focus)]"
             rows={3}
             maxLength={300}
             value={reason}

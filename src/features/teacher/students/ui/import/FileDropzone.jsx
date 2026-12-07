@@ -61,7 +61,7 @@ export const FileDropzone = forwardRef(function FileDropzone(
         }
       }}
       className={cn(
-        'group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed px-6 py-10 text-center outline-none transition-colors',
+        'group relative cursor-pointer overflow-hidden rounded-2xl border-2 border-dashed px-4 py-8 text-center sm:px-6 sm:py-10 outline-none transition-colors',
         'focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--app-canvas)]',
         disabled && 'pointer-events-none opacity-50',
         drag

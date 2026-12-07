@@ -83,7 +83,7 @@ export function ScopeSelect({ options, departmentId, programId, onChange, classN
           type="button"
           disabled={isDisabled}
           aria-label="Périmètre"
-          className={cn('inline-flex min-w-[12rem] items-center gap-2 text-left', className)}
+          className={cn('inline-flex min-w-[min(100%,12rem)] items-center gap-2 text-left', className)}
         >
           <Icon size={14} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
           <span className="min-w-0 flex-1 truncate">
@@ -100,7 +100,7 @@ export function ScopeSelect({ options, departmentId, programId, onChange, classN
             value={q}
             onChange={(e) => setQ(e.target.value)}
             placeholder="Rechercher un département ou un programme"
-            className="mb-1.5 h-8 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] px-2.5 text-[12.5px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+            className="mb-1.5 h-8 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] px-2.5 text-base focus:outline-none focus:ring-2 sm:text-[12.5px] focus:ring-[var(--ring-focus)]"
             aria-label="Rechercher"
           />
         ) : null}
@@ -136,8 +136,8 @@ export function ScopeSelect({ options, departmentId, programId, onChange, classN
                 ) : (
                   <p className="flex items-center gap-2 px-2.5 pb-0.5 pt-1.5 text-[11.5px] font-semibold text-[var(--app-muted)]">
                     <Building2 size={13} aria-hidden />
-                    <span className="truncate">{d.name || d.code}</span>
-                    <span className="font-normal">· {d.code}</span>
+                    <span className="min-w-0 truncate">{d.name || d.code}</span>
+                    <span className="shrink-0 font-normal">· {d.code}</span>
                   </p>
                 )}
                 <div className="ml-[18px] border-l border-[var(--app-border)] pl-2">

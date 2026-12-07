@@ -82,7 +82,7 @@ export function ChecksList({ checks, defaultOpen = false }) {
   return (
     <div className="space-y-1.5">
       {errors.map((c, i) => (
-        <p key={`e${i}`} className="flex gap-1.5 text-[12px] leading-snug text-red-800 dark:text-red-200">
+        <p key={`e${i}`} className="flex gap-1.5 text-[12px] leading-snug text-red-800 [overflow-wrap:anywhere] dark:text-red-200">
           <XCircle size={14} className="mt-px shrink-0" aria-hidden /> {c.message}
         </p>
       ))}
@@ -143,7 +143,7 @@ export function CurriculumActionDialog({ pending, onClose, onDone }) {
           : 'La maquette repasse en brouillon et redevient modifiable. Elle devra être validée à nouveau.'
       }
       footer={
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
           <Button variant="ghost" onClick={onClose} disabled={busy}>Annuler</Button>
           <Button variant={validate ? 'primary' : 'secondary'} onClick={submit} disabled={busy}>
             {busy ? 'Enregistrement…' : validate ? 'Valider la maquette' : 'Rouvrir'}
@@ -158,7 +158,7 @@ export function CurriculumActionDialog({ pending, onClose, onDone }) {
           onChange={(e) => setNote(e.target.value)}
           maxLength={500}
           placeholder={validate ? 'Ex. Validée en conseil pédagogique du 12 septembre.' : 'Ex. Ajout d’une UE optionnelle en L2.'}
-          className="mt-1.5 min-h-[80px] w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+          className="mt-1.5 min-h-[80px] w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none sm:text-[13px] focus:ring-2 focus:ring-[var(--ring-focus)]"
         />
       </label>
     </Dialog>

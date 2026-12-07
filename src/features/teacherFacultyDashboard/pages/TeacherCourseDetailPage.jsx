@@ -283,9 +283,9 @@ export function TeacherCourseDetailPage() {
   }
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-6 pb-12">
+    <div className="flex w-full min-w-0 flex-col gap-4 pb-12 sm:gap-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="min-w-0 space-y-2">
+        <div className="min-w-0 flex-1 space-y-2">
           <Button
             type="button"
             variant="ghost"
@@ -296,8 +296,8 @@ export function TeacherCourseDetailPage() {
             <ArrowLeft size={16} className="shrink-0" aria-hidden />
             Retour
           </Button>
-          <h1 className="font-heading text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">{pageTitle}</h1>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
+          <h1 className="font-heading text-xl font-bold tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-50 sm:text-2xl">{pageTitle}</h1>
+          <p className="text-sm text-zinc-500 [overflow-wrap:anywhere] dark:text-zinc-400">
             {course.module_label ?? '—'} · {course.department_code ?? '—'} · UE {course.teaching_unit_code ?? '—'} ·{' '}
             {course.credits} cr.
             {course.teacher_name ? (
@@ -333,7 +333,7 @@ export function TeacherCourseDetailPage() {
                 aria-selected={tab === t.id}
                 aria-controls={`tcd-panel-${t.id}`}
                 className={cn(
-                  'shrink-0 whitespace-nowrap border-b-2 px-4 py-3 text-sm font-semibold tracking-tight transition-colors duration-200 outline-none',
+                  'shrink-0 whitespace-nowrap border-b-2 px-3 py-3 text-sm font-semibold tracking-tight transition-colors duration-200 outline-none sm:px-4',
                   'rounded-t-md focus-visible:ring-2 focus-visible:ring-secondary-300 focus-visible:ring-offset-2 focus-visible:ring-offset-brand-600',
                   tab === t.id
                     ? 'border-secondary-400 text-secondary-50 shadow-[inset_0_-8px_12px_-10px_rgba(249,115,22,0.35)] dark:border-secondary-300 dark:text-secondary-50'
@@ -364,8 +364,8 @@ export function TeacherCourseDetailPage() {
         className="min-w-0 max-w-full"
       >
       {tab === 'info' ? (
-        <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
-          <Card className="p-6 border border-zinc-200/90 dark:border-[var(--app-border)] shadow-sm">
+        <div className="grid gap-4 sm:gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+          <Card className="min-w-0 p-4 sm:p-6 border border-zinc-200/90 dark:border-[var(--app-border)] shadow-sm">
             <h2 className="font-heading text-sm font-semibold text-zinc-900 dark:text-zinc-50">Référentiel</h2>
             <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
               Modifiez code, intitulé, crédits, rattachements (département, module, semestre de parcours, niveau, UE).
@@ -382,9 +382,9 @@ export function TeacherCourseDetailPage() {
               />
             </div>
           </Card>
-          <Card className="h-fit space-y-3 p-5 border border-zinc-200/90 dark:border-[var(--app-border)] text-sm">
+          <Card className="h-fit min-w-0 space-y-3 p-4 sm:p-5 border border-zinc-200/90 dark:border-[var(--app-border)] text-sm">
             <h3 className="font-semibold text-zinc-900 dark:text-zinc-50">Synthèse</h3>
-            <dl className="space-y-2 text-xs text-zinc-600 dark:text-zinc-400">
+            <dl className="space-y-2 text-xs text-zinc-600 [overflow-wrap:anywhere] dark:text-zinc-400">
               <div>
                 <dt className="font-medium text-zinc-500">Année</dt>
                 <dd>{course.academic_year ?? '—'}</dd>
@@ -450,7 +450,7 @@ export function TeacherCourseDetailPage() {
                 type="button"
                 variant="primary"
                 size="sm"
-                className="shrink-0 self-start sm:self-auto"
+                className="w-full shrink-0 sm:w-auto"
                 onClick={() => setArchiveUploadModalOpen(true)}
               >
                 <Upload size={16} className="shrink-0" aria-hidden />
@@ -464,7 +464,7 @@ export function TeacherCourseDetailPage() {
                 </div>
               ) : (
                 <ul
-                  className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4"
+                  className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,16rem),1fr))] gap-3 sm:gap-4"
                   role="list"
                 >
                   {courseArchives.map((a) => {
@@ -494,14 +494,14 @@ export function TeacherCourseDetailPage() {
                             />
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-start sm:justify-between">
-                                <p className="min-w-0 font-medium leading-snug text-zinc-900 dark:text-zinc-100">
+                                <p className="min-w-0 font-medium leading-snug text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-100">
                                   {a.title || a.original_name}
                                 </p>
                                 <Badge tone={isPublished ? 'success' : 'warning'} className="w-fit shrink-0">
                                   {ARCHIVE_STATUS_LABELS[archiveStatusKey] ?? a.status}
                                 </Badge>
                               </div>
-                              <p className="mt-1 break-words text-xs text-zinc-500">{a.original_name}</p>
+                              <p className="mt-1 text-xs text-zinc-500 [overflow-wrap:anywhere]">{a.original_name}</p>
                             </div>
                           </div>
 
@@ -520,7 +520,7 @@ export function TeacherCourseDetailPage() {
                             </div>
                             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                               <dt className="shrink-0 font-medium text-zinc-500 dark:text-zinc-500">Déposé par</dt>
-                              <dd className="min-w-0 text-right">
+                              <dd className="min-w-0 text-right [overflow-wrap:anywhere]">
                                 <span className="font-mono">{a.uploaded_by_matricule}</span>
                                 {a.uploaded_by_name ? <span className="ml-1">{a.uploaded_by_name}</span> : null}
                               </dd>
@@ -630,13 +630,13 @@ export function TeacherCourseDetailPage() {
                 aria-modal="true"
                 aria-labelledby={archiveUploadModalTitleId}
                 className={cn(
-                  'flex max-h-[min(90vh,44rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10',
+                  'flex max-h-[min(90dvh,44rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10',
                   'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
                   'animate-in fade-in zoom-in-95 duration-200',
                 )}
                 onClick={(e) => e.stopPropagation()}
               >
-                <div className="flex items-start gap-3 border-b border-[var(--app-border)] px-5 py-4">
+                <div className="flex shrink-0 items-start gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-700 dark:text-brand-300">
                     <Upload size={20} strokeWidth={2} aria-hidden />
                   </span>
@@ -653,7 +653,7 @@ export function TeacherCourseDetailPage() {
                   </div>
                   <button
                     type="button"
-                    className="rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-200"
+                    className="shrink-0 rounded-lg p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary-400 dark:hover:bg-zinc-800/80 dark:hover:text-zinc-200"
                     aria-label="Fermer"
                     disabled={uploadingArchive}
                     onClick={closeArchiveUploadModal}
@@ -666,7 +666,7 @@ export function TeacherCourseDetailPage() {
                   className="flex min-h-0 flex-1 flex-col"
                   onSubmit={handleArchiveSubmit}
                 >
-                  <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-5 py-4">
+                  <div className="min-h-0 flex-1 space-y-4 overflow-y-auto px-4 py-4 sm:px-5">
                     <div className="grid gap-4 sm:grid-cols-2">
                       <label className="block space-y-1.5">
                         <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">Titre (optionnel)</span>
@@ -674,7 +674,7 @@ export function TeacherCourseDetailPage() {
                           name="title"
                           type="text"
                           maxLength={200}
-                          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none ring-brand-500/30 focus:border-brand-500 focus:ring-2 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_94%,black)] dark:text-zinc-100"
+                          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 outline-none ring-brand-500/30 sm:text-sm focus:border-brand-500 focus:ring-2 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_94%,black)] dark:text-zinc-100"
                           placeholder="ex. Enregistrement CM3"
                         />
                       </label>
@@ -683,7 +683,7 @@ export function TeacherCourseDetailPage() {
                         <textarea
                           name="notes"
                           rows={2}
-                          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm text-zinc-900 outline-none ring-brand-500/30 focus:border-brand-500 focus:ring-2 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_94%,black)] dark:text-zinc-100"
+                          className="w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base text-zinc-900 outline-none ring-brand-500/30 sm:text-sm focus:border-brand-500 focus:ring-2 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_94%,black)] dark:text-zinc-100"
                           placeholder="Précisions pour les collègues ou la direction…"
                         />
                       </label>
@@ -694,12 +694,12 @@ export function TeacherCourseDetailPage() {
                         name="file"
                         type="file"
                         required
-                        className="block w-full cursor-pointer text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-600 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700 dark:text-zinc-400"
+                        className="block w-full min-w-0 cursor-pointer text-sm text-zinc-600 file:mr-3 file:rounded-lg file:border-0 file:bg-brand-600 file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-white hover:file:bg-brand-700 dark:text-zinc-400"
                         accept="audio/*,video/*,image/*,.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.odt,.ods,.odp,.rtf,.txt,.zip,.7z"
                       />
                     </label>
                   </div>
-                  <div className="flex shrink-0 justify-end gap-2 border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-5 py-3 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
+                  <div className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-4 py-3 sm:px-5 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
                     <Button type="button" variant="ghost" disabled={uploadingArchive} onClick={closeArchiveUploadModal}>
                       Annuler
                     </Button>
@@ -724,7 +724,7 @@ export function TeacherCourseDetailPage() {
       ) : null}
 
       {tab === 'other' ? (
-        <Card className="space-y-3 p-6 border border-zinc-200/90 dark:border-[var(--app-border)] shadow-sm">
+        <Card className="space-y-3 p-4 sm:p-6 border border-zinc-200/90 dark:border-[var(--app-border)] shadow-sm">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-50">Autres volets</h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
             D’autres briques pourront être branchées ici : pièces jointes de cours, imports de notes CSV, messages

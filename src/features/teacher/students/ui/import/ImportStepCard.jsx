@@ -34,7 +34,7 @@ export function ImportStepCard({ step, title, description, state = 'current', as
         className,
       )}
     >
-      <header className="flex items-start gap-3.5 px-5 pt-5 sm:px-6">
+      <header className="flex items-start gap-3 px-4 pt-4 sm:gap-3.5 sm:px-6 sm:pt-5">
         <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[13px] font-bold tabular-nums ring-1 ring-inset', BADGE[state] ?? BADGE.current)}>
           {state === 'done' ? <Check size={15} strokeWidth={3} aria-hidden /> : state === 'error' ? <X size={15} strokeWidth={3} aria-hidden /> : step}
         </span>
@@ -44,7 +44,7 @@ export function ImportStepCard({ step, title, description, state = 'current', as
         </div>
         {aside ? <div className="shrink-0">{aside}</div> : null}
       </header>
-      <div className={cn('flex flex-col gap-4 px-5 pb-5 pt-4 sm:px-6 sm:pl-[4.25rem]', state === 'todo' && 'opacity-60')}>{children}</div>
+      <div className={cn('flex min-w-0 flex-col gap-4 px-4 pb-4 pt-4 sm:px-6 sm:pb-5 sm:pl-[4.25rem]', state === 'todo' && 'opacity-60')}>{children}</div>
     </section>
   )
 }

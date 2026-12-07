@@ -36,7 +36,7 @@ export function ProgramHistory({ program }) {
 
   const versions = [...data.versions].reverse()
   return (
-    <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
+    <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
       <SectionCard title="D’une année à l’autre" description="Chaque année a sa propre version du programme ; les précédentes ne changent jamais.">
         <ol className="relative space-y-4 border-l-2 border-[var(--app-border)] pl-6">
           {versions.map((v, i) => {
@@ -50,14 +50,14 @@ export function ProgramHistory({ program }) {
                 <button
                   type="button"
                   onClick={() => setAcademicYearId(v.year.id)}
-                  className={cn('w-full rounded-xl border p-4 text-left transition-colors hover:border-brand-400/60', current ? 'border-brand-400/60 bg-brand-50/50 dark:bg-brand-500/5' : 'border-[var(--app-border)]')}
+                  className={cn('w-full rounded-xl border p-3 text-left sm:p-4 transition-colors hover:border-brand-400/60', current ? 'border-brand-400/60 bg-brand-50/50 dark:bg-brand-500/5' : 'border-[var(--app-border)]')}
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <p className="font-heading text-[15px] font-semibold">{v.year.label}{current ? <span className="ml-2 text-[11px] font-medium text-brand-700 dark:text-brand-300">année consultée</span> : null}</p>
                     <StatusPill tone={v.status === 'validated' ? 'success' : 'warning'} dot={false}>{v.status === 'validated' ? 'Validée' : 'Brouillon'}</StatusPill>
                   </div>
                   <p className="mt-1 text-[12.5px] text-[var(--app-fg-soft)]">
-                    <span className="font-mono font-semibold">{v.code}</span> {v.name} · {v.department.code}
+                    <span className="font-mono font-semibold">{v.code}</span> <span className="[overflow-wrap:anywhere]">{v.name}</span> · {v.department.code}
                   </p>
                   {renamed || moved ? (
                     <p className="mt-1 flex flex-wrap items-center gap-1 text-[11.5px] text-secondary-800 dark:text-secondary-200">
@@ -65,7 +65,7 @@ export function ProgramHistory({ program }) {
                       {moved ? <span className="ml-2">{prev.department.code} <ArrowRight size={11} className="inline" aria-hidden /> {v.department.code}</span> : null}
                     </p>
                   ) : null}
-                  <dl className="mt-3 grid grid-cols-5 gap-2 text-center">
+                  <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(3.75rem,1fr))] gap-2 text-center">
                     {[['Niveaux', 'levels'], ['UE', 'units'], ['Crédits', 'credits'], ['Cours', 'courses'], ['Étudiants', 'students']].map(([label, key]) => (
                       <div key={key}>
                         <dd className="font-heading text-[15px] font-semibold tabular-nums">{v[key]}<Delta value={v[key]} previous={prev?.[key]} /></dd>

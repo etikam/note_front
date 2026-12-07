@@ -120,11 +120,11 @@ function OtpRequestStep({ flow }) {
           </p>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-2">
-          <button type="button" className={BTN_SECONDARY} onClick={flow.goBack}>
+        <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" className={cn(BTN_SECONDARY, 'w-full sm:w-auto')} onClick={flow.goBack}>
             <ArrowLeft size={14} /> Retour
           </button>
-          <button className={BTN_PRIMARY} type="submit" disabled={flow.isSubmitting}>
+          <button className={cn(BTN_PRIMARY, 'w-full sm:w-auto')} type="submit" disabled={flow.isSubmitting}>
             Envoyer le code OTP <ArrowRight size={16} />
           </button>
         </div>
@@ -186,11 +186,11 @@ function ActivateStep({ flow }) {
           </div>
         )}
 
-        <div className="flex items-center justify-between gap-3 pt-2">
-          <button type="button" className={BTN_SECONDARY} onClick={flow.goBack}>
+        <div className="flex flex-col-reverse gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
+          <button type="button" className={cn(BTN_SECONDARY, 'w-full sm:w-auto')} onClick={flow.goBack}>
             <ArrowLeft size={14} /> Retour
           </button>
-          <button className={BTN_PRIMARY} type="submit" disabled={flow.isSubmitting}>
+          <button className={cn(BTN_PRIMARY, 'w-full sm:w-auto')} type="submit" disabled={flow.isSubmitting}>
             <ShieldCheck size={16} /> Activer mon compte
           </button>
         </div>

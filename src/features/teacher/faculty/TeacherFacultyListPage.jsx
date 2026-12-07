@@ -19,7 +19,7 @@ import { ServerTable } from '@/shared/ui/ServerTable'
 import { StatusPill } from '@/shared/ui/StatusPill'
 
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
+  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] max-w-full px-2.5 text-base text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
 
 const pct = (part, total) => (total ? Math.round((100 * part) / total) : 0)
 const STATUS_TABS = [{ id: '', label: 'Tous' }, ...Object.entries(TEACHER_STATUS).map(([id, s]) => ({ id, label: s.label }))]
@@ -36,11 +36,11 @@ function SummaryStrip({ stats }) {
     { label: 'Femmes', value: c.female_count ?? 0, hint: `${pct(c.female_count, c.total)} %` },
   ]
   return (
-    <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] sm:grid-cols-5 sm:divide-x sm:divide-[var(--app-border)]">
+    <dl className="grid grid-cols-2 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] sm:grid-cols-3 xl:grid-cols-5 xl:divide-x xl:divide-[var(--app-border)]">
       {items.map((it) => (
-        <div key={it.label} className="px-4 py-3">
+        <div key={it.label} className="min-w-0 px-4 py-3">
           <dt className="truncate text-[11.5px] text-[var(--app-muted)]">{it.label}</dt>
-          <dd className="mt-0.5 flex items-baseline gap-2">
+          <dd className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
             <span className="font-heading text-[20px] font-semibold tabular-nums text-[var(--app-fg)]">{it.value}</span>
             {it.hint ? <span className="text-[11.5px] text-[var(--app-muted)]">{it.hint}</span> : null}
           </dd>
@@ -132,7 +132,7 @@ export function TeacherFacultyListPage() {
                 aria-selected={active}
                 onClick={() => dir.setStatus(t.id)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
+                  'whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
                   active ? 'bg-[var(--app-fg)] text-[var(--app-canvas)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]',
                 )}
               >
@@ -143,7 +143,7 @@ export function TeacherFacultyListPage() {
           })}
         </div>
         {canProvision ? (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button as={Link} to="/teacher/faculty/import-export" variant="ghost" size="sm">
               <Upload size={14} aria-hidden /> Importer
             </Button>

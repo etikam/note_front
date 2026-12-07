@@ -48,7 +48,7 @@ async function copy(text) {
 }
 
 const inputClass =
-  'h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 text-[13px] outline-none focus:border-brand-500'
+  'h-9 w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 text-base outline-none focus:border-brand-500 sm:text-[13px]'
 
 /** Bandeau de réussite : matricule et mot de passe généré, copiable. */
 function SuccessBanner({ result, hint }) {
@@ -61,7 +61,7 @@ function SuccessBanner({ result, hint }) {
           {result.account_created ? 'Compte créé et activé.' : 'Mot de passe réinitialisé.'}
         </p>
         <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span>Matricule <span className="font-mono font-semibold">{result.matricule}</span></span>
+          <span className="[overflow-wrap:anywhere]">Matricule <span className="font-mono font-semibold">{result.matricule}</span></span>
           <span className="flex items-center gap-1">
             Mot de passe <span className="select-all font-mono text-[15px] font-semibold tracking-wide">{result.password}</span>
             <button
@@ -161,10 +161,10 @@ function SendStep({ person, result }) {
       </div>
 
       {channel === 'email' ? (
-        <div className="grid gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
           <label className="flex flex-col gap-1">
             <span className="text-[12px] text-[var(--app-muted)]">Destinataire</span>
-            <span className="flex h-9 items-center truncate rounded-lg bg-[var(--app-subtle)] px-3">{result.email}</span>
+            <span className="block h-9 truncate rounded-lg bg-[var(--app-subtle)] px-3 leading-9">{result.email}</span>
           </label>
           <label className="flex flex-col gap-1">
             <span className="text-[12px] text-[var(--app-muted)]">Objet</span>
@@ -196,7 +196,7 @@ function SendStep({ person, result }) {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           rows={9}
-          className="w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 py-2 text-[13px] leading-relaxed outline-none focus:border-brand-500"
+          className="w-full resize-y rounded-lg border border-[var(--app-border)] bg-[var(--app-canvas)] px-3 py-2 text-base leading-relaxed outline-none focus:border-brand-500 sm:text-[13px]"
         />
         {missingPassword ? (
           <span className="flex items-center gap-1 text-[12px] text-secondary-700 dark:text-secondary-300">

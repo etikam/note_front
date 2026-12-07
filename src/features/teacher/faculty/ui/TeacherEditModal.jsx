@@ -17,7 +17,7 @@ const GENDER_OPTIONS = [
 ]
 
 const inputClass = cn(
-  'w-full rounded-xl border px-3 py-2.5 text-sm',
+  'w-full rounded-xl border px-3 py-2.5 text-base sm:text-sm',
   'bg-white dark:bg-[var(--app-elevated)] border-zinc-200 dark:border-[var(--app-border)]',
   'text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500',
   'focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-brand-400',
@@ -193,7 +193,7 @@ export function TeacherEditModal({ open, onClose, teacher, onSaved }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 sm:p-6 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
       role="presentation"
       onClick={() => !submitting && onClose()}
     >
@@ -203,12 +203,12 @@ export function TeacherEditModal({ open, onClose, teacher, onSaved }) {
         aria-labelledby={titleId}
         aria-describedby={descId}
         className={cn(
-          'relative w-full max-w-3xl max-h-[min(90vh,920px)] flex flex-col rounded-2xl border shadow-2xl',
+          'relative w-full max-w-3xl max-h-[min(92dvh,920px)] flex flex-col rounded-2xl border shadow-2xl',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--app-border)] px-5 pb-3 pt-5 sm:px-6">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-[var(--app-border)] px-4 pb-3 pt-4 sm:px-6 sm:pt-5">
           <div className="flex min-w-0 items-start gap-3">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600/15 text-brand-600 ring-1 ring-brand-600/20 dark:text-brand-400">
               <Pencil size={22} aria-hidden />
@@ -233,7 +233,7 @@ export function TeacherEditModal({ open, onClose, teacher, onSaved }) {
         </div>
 
         <form onSubmit={handleSubmit} className="flex min-h-0 flex-1 flex-col">
-          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-5 py-4 sm:px-6">
+          <div className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 py-4 sm:px-6">
             {formError ? (
               <div
                 className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-200"
@@ -454,7 +454,7 @@ export function TeacherEditModal({ open, onClose, teacher, onSaved }) {
             </section>
           </div>
 
-          <div className="flex shrink-0 flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] px-5 py-4 sm:px-6">
+          <div className="flex shrink-0 flex-col-reverse gap-2 border-t border-[var(--app-border)] px-4 py-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-end sm:px-6 sm:py-4">
             <Button type="button" variant="ghost" onClick={() => !submitting && onClose()} disabled={submitting}>
               Annuler
             </Button>

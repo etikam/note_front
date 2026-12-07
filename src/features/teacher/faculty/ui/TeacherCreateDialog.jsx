@@ -154,7 +154,7 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-3 rounded-xl bg-green-50 px-3 py-2.5 text-[13px] dark:bg-green-500/10">
               <CheckCircle2 size={18} className="shrink-0 text-green-700 dark:text-green-300" aria-hidden />
-              <span className="text-green-900 dark:text-green-100">
+              <span className="min-w-0 text-green-900 [overflow-wrap:anywhere] dark:text-green-100">
                 Fiche de <span className="font-semibold">{created.first_name} {created.last_name}</span> enregistrée · matricule{' '}
                 <span className="font-mono font-semibold">{created.matricule}</span>
               </span>
@@ -249,7 +249,7 @@ export function TeacherCreateDialog({ open, onClose, onCreated }) {
                 value={form.bio}
                 onChange={(e) => set('bio')(e.target.value)}
                 placeholder="Spécialités, parcours, responsabilités…"
-                className={cn('w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]', err('bio'))}
+                className={cn('w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] sm:text-sm', err('bio'))}
               />
             </Field>
           </div>

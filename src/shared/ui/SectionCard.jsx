@@ -10,7 +10,7 @@ export function SectionCard({ title, description, actions, children, className, 
             {title ? <h2 className="text-[14px] font-semibold text-[var(--app-fg)]">{title}</h2> : null}
             {description ? <p className="mt-0.5 text-[12.5px] text-[var(--app-muted)]">{description}</p> : null}
           </div>
-          {actions ? <div className="flex shrink-0 items-center gap-2">{actions}</div> : null}
+          {actions ? <div className="flex max-w-full flex-wrap items-center gap-2">{actions}</div> : null}
         </header>
       ) : null}
       <div className={cn(flush ? '' : 'p-4', bodyClassName)}>{children}</div>

@@ -101,7 +101,7 @@ export function ServerTable({
             </td>
           ) : null}
           {columns.map((c) => (
-            <td key={c.key} className={cn('px-4 py-2.5 align-middle text-[13px] text-[var(--app-fg)]', ALIGN[c.align ?? 'left'], c.className)}>
+            <td key={c.key} className={cn('px-3 py-2.5 align-middle text-[13px] text-[var(--app-fg)] sm:px-4', ALIGN[c.align ?? 'left'], c.className)}>
               {c.cell(row)}
             </td>
           ))}
@@ -112,7 +112,7 @@ export function ServerTable({
 
   return (
     <div className={cn('overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]', className)}>
-      <div className="overflow-x-auto">
+      <div className="overflow-x-auto overscroll-x-contain">
         <table className="w-full min-w-[720px] border-collapse">
           <thead className="bg-[var(--app-subtle)]">
             <tr className="border-b border-[var(--app-border)]">
@@ -132,7 +132,7 @@ export function ServerTable({
                     scope="col"
                     aria-sort={active ? (desc ? 'descending' : 'ascending') : undefined}
                     className={cn(
-                      'whitespace-nowrap px-4 py-2.5 text-[11.5px] font-semibold text-[var(--app-muted)]',
+                      'whitespace-nowrap px-3 py-2.5 text-[11.5px] font-semibold text-[var(--app-muted)] sm:px-4',
                       ALIGN[c.align ?? 'left'],
                       c.headerClassName,
                     )}

@@ -12,7 +12,7 @@ export const TH_STICKY =
 export const FILTER_LABEL = 'mb-1.5 block text-[12px] font-medium text-zinc-600 dark:text-zinc-400'
 
 export const FILTER_CONTROL = cn(
-  'h-10 w-full rounded-xl border border-zinc-200 bg-white text-sm leading-none',
+  'h-10 w-full rounded-xl border border-zinc-200 bg-white text-base leading-none sm:text-sm',
   'focus:outline-none focus:ring-2 focus:ring-brand-500/50',
   'dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_95%,black)]',
 )
@@ -22,13 +22,13 @@ export function TablePanel({ icon: Icon, title, count, subtitle, actions, filter
   return (
     <div className="w-full min-w-0 max-w-full overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
       <div className="flex flex-col gap-4 border-b border-[var(--app-border)] p-4 sm:p-5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex min-w-0 items-center gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex min-w-[min(100%,18rem)] flex-1 items-center gap-3">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">
               <Icon size={20} aria-hidden />
             </span>
             <div className="min-w-0">
-              <h2 className="text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+              <h2 className="text-base font-semibold tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-50">
                 {title}
                 <span className="ml-2 rounded-full bg-zinc-100 px-2 py-0.5 align-middle text-[12px] font-semibold tabular-nums text-zinc-700 dark:bg-white/10 dark:text-zinc-200">
                   {count}
@@ -37,7 +37,7 @@ export function TablePanel({ icon: Icon, title, count, subtitle, actions, filter
               <p className="mt-0.5 text-[12.5px] text-zinc-500 dark:text-zinc-400">{subtitle}</p>
             </div>
           </div>
-          {actions ? <div className="flex shrink-0 flex-wrap gap-2">{actions}</div> : null}
+          {actions ? <div className="flex w-full flex-wrap gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">{actions}</div> : null}
         </div>
         {filters}
       </div>
@@ -48,7 +48,7 @@ export function TablePanel({ icon: Icon, title, count, subtitle, actions, filter
 
 export function SearchField({ id, value, onChange, placeholder = 'Nom, matricule, INE…' }) {
   return (
-    <div className="min-w-0 flex-1">
+    <div className="min-w-[min(100%,14rem)] flex-1">
       <label htmlFor={id} className={FILTER_LABEL}>
         Rechercher
       </label>

@@ -42,14 +42,14 @@ export function PedagogyModalFrame({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'relative w-full overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10',
+          'relative flex max-h-[calc(100dvh-2rem)] w-full flex-col overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10 sm:max-h-[calc(100dvh-3rem)]',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
           widthClass,
           'animate-in fade-in zoom-in-95 duration-200',
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="relative overflow-hidden border-b border-[var(--app-border)] bg-[var(--app-subtle)] px-5 py-4">
+        <div className="relative shrink-0 overflow-hidden border-b border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-4 sm:px-5">
           <div className="relative flex items-start justify-between gap-3">
             <div className="flex min-w-0 items-start gap-3">
               {Icon ? (
@@ -58,7 +58,7 @@ export function PedagogyModalFrame({
                 </span>
               ) : null}
               <div className="min-w-0 pt-0.5">
-                <h2 id={titleId} className="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">
+                <h2 id={titleId} className="text-lg font-semibold tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-50">
                   {title}
                 </h2>
                 {subtitle ? <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">{subtitle}</p> : null}
@@ -75,10 +75,10 @@ export function PedagogyModalFrame({
           </div>
         </div>
 
-        <div className={cn('max-h-[min(72vh,680px)] overflow-y-auto px-5 py-4', bodyClassName)}>{children}</div>
+        <div className={cn('max-h-[min(72vh,680px)] min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5', bodyClassName)}>{children}</div>
 
         {footer ? (
-          <div className="border-t border-zinc-100 bg-zinc-50/80 px-5 py-3 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
+          <div className="shrink-0 border-t border-zinc-100 bg-zinc-50/80 px-4 py-3 dark:border-[var(--app-border)] sm:px-5 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
             {footer}
           </div>
         ) : null}

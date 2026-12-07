@@ -195,8 +195,8 @@ export default function RolesPage() {
           <EmptyState tone="error" title="Chargement impossible" description={loadError} onRetry={load} />
         </SectionCard>
       ) : (
-        <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
-          <SectionCard title="Rôles" description={loading ? null : `${roles.length} rôle${roles.length > 1 ? 's' : ''}`} flush className="lg:sticky lg:top-20">
+        <div className="grid items-start gap-6 xl:grid-cols-[320px_minmax(0,1fr)]">
+          <SectionCard title="Rôles" description={loading ? null : `${roles.length} rôle${roles.length > 1 ? 's' : ''}`} flush className="min-w-0 xl:sticky xl:top-20">
             {loading ? (
               <div className="space-y-3 p-4">
                 {Array.from({ length: 5 }, (_, i) => (
@@ -204,7 +204,7 @@ export default function RolesPage() {
                 ))}
               </div>
             ) : (
-              <div role="list">
+              <div role="list" className="max-h-80 overflow-y-auto xl:max-h-none xl:overflow-visible">
                 {roles.map((r) => (
                   <RoleListItem key={r.id} role={r} active={r.id === selected?.id} onSelect={() => selectRole(r)} />
                 ))}
@@ -227,14 +227,14 @@ export default function RolesPage() {
 
               <SectionCard
                 title={
-                  <span className="flex items-center gap-2">
+                  <span className="flex flex-wrap items-center gap-2 [overflow-wrap:anywhere]">
                     {selected.name}
                     {selected.is_system ? <StatusPill tone="neutral" dot={false}>Rôle système</StatusPill> : <StatusPill tone="info" dot={false}>Personnalisé</StatusPill>}
                   </span>
                 }
                 description={`Agit ${SCOPE_LEVEL_PHRASES[draft.scope_level]} · ${selected.active_holders} titulaire${selected.active_holders > 1 ? 's' : ''} actif${selected.active_holders > 1 ? 's' : ''}`}
               >
-                <div className="grid gap-4 sm:grid-cols-2">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
                   <Field label="Intitulé">
                     <Input value={draft.name} disabled={!canEdit} onChange={(e) => setDraft((d) => ({ ...d, name: e.target.value }))} />
                   </Field>
@@ -289,7 +289,7 @@ export default function RolesPage() {
               {canEdit && !selected.is_system ? (
                 <SectionCard>
                   <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
+                    <div className="min-w-[min(100%,18rem)] flex-1">
                       <p className="text-[13px] font-semibold text-[var(--app-fg)]">Supprimer ce rôle</p>
                       <p className="text-[12.5px] text-[var(--app-muted)]">Possible uniquement s’il n’a jamais été attribué.</p>
                     </div>
@@ -303,7 +303,7 @@ export default function RolesPage() {
               {dirty ? (
                 <div className="ds-pop-in sticky bottom-4 z-10 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-3 shadow-lg">
                   <p className="text-[13px] font-medium text-[var(--app-fg)]">Modifications non enregistrées</p>
-                  <div className="flex gap-2">
+                  <div className="flex w-full gap-2 sm:w-auto [&>*]:flex-1 sm:[&>*]:flex-none">
                     <Button variant="ghost" onClick={() => setDraft(draftOf(selected))} disabled={saving}>
                       Annuler
                     </Button>

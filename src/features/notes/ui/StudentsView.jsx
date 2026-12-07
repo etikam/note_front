@@ -75,8 +75,8 @@ export function StudentsView({ data, selectedId, onSelect }) {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-      <section aria-label="Étudiants" className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] lg:sticky lg:top-20 lg:max-h-[calc(100vh-7rem)]">
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <section aria-label="Étudiants" className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] xl:sticky xl:top-20 xl:max-h-[calc(100vh-7rem)]">
         <div className="flex flex-col gap-2 border-b border-[var(--app-border)] p-2.5">
           <SearchInput value={q} onChange={setQ} placeholder="Nom ou matricule" ariaLabel="Rechercher un étudiant" />
           <div className="flex flex-wrap items-center gap-1">
@@ -89,7 +89,7 @@ export function StudentsView({ data, selectedId, onSelect }) {
               </FilterChip>
             ))}
           </div>
-          <div className="flex items-center justify-between text-[11.5px] text-[var(--app-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-2 text-[11.5px] text-[var(--app-muted)]">
             <span>
               {rows.length} étudiant{rows.length > 1 ? 's' : ''}
             </span>
@@ -108,7 +108,7 @@ export function StudentsView({ data, selectedId, onSelect }) {
             </span>
           </div>
         </div>
-        <ul ref={listRef} role="listbox" tabIndex={0} aria-label="Étudiants classés" onKeyDown={onKeyDown} className="min-h-0 flex-1 overflow-y-auto p-1.5 focus:outline-none max-lg:max-h-80">
+        <ul ref={listRef} role="listbox" tabIndex={0} aria-label="Étudiants classés" onKeyDown={onKeyDown} className="min-h-0 flex-1 overflow-y-auto p-1.5 focus:outline-none max-xl:max-h-80">
           {rows.map((s) => {
             const active = s.id === selected?.id
             return (
@@ -187,8 +187,8 @@ function StudentSheet({ student: s, data, total }) {
         <div className="flex flex-wrap items-start gap-4 p-4">
           <Avatar name={fullName(s)} size="lg" />
           <div className="min-w-0 flex-1">
-            <h2 className="font-heading text-[18px] font-semibold tracking-tight text-[var(--app-fg)]">{fullName(s)}</h2>
-            <p className="mt-0.5 text-[12.5px] text-[var(--app-muted)]">
+            <h2 className="font-heading text-[18px] font-semibold tracking-tight text-[var(--app-fg)] [overflow-wrap:anywhere]">{fullName(s)}</h2>
+            <p className="mt-0.5 text-[12.5px] text-[var(--app-muted)] [overflow-wrap:anywhere]">
               <span className="font-mono">{s.matricule}</span> · {data.program.code} · {data.level.name}
               {data.semester ? ` · semestre ${data.semester}` : ''}
             </p>
@@ -217,7 +217,7 @@ function StudentSheet({ student: s, data, total }) {
             </Link>
           </div>
         </div>
-        <dl className="grid grid-cols-2 divide-[var(--app-border)] border-t border-[var(--app-border)] bg-[var(--app-subtle)] sm:grid-cols-4 sm:divide-x">
+        <dl className="grid grid-cols-2 divide-[var(--app-border)] border-t border-[var(--app-border)] bg-[var(--app-subtle)] sm:grid-cols-4 sm:divide-x md:grid-cols-2 md:divide-x-0 lg:grid-cols-4 lg:divide-x">
           <div className="px-4 py-3">
             <dt className="text-[11.5px] text-[var(--app-muted)]">Moyenne générale</dt>
             <dd className="font-heading text-[22px] font-semibold leading-tight tabular-nums">

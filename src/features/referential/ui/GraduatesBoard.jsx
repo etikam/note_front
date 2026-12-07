@@ -112,7 +112,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
     <div className="flex flex-col gap-5">
       <ClosureBanner data={data} />
 
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,10.5rem),1fr))] gap-3">
         <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4">
           <div className="font-heading text-[24px] font-semibold tabular-nums">{t.finalists}</div>
           <div className="text-[11.5px] text-[var(--app-muted)]">Finissants {yearLabel}</div>
@@ -136,7 +136,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
       {!program ? (
         <SectionCard flush title="Par programme" description="Dernier niveau de chaque programme et état de son dernier semestre.">
           <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
+            <table className="w-full min-w-[40rem] text-[13px]">
               <thead className="text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
                 <tr className="border-b border-[var(--app-border)]">
                   <th className="px-4 py-2 font-semibold">Programme</th>
@@ -151,7 +151,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
                   <tr key={p.id} className="border-b border-[var(--app-border)] align-top last:border-0">
                     <td className="px-4 py-2.5">
                       <Link to={refPaths.program(p, 'sortants')} className="font-mono text-[12px] font-semibold hover:underline">{p.code}</Link>
-                      <span className="block text-[12px] text-[var(--app-muted)]">{p.name}</span>
+                      <span className="block min-w-[10rem] text-[12px] text-[var(--app-muted)]">{p.name}</span>
                     </td>
                     <td className="px-4 py-2.5">{p.final_level}{p.final_semester ? <span className="text-[var(--app-muted)]"> · S{p.final_semester}</span> : null}</td>
                     <td className="px-4 py-2.5 text-right tabular-nums">{p.finalists}</td>
@@ -178,7 +178,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
           <ul className="divide-y divide-[var(--app-border)]">
             {data.programs[0].courses.pending.map((c) => (
               <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 py-2 text-[13px]">
-                <Link to={`/teacher/courses/${c.id}`} className="hover:underline"><span className="font-mono text-[12px] font-semibold">{c.code}</span> {c.name}</Link>
+                <Link to={`/teacher/courses/${c.id}`} className="min-w-0 [overflow-wrap:anywhere] hover:underline"><span className="font-mono text-[12px] font-semibold">{c.code}</span> {c.name}</Link>
                 <span className="flex items-center gap-3 text-[12px] text-[var(--app-muted)]">
                   {c.teacher ?? <span className="text-secondary-700 dark:text-secondary-300">sans enseignant</span>}
                   <span className="rounded-full bg-amber-100 px-2 py-0.5 font-semibold text-amber-900 dark:bg-amber-500/15 dark:text-amber-100">fiche {SHEET[c.status] ?? c.status}</span>
@@ -189,7 +189,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
         </SectionCard>
       ) : null}
 
-      <div className="flex flex-wrap gap-1 border-b border-[var(--app-border)]" role="tablist" aria-label="Finissants">
+      <div className="flex gap-1 overflow-x-auto border-b border-[var(--app-border)] [scrollbar-width:none]" role="tablist" aria-label="Finissants">
         {[
           ['blocked', 'Ne peuvent pas recevoir le diplôme', tabCounts.blocked, 'text-red-700 dark:text-red-300'],
           ['ok', 'Peuvent recevoir le diplôme', tabCounts.ok, 'text-green-700 dark:text-green-300'],
@@ -201,7 +201,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
             aria-selected={tab === id}
             onClick={() => { setTab(id); setState('') }}
             className={cn(
-              '-mb-px flex items-center gap-2 border-b-2 px-3 py-2.5 text-[13px] font-medium',
+              '-mb-px flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium',
               tab === id ? 'border-brand-600 text-[var(--app-fg)] dark:border-brand-400' : 'border-transparent text-[var(--app-muted)] hover:text-[var(--app-fg)]',
             )}
           >
@@ -216,7 +216,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
         title={`${students.length} finissant${students.length > 1 ? 's' : ''}`}
         description={state ? GRADUATE_STATES[state].label : tab === 'blocked' ? 'Dettes à solder ou résultats incomplets — cliquez pour le détail' : 'Diplômables et diplômés'}
         actions={
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <SearchInput value={q} onChange={setQ} placeholder="Matricule ou nom" className="max-w-[14rem]" />
             <Button size="sm" variant="ghost" onClick={() => downloadGraduatesCsv(program?.id, `sortants-${yearLabel ?? ''}${program ? `-${program.code}` : ''}.csv`)}>
               <Download size={14} aria-hidden /> CSV
@@ -226,7 +226,7 @@ export function GraduatesBoard({ program = null, yearLabel }) {
       >
         {students.length ? (
           <div className="overflow-x-auto">
-            <table className="w-full text-[13px]">
+            <table className="w-full min-w-[40rem] text-[13px]">
               <tbody>
                 {students.map((s) => (
                   <tr

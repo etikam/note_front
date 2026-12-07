@@ -217,9 +217,9 @@ export function IndividualTranscript() {
         ) : (
           <div className="flex flex-col gap-2">
             {current ? (
-              <div className="flex items-center justify-between gap-2 rounded-lg bg-green-50 px-3 py-2 text-[12.5px] text-green-800 dark:bg-green-500/10 dark:text-green-200">
-                <span className="inline-flex items-center gap-2">
-                  <BadgeCheck size={15} aria-hidden /> Relevé officiel {current.number} — code de vérification {current.code}
+              <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-green-50 px-3 py-2 text-[12.5px] text-green-800 dark:bg-green-500/10 dark:text-green-200">
+                <span className="inline-flex min-w-0 items-center gap-2 [overflow-wrap:anywhere]">
+                  <BadgeCheck size={15} className="shrink-0" aria-hidden /> Relevé officiel {current.number} — code de vérification {current.code}
                 </span>
                 <button type="button" onClick={() => setCurrent(null)} className="inline-flex items-center gap-1 font-medium hover:underline">
                   <RotateCcw size={13} aria-hidden /> Revenir à l’aperçu

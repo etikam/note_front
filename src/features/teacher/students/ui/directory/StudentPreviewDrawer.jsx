@@ -18,9 +18,9 @@ const GENDER = { M: 'Masculin', F: 'Féminin' }
 
 function Row({ label, children }) {
   return (
-    <div className="grid grid-cols-[130px_1fr] gap-3 py-2 text-[13px]">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-2 text-[13px] sm:grid-cols-[130px_minmax(0,1fr)]">
       <dt className="text-[var(--app-muted)]">{label}</dt>
-      <dd className="min-w-0 break-words text-[var(--app-fg)]">{children || '—'}</dd>
+      <dd className="min-w-0 text-[var(--app-fg)] [overflow-wrap:anywhere]">{children || '—'}</dd>
     </div>
   )
 }
@@ -39,7 +39,7 @@ export function StudentPreviewDrawer({ student, onClose }) {
       width="md"
       footer={
         s ? (
-          <div className="flex w-full justify-end gap-2">
+          <div className="flex w-full flex-wrap justify-end gap-2">
             {s.email ? (
               <Button as="a" href={`mailto:${s.email}`} variant="ghost">
                 <Mail size={15} aria-hidden /> Écrire

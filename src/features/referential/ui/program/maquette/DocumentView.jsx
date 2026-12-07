@@ -115,9 +115,9 @@ export function DocumentView({ view, q, meta, onOpenUnit }) {
   }
   return (
     <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
-      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--app-border)] px-5 py-4">
-        <div className="min-w-0">
-          <h3 className="font-heading text-[17px] font-semibold">{meta.programName}</h3>
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
+        <div className="min-w-[min(100%,18rem)] flex-1">
+          <h3 className="font-heading text-[17px] font-semibold [overflow-wrap:anywhere]">{meta.programName}</h3>
           <p className="text-[12.5px] text-[var(--app-muted)]">
             {[meta.programCode, `Année ${meta.yearLabel}`, meta.statusLabel].filter(Boolean).join(' · ')}
           </p>
@@ -125,7 +125,7 @@ export function DocumentView({ view, q, meta, onOpenUnit }) {
             <p className="mt-1 text-[12px] text-secondary-700 dark:text-secondary-300">Extrait filtré : {meta.filters.join(' · ')}</p>
           ) : null}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button size="sm" variant="ghost" onClick={() => run(printMaquette)} disabled={!view.semesters.length}>
             <Printer size={14} aria-hidden /> Imprimer
           </Button>
@@ -134,7 +134,7 @@ export function DocumentView({ view, q, meta, onOpenUnit }) {
           </Button>
         </div>
       </div>
-      <div className="flex flex-col gap-6 px-5 py-5">
+      <div className="flex flex-col gap-6 p-4 sm:p-5">
         {view.semesters.length ? (
           view.semesters.map((slot) => <SemesterTable key={slot.key} slot={slot} q={q} onOpenUnit={onOpenUnit} />)
         ) : (

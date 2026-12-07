@@ -59,9 +59,9 @@ export function MyMandatesSection() {
   }, [catalog, access.permissions, names])
 
   return (
-    <Card className="border-zinc-300/90 p-5 dark:border-[var(--app-border)]">
+    <Card className="min-w-0 border-zinc-300/90 p-4 dark:border-[var(--app-border)] sm:p-5">
       <div className="mb-4 flex items-center gap-2">
-        <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
+        <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
           <BadgeCheck size={16} />
         </span>
         <h2 className="font-heading text-lg font-semibold text-zinc-900 dark:text-zinc-50">Mes mandats et droits</h2>
@@ -70,7 +70,7 @@ export function MyMandatesSection() {
       <ul className="mb-5 divide-y divide-[var(--app-border)] rounded-xl border border-[var(--app-border)]">
         {mandates.map((m) => (
           <li key={m.assignment_id} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-3.5 py-2.5">
-            <span className="text-[13px]">
+            <span className="min-w-0 text-[13px] [overflow-wrap:anywhere]">
               <span className="font-semibold text-[var(--app-fg)]">{m.role_name}</span>
               {m.target_label ? <span className="text-[var(--app-fg-soft)]"> · {m.target_label}</span> : null}
             </span>
@@ -78,7 +78,7 @@ export function MyMandatesSection() {
           </li>
         ))}
         <li className="flex flex-wrap items-baseline justify-between gap-x-4 px-3.5 py-2.5">
-          <span className="text-[13px]">
+          <span className="min-w-0 text-[13px]">
             <span className="font-semibold text-[var(--app-fg)]">Enseignant</span>
             <span className="text-[var(--app-fg-soft)]"> · sur les cours qui vous sont affectés</span>
           </span>
@@ -96,8 +96,8 @@ export function MyMandatesSection() {
               <ul className="space-y-1">
                 {g.permissions.map((p) => (
                   <li key={p.code} className="flex flex-wrap items-baseline justify-between gap-x-4 text-[13px]">
-                    <span className="text-[var(--app-fg)]">{p.label}</span>
-                    <span className="text-[12px] text-[var(--app-muted)]">{p.where}</span>
+                    <span className="min-w-0 text-[var(--app-fg)]">{p.label}</span>
+                    <span className="min-w-0 text-[12px] text-[var(--app-muted)] [overflow-wrap:anywhere]">{p.where}</span>
                   </li>
                 ))}
               </ul>

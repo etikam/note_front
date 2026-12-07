@@ -54,7 +54,7 @@ function Crumb({ icon: Icon, label, sublabel, to, items, currentKey, onPick, sea
               <ChevronDown size={14} aria-hidden />
             </button>
           </PopoverTrigger>
-          <PopoverContent className="w-80 p-1.5">
+          <PopoverContent className="w-[min(20rem,calc(100vw-2rem))] p-1.5">
             {searchable ? (
               <div className="mb-1 flex items-center gap-2 rounded-lg bg-[var(--app-subtle)] px-2.5">
                 <Search size={14} className="text-[var(--app-muted)]" aria-hidden />
@@ -63,7 +63,7 @@ function Crumb({ icon: Icon, label, sublabel, to, items, currentKey, onPick, sea
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
                   placeholder="Rechercher…"
-                  className="h-8 w-full bg-transparent text-[13px] outline-none"
+                  className="h-8 w-full bg-transparent text-base outline-none sm:text-[13px]"
                 />
               </div>
             ) : null}
@@ -187,7 +187,7 @@ function ShellBody() {
   return (
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-3">
+        <div className="flex min-w-0 max-w-full items-center gap-3">
           <span className="hidden text-[12px] font-semibold text-[var(--app-muted)] sm:inline">Référentiel</span>
           <Breadcrumbs />
         </div>
@@ -200,7 +200,7 @@ function ShellBody() {
       ) : ref.loading && !ref.tree ? (
         <div className="space-y-4">
           <Skeleton className="h-40 rounded-3xl" />
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
             {[0, 1, 2].map((i) => <Skeleton key={i} className="h-56 rounded-2xl" />)}
           </div>
         </div>

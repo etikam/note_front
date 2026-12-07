@@ -39,7 +39,7 @@ export function StudentNotifyModal({ open, onClose, studentLabel }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-4 bg-zinc-950/60 dark:bg-black/70 backdrop-blur-[2px]"
       role="presentation"
       onClick={onClose}
     >
@@ -49,12 +49,12 @@ export function StudentNotifyModal({ open, onClose, studentLabel }) {
         aria-labelledby={titleId}
         aria-describedby={descId}
         className={cn(
-          'relative w-full max-w-lg rounded-2xl border shadow-xl',
+          'relative max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-2xl border shadow-xl',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]'
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-2">
+        <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2 sm:px-5 sm:pt-5">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-500/15 text-secondary-600 dark:text-secondary-400">
               <MessageSquare size={20} aria-hidden />
@@ -71,18 +71,18 @@ export function StudentNotifyModal({ open, onClose, studentLabel }) {
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-[var(--app-nav-hover)] dark:text-zinc-400 transition-colors"
+            className="shrink-0 rounded-lg p-2 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-[var(--app-nav-hover)] dark:text-zinc-400 transition-colors"
             aria-label="Fermer"
           >
             <X size={18} />
           </button>
         </div>
 
-        <p id={descId} className="px-5 text-sm text-[var(--app-muted)]">
+        <p id={descId} className="px-4 text-sm text-[var(--app-muted)] sm:px-5">
           Choisissez un canal puis rédigez le message. L’envoi sera activé lorsque les connecteurs seront branchés.
         </p>
 
-        <div className="px-5 py-4 space-y-4">
+        <div className="px-4 py-4 space-y-4 sm:px-5">
           <div>
             <span className="block text-xs font-medium text-[var(--app-muted)] mb-2">Canal</span>
             <div className="grid grid-cols-3 gap-2" role="group" aria-label="Canal de notification">
@@ -119,7 +119,7 @@ export function StudentNotifyModal({ open, onClose, studentLabel }) {
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Contenu du message à envoyer…"
               className={cn(
-                'w-full rounded-xl border px-3 py-2.5 text-sm resize-y min-h-[7rem]',
+                'w-full rounded-xl border px-3 py-2.5 text-base sm:text-sm resize-y min-h-[7rem]',
                 'bg-white dark:bg-[var(--app-elevated)] border-zinc-200 dark:border-[var(--app-border)]',
                 'text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500',
                 'focus:outline-none focus:ring-2 focus:ring-brand-500 dark:focus:ring-brand-400'
@@ -128,7 +128,7 @@ export function StudentNotifyModal({ open, onClose, studentLabel }) {
           </div>
         </div>
 
-        <div className="flex flex-wrap justify-end gap-2 px-5 pb-5 pt-1 border-t border-[var(--app-border)] mt-2 pt-4">
+        <div className="flex flex-col-reverse gap-2 px-4 pb-4 pt-1 border-t border-[var(--app-border)] mt-2 pt-4 sm:flex-row sm:flex-wrap sm:justify-end sm:px-5 sm:pb-5">
           <Button type="button" variant="ghost" onClick={onClose}>
             Annuler
           </Button>

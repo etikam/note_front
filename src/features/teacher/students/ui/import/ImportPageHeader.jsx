@@ -28,8 +28,8 @@ export function ImportPageHeader({ title = DEFAULT_TITLE, description, actions, 
 
   return (
     <header className="relative overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
-      <div className="relative flex flex-col gap-4 p-5 sm:flex-row sm:items-start sm:justify-between sm:p-6">
-        <div className="flex min-w-0 gap-4">
+      <div className="relative flex flex-col gap-4 p-4 sm:flex-row sm:items-start sm:justify-between sm:p-6">
+        <div className="flex min-w-0 gap-3 sm:gap-4">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-600 text-white shadow-sm dark:bg-brand-500">
             <Icon size={21} aria-hidden />
           </span>
@@ -38,11 +38,11 @@ export function ImportPageHeader({ title = DEFAULT_TITLE, description, actions, 
             <p className="mt-1 max-w-3xl text-[13px] leading-relaxed text-[var(--app-muted)]">{resolvedDescription}</p>
           </div>
         </div>
-        {actions ? <div className="flex shrink-0 gap-2">{actions}</div> : null}
+        {actions ? <div className="flex shrink-0 flex-wrap gap-2">{actions}</div> : null}
       </div>
-      <ol className="relative grid grid-cols-2 border-t border-[var(--app-border)] sm:grid-cols-4">
+      <ol className="relative grid grid-cols-2 border-t border-[var(--app-border)] lg:grid-cols-4">
         {STEPS.map((s, i) => (
-          <li key={s.label} className="flex items-center gap-2.5 border-[var(--app-border)] px-5 py-3 max-sm:odd:border-r sm:[&:not(:last-child)]:border-r">
+          <li key={s.label} className="flex min-w-0 items-center gap-2.5 border-[var(--app-border)] px-4 py-3 max-lg:odd:border-r sm:px-5 lg:[&:not(:last-child)]:border-r">
             <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[var(--app-subtle)] text-[var(--app-fg-soft)] ring-1 ring-inset ring-[var(--app-border)]">
               <s.icon size={14} aria-hidden />
             </span>

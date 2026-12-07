@@ -32,7 +32,7 @@ function PasswordField({ id, label, value, onChange, error, autoComplete, visibl
         autoComplete={autoComplete}
         autoFocus={autoFocus}
         aria-invalid={Boolean(error)}
-        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 text-sm outline-none focus:border-brand-500 aria-[invalid=true]:border-red-500 dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]"
+        className="h-10 rounded-lg border border-zinc-300 bg-white px-3 text-base outline-none sm:text-sm focus:border-brand-500 aria-[invalid=true]:border-red-500 dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]"
       />
       {error ? <span className="text-[12px] text-red-700 dark:text-red-300">{error}</span> : null}
     </label>
@@ -96,7 +96,7 @@ export function ChangePasswordDialog({ open, onClose }) {
         done ? (
           <div className="flex justify-end"><Button onClick={close}>Fermer</Button></div>
         ) : (
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             <Button variant="ghost" onClick={close} disabled={busy}>Annuler</Button>
             <Button onClick={submit} disabled={busy}>{busy ? 'Modification…' : 'Changer le mot de passe'}</Button>
           </div>
@@ -162,18 +162,18 @@ export function ChangePasswordDialog({ open, onClose }) {
 export function ChangePasswordCard() {
   const [open, setOpen] = useState(false)
   return (
-    <Card className="border-zinc-300/90 p-5 dark:border-[var(--app-border)]">
+    <Card className="min-w-0 border-zinc-300/90 p-4 dark:border-[var(--app-border)] sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
+        <div className="flex min-w-[min(100%,18rem)] flex-1 items-center gap-2">
+          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand-100 text-brand-700 dark:bg-brand-900/40 dark:text-brand-200">
             <KeyRound size={16} />
           </span>
-          <div>
+          <div className="min-w-0">
             <h2 className="font-heading text-lg font-semibold text-zinc-900 dark:text-zinc-50">Mot de passe</h2>
             <p className="text-[12.5px] text-[var(--app-muted)]">Choisissez un mot de passe que vous êtes seul à connaître.</p>
           </div>
         </div>
-        <Button variant="ghost" onClick={() => setOpen(true)}>
+        <Button variant="ghost" onClick={() => setOpen(true)} className="w-full sm:w-auto">
           <KeyRound size={14} aria-hidden /> Changer le mot de passe
         </Button>
       </div>

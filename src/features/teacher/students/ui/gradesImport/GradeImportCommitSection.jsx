@@ -48,7 +48,7 @@ export function GradeImportCommitSection({
     <div className="space-y-4 border-t border-zinc-100 pt-4 dark:border-[var(--app-border)]">
       <div className="rounded-xl border border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_94%,transparent)] px-4 py-3 text-sm">
         <p className="font-semibold">Récapitulatif avant validation</p>
-        <ul className="mt-2 space-y-1 text-[13px] text-zinc-600 dark:text-zinc-400">
+        <ul className="mt-2 space-y-1 text-[13px] text-zinc-600 [overflow-wrap:anywhere] dark:text-zinc-400">
           <li>
             <span className="text-zinc-500">Cours :</span> {courseLabel || '—'}
           </li>
@@ -109,7 +109,7 @@ export function GradeImportCommitSection({
         <button
           type="button"
           className={cn(
-            'inline-flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium',
+            'inline-flex w-full items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium sm:w-auto',
             'bg-brand-600 text-white hover:bg-brand-700',
             'disabled:cursor-not-allowed disabled:opacity-50',
           )}

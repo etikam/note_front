@@ -80,7 +80,7 @@ export function TemplateSection({ onDownload, requiredColumns = REQUIRED_COLUMNS
       </div>
 
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-        <Button type="button" onClick={onDownload} disabled={disabled}>
+        <Button type="button" onClick={onDownload} disabled={disabled} className="w-full sm:w-auto">
           <Download size={15} aria-hidden /> Télécharger le modèle (.{fileKind})
         </Button>
         <span className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--app-muted)]">

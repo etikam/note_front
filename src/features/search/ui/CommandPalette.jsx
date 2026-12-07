@@ -119,7 +119,7 @@ export function CommandPalette({ open, onClose }) {
 
   return createPortal(
     <div
-      className="ds-fade-in fixed inset-0 z-[140] flex items-start justify-center bg-[var(--app-overlay)] px-4 pt-[12vh] backdrop-blur-[2px]"
+      className="ds-fade-in fixed inset-0 z-[140] flex items-start justify-center bg-[var(--app-overlay)] px-3 pt-3 backdrop-blur-[2px] sm:px-4 sm:pt-[12vh]"
       role="presentation"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
     >
@@ -128,7 +128,7 @@ export function CommandPalette({ open, onClose }) {
         role="dialog"
         aria-modal="true"
         aria-label="Recherche et commandes"
-        className="ds-pop-in flex max-h-[70vh] w-full max-w-[640px] flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-2xl"
+        className="ds-pop-in flex max-h-[calc(100dvh-1.5rem)] w-full max-w-[640px] flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-2xl sm:max-h-[70vh]"
       >
         <div className="flex items-center gap-3 border-b border-[var(--app-border)] px-4">
           <Search size={17} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
@@ -141,7 +141,7 @@ export function CommandPalette({ open, onClose }) {
             aria-label="Rechercher"
             aria-controls="command-palette-list"
             aria-activedescendant={flat[active] ? `cmd-${flat[active].id}` : undefined}
-            className="h-14 min-w-0 flex-1 bg-transparent text-[15px] text-[var(--app-fg)] outline-none placeholder:text-[var(--app-muted)]"
+            className="h-14 min-w-0 flex-1 bg-transparent text-base sm:text-[15px] text-[var(--app-fg)] outline-none placeholder:text-[var(--app-muted)]"
           />
           {server.loading ? <Spinner size="sm" label="Recherche" /> : null}
           <kbd className="hidden rounded-md border border-[var(--app-border)] px-1.5 py-0.5 text-[11px] text-[var(--app-muted)] sm:inline">Échap</kbd>
@@ -197,9 +197,9 @@ export function CommandPalette({ open, onClose }) {
           )}
         </div>
 
-        <div className="flex items-center gap-4 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-2 text-[11.5px] text-[var(--app-muted)]">
-          <span><kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> naviguer</span>
-          <span><kbd className="font-sans">Entrée</kbd> ouvrir</span>
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-1 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-2 text-[11.5px] text-[var(--app-muted)]">
+          <span className="hidden sm:inline"><kbd className="font-sans">↑</kbd> <kbd className="font-sans">↓</kbd> naviguer</span>
+          <span className="hidden sm:inline"><kbd className="font-sans">Entrée</kbd> ouvrir</span>
           <span className="ml-auto">Recherche limitée à votre périmètre</span>
         </div>
       </div>
@@ -233,11 +233,11 @@ export function SearchTrigger() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="group flex h-9 w-full max-w-[360px] items-center gap-2.5 rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] px-3 text-left text-[13px] text-[var(--app-muted)] transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+        className="group flex h-9 w-9 shrink-0 items-center justify-center gap-2.5 rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] px-0 text-left sm:w-full sm:max-w-[360px] sm:shrink sm:justify-start sm:px-3 text-[13px] text-[var(--app-muted)] transition-colors hover:border-[var(--app-border-strong)] hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
         aria-label="Rechercher (raccourci Ctrl K)"
       >
-        <Search size={15} aria-hidden />
-        <span className="min-w-0 flex-1 truncate">Rechercher…</span>
+        <Search size={15} className="shrink-0" aria-hidden />
+        <span className="hidden min-w-0 flex-1 truncate sm:block">Rechercher…</span>
         <kbd className="hidden rounded border border-[var(--app-border)] bg-[var(--app-elevated)] px-1.5 text-[11px] font-medium sm:inline">
           {isMac ? '⌘' : 'Ctrl'} K
         </kbd>

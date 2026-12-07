@@ -13,8 +13,8 @@ const dateFmt = new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'long'
 function Row({ label, value }) {
   return (
     <div className="flex justify-between gap-4 border-b border-[var(--app-border)] py-2 text-[13.5px] last:border-0">
-      <dt className="text-[var(--app-muted)]">{label}</dt>
-      <dd className="text-right font-medium text-[var(--app-fg)]">{value || '—'}</dd>
+      <dt className="shrink-0 text-[var(--app-muted)]">{label}</dt>
+      <dd className="min-w-0 text-right font-medium text-[var(--app-fg)] [overflow-wrap:anywhere]">{value || '—'}</dd>
     </div>
   )
 }
@@ -70,7 +70,7 @@ export default function VerifyTranscriptPage() {
             onChange={(e) => setCode(e.target.value)}
             placeholder="Code à 12 caractères"
             aria-label="Code de vérification"
-            className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 font-mono text-[14px] uppercase tracking-[0.12em] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+            className="h-10 min-w-0 flex-1 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 font-mono text-base uppercase tracking-[0.12em] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] sm:text-[14px]"
           />
           <Button type="submit">Vérifier</Button>
         </form>

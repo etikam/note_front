@@ -121,27 +121,27 @@ export function SettingsPage() {
   }, [])
 
   const selectClass =
-    'h-10 w-full rounded-xl border border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_96%,transparent)] px-3 text-sm text-[var(--app-fg)] outline-none focus:ring-2 focus:ring-brand-500/40'
+    'h-10 w-full rounded-xl border border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_96%,transparent)] px-3 text-base text-[var(--app-fg)] outline-none focus:ring-2 sm:text-sm focus:ring-brand-500/40'
 
   return (
     <div className="flex flex-col gap-8">
 
-      <div className="flex flex-col gap-8 lg:flex-row lg:items-start">
+      <div className="flex flex-col gap-6 xl:flex-row xl:items-start xl:gap-8">
         <nav
-          className="shrink-0 lg:w-56"
+          className="min-w-0 shrink-0 xl:w-56"
           aria-label="Sections des paramètres"
         >
-          <ul className="flex flex-row gap-2 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
+          <ul className="-mx-4 flex flex-row gap-2 overflow-x-auto px-4 pb-1 [scrollbar-width:none] sm:mx-0 sm:px-0 xl:flex-col xl:overflow-visible xl:pb-0">
             {SECTIONS.map((s) => {
               const Icon = s.icon
               const isActive = active === s.id
               return (
-                <li key={s.id} className="shrink-0 lg:w-full">
+                <li key={s.id} className="shrink-0 xl:w-full">
                   <button
                     type="button"
                     onClick={() => setActive(s.id)}
                     className={cn(
-                      'flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors lg:px-3.5 lg:py-3',
+                      'flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors xl:px-3.5 xl:py-3',
                       isActive
                         ? 'border-brand-400/50 bg-brand-500/10 text-[var(--app-fg)] shadow-sm dark:border-brand-500/40'
                         : 'border-transparent bg-[color-mix(in_srgb,var(--app-elevated)_92%,transparent)] text-[var(--app-muted)] hover:border-[var(--app-border)] hover:text-[var(--app-fg)]',
@@ -157,12 +157,12 @@ export function SettingsPage() {
                     >
                       <Icon size={18} strokeWidth={2} aria-hidden />
                     </span>
-                    <span className="min-w-0 flex-1 max-lg:max-w-[10rem]">
+                    <span className="min-w-0 flex-1 max-xl:max-w-[10rem]">
                       <span className="block text-sm font-semibold leading-tight">{s.label}</span>
-                      <span className="mt-0.5 hidden text-[11px] text-[var(--app-muted)] lg:block">{s.desc}</span>
+                      <span className="mt-0.5 hidden text-[11px] text-[var(--app-muted)] xl:block">{s.desc}</span>
                     </span>
                     <ChevronRight
-                      className={cn('hidden h-4 w-4 shrink-0 text-[var(--app-muted)] lg:block', isActive && 'text-brand-600 dark:text-brand-400')}
+                      className={cn('hidden h-4 w-4 shrink-0 text-[var(--app-muted)] xl:block', isActive && 'text-brand-600 dark:text-brand-400')}
                       aria-hidden
                     />
                   </button>
@@ -174,7 +174,7 @@ export function SettingsPage() {
 
         <div className="min-w-0 flex-1 space-y-6">
           {active === 'appearance' && (
-            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-6">
               <div className="mb-6 flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/12 text-brand-700 ring-1 ring-brand-500/15 dark:text-brand-300">
                   <Sparkles size={20} aria-hidden />
@@ -191,9 +191,9 @@ export function SettingsPage() {
           )}
 
           {active === 'preferences' && (
-            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-6">
               <div className="mb-6 flex flex-wrap items-start justify-between gap-4">
-                <div className="flex items-start gap-3">
+                <div className="flex min-w-[min(100%,18rem)] flex-1 items-start gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-500/12 text-secondary-800 ring-1 ring-secondary-500/20 dark:text-secondary-200">
                     <Bell size={20} aria-hidden />
                   </span>
@@ -202,7 +202,7 @@ export function SettingsPage() {
                     <p className="mt-1 text-sm text-[var(--app-muted)]">Langue, accent visuel et canaux de notification.</p>
                   </div>
                 </div>
-                <Button type="button" variant="primary" onClick={savePrefs} disabled={savingPrefs || loadingPrefs} className="shrink-0 gap-2">
+                <Button type="button" variant="primary" onClick={savePrefs} disabled={savingPrefs || loadingPrefs} className="w-full shrink-0 gap-2 sm:w-auto">
                   <Save size={16} aria-hidden />
                   {savingPrefs ? 'Enregistrement…' : 'Enregistrer'}
                 </Button>
@@ -214,7 +214,7 @@ export function SettingsPage() {
                 </div>
               ) : (
                 <div className="space-y-6">
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,14rem),1fr))] gap-4">
                     <label className="flex flex-col gap-1.5">
                       <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[var(--app-muted)]">
                         <Globe size={14} aria-hidden /> Langue
@@ -246,7 +246,7 @@ export function SettingsPage() {
 
                   <div>
                     <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-[var(--app-muted)]">Notifications</p>
-                    <div className="grid gap-2 sm:grid-cols-2">
+                    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,16rem),1fr))] gap-2">
                       <SwitchRow
                         label="Courriel"
                         description="Alertes et récapitulatifs par email."
@@ -279,7 +279,7 @@ export function SettingsPage() {
           )}
 
           {active === 'layout' && (
-            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 shadow-sm sm:p-6">
+            <section className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-sm sm:p-6">
               <div className="mb-6 flex items-start gap-3">
                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-zinc-500/10 text-zinc-700 ring-1 ring-zinc-500/15 dark:text-zinc-200">
                   <PanelLeftClose size={20} aria-hidden />

@@ -34,7 +34,7 @@ export function ImportActionBar({ ready, count = 0, entityLabel = 'ligne', hint,
           <span className="text-[var(--app-fg-soft)]">{hint || 'Import indisponible pour le moment.'}</span>
         )}
       </p>
-      <Button type="button" onClick={onRun} disabled={!ready || busy}>
+      <Button type="button" onClick={onRun} disabled={!ready || busy} className="w-full sm:w-auto">
         <Play size={15} aria-hidden /> {label}
       </Button>
     </div>

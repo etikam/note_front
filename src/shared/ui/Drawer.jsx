@@ -32,7 +32,7 @@ export function Drawer({ open, onClose, title, description, eyebrow, children, f
           WIDTHS[width] ?? WIDTHS.lg,
         )}
       >
-        <header className="flex items-start gap-3 border-b border-[var(--app-border)] px-5 py-4">
+        <header className="flex items-start gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
           <div className="min-w-0 flex-1">
             {eyebrow ? (
               <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[var(--app-muted)]">{eyebrow}</p>
@@ -52,9 +52,9 @@ export function Drawer({ open, onClose, title, description, eyebrow, children, f
             <X size={17} aria-hidden />
           </button>
         </header>
-        <div className="min-h-0 flex-1 overflow-y-auto px-5 py-5">{children}</div>
+        <div className="min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-5 sm:py-5">{children}</div>
         {footer ? (
-          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-5 py-3">
+          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-5">
             {footer}
           </footer>
         ) : null}

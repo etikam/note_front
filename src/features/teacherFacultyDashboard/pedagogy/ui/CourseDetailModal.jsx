@@ -49,7 +49,7 @@ export function CourseDetailModal({
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 px-5 pt-5 pb-2 border-b border-zinc-200/80 dark:border-[var(--app-border)]">
+        <div className="flex items-start justify-between gap-3 px-4 pt-4 pb-2 sm:px-5 sm:pt-5 border-b border-zinc-200/80 dark:border-[var(--app-border)]">
           <div className="flex items-center gap-2 min-w-0">
             <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-secondary-500/15 text-secondary-600 dark:text-secondary-400">
               <BookOpen size={20} aria-hidden />
@@ -70,7 +70,7 @@ export function CourseDetailModal({
           </button>
         </div>
 
-        <div className="px-5 py-4">
+        <div className="px-4 py-4 sm:px-5">
           <CourseEditForm
             courseId={courseId}
             active={open && Boolean(courseId)}

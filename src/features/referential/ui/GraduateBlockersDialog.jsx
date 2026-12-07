@@ -12,7 +12,7 @@ const fmt = (n) => (n == null ? '—' : String(n).replace('.', ','))
 function Section({ icon: Icon, title, count, tone, children, hint }) {
   return (
     <section className="rounded-xl border border-[var(--app-border)]">
-      <header className={cn('flex items-center justify-between gap-2 rounded-t-xl px-4 py-2.5', tone)}>
+      <header className={cn('flex items-center justify-between gap-2 rounded-t-xl px-3 py-2.5 sm:px-4', tone)}>
         <h3 className="flex items-center gap-2 text-[13px] font-semibold"><Icon size={15} aria-hidden /> {title}</h3>
         <span className="text-[12px] font-semibold tabular-nums">{count}</span>
       </header>
@@ -24,7 +24,7 @@ function Section({ icon: Icon, title, count, tone, children, hint }) {
 
 function GradesTable({ rows }) {
   return (
-    <table className="w-full text-[12.5px]">
+    <table className="w-full min-w-[34rem] text-[12.5px]">
       <thead className="text-left text-[11.5px] font-semibold text-[var(--app-muted)]">
         <tr className="border-b border-[var(--app-border)]">
           <th className="px-4 py-1.5 font-semibold">Cours</th>
@@ -65,14 +65,14 @@ export function GraduateBlockersDialog({ student, onClose }) {
       title={student.name}
       description={`${student.matricule} · ${student.program.code} — ${student.program.name} · ${student.level} · S${student.semester}${student.status === 'repeating' ? ' · redoublant' : ''}`}
       footer={
-        <div className="flex justify-end gap-2">
+        <div className="flex flex-wrap justify-end gap-2">
           <Button variant="ghost" as={Link} to={`/teacher/students/${student.id}`}>Ouvrir la fiche</Button>
           <Button onClick={onClose}>Fermer</Button>
         </div>
       }
     >
       <div className="space-y-4">
-        <div className="rounded-xl bg-[var(--app-subtle)]/70 p-4">
+        <div className="rounded-xl bg-[var(--app-subtle)]/70 p-3 sm:p-4">
           <div className="flex items-baseline justify-between gap-2">
             <p className="text-[12.5px] font-semibold">Crédits acquis sur le cycle</p>
             <p className="font-heading text-[18px] font-semibold tabular-nums">
@@ -96,7 +96,7 @@ export function GraduateBlockersDialog({ student, onClose }) {
             <ul className="divide-y divide-[var(--app-border)]">
               {unpublished.map((c) => (
                 <li key={c.id} className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-[12.5px]">
-                  <Link to={`/teacher/courses/${c.id}`} className="hover:underline">
+                  <Link to={`/teacher/courses/${c.id}`} className="min-w-0 [overflow-wrap:anywhere] hover:underline">
                     <span className="font-mono text-[11.5px] font-semibold">{c.course}</span> {c.course_name}{c.semester ? <span className="text-[var(--app-muted)]"> · S{c.semester}</span> : null}
                   </Link>
                   <span className="flex items-center gap-3 text-[12px] text-[var(--app-muted)]">

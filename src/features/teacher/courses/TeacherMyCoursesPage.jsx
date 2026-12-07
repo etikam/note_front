@@ -56,7 +56,7 @@ function CourseCard({ course: c }) {
     <article className="group flex h-full flex-col rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-[0_1px_2px_rgb(0_0_0/0.04)] transition-colors hover:border-brand-400/50 hover:bg-[var(--app-hover)] dark:hover:border-brand-500/40">
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="flex items-start justify-between gap-2">
-          <span className="flex flex-wrap items-center gap-1.5">
+          <span className="flex min-w-0 flex-wrap items-center gap-1.5">
             <span className="rounded-md bg-brand-50 px-1.5 py-0.5 font-mono text-[11.5px] font-semibold text-brand-800 ring-1 ring-inset ring-brand-600/15 dark:bg-brand-500/10 dark:text-brand-100">{c.code}</span>
             <span className="rounded-md bg-[var(--app-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--app-muted)] ring-1 ring-inset ring-[var(--app-border)]" title={c.teaching_unit.name}>
               {c.teaching_unit.code}
@@ -69,37 +69,37 @@ function CourseCard({ course: c }) {
           ) : null}
         </div>
 
-        <div>
-          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-[var(--app-fg)]">{c.name}</h3>
+        <div className="min-w-0">
+          <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-[var(--app-fg)] [overflow-wrap:anywhere]">{c.name}</h3>
           <p className="mt-0.5 truncate text-[12px] text-[var(--app-muted)]" title={c.teaching_unit.name}>
             {c.teaching_unit.name}
           </p>
         </div>
 
         <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[12px]">
-          <div className="flex items-center gap-1.5 text-[var(--app-fg-soft)]">
+          <div className="flex min-w-0 items-center gap-1.5 text-[var(--app-fg-soft)]">
             <Layers size={13} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
             <span className="truncate">
               {c.level?.name ?? '—'}
               {c.semester ? ` · S${c.semester}` : ''}
             </span>
           </div>
-          <div className="flex items-center gap-1.5 text-[var(--app-fg-soft)]">
+          <div className="flex min-w-0 items-center gap-1.5 text-[var(--app-fg-soft)]">
             <Users size={13} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
             <span className="tabular-nums">
               {c.enrolled} inscrit{c.enrolled > 1 ? 's' : ''} · {c.credits} cr.
             </span>
           </div>
-          <div className="col-span-2 flex items-center gap-1.5 text-[var(--app-fg-soft)]">
+          <div className="col-span-2 flex min-w-0 items-center gap-1.5 text-[var(--app-fg-soft)]">
             <CalendarRange size={13} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
             <span>
               Module {c.module.number} · {fmtDate(c.module.start_date)} → {fmtDate(c.module.end_date)}
             </span>
           </div>
-          <div className="col-span-2 flex items-center gap-1.5">
+          <div className="col-span-2 flex min-w-0 items-center gap-1.5">
             <CalendarClock size={13} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
             {c.schedule ? (
-              <span className="text-[var(--app-fg-soft)]">{c.schedule.label}</span>
+              <span className="min-w-0 text-[var(--app-fg-soft)] [overflow-wrap:anywhere]">{c.schedule.label}</span>
             ) : (
               <span className="text-[var(--app-muted)]">
                 Emploi du temps : <span className="italic">pas encore planifié</span>
@@ -182,7 +182,7 @@ export function TeacherMyCoursesPage() {
       />
 
       {courses?.length ? (
-        <div className="grid grid-cols-2 gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:grid-cols-4">
+        <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,9rem),1fr))] gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4">
           <Metric label="Cours" value={totals.courses} hint={`${groups.length} programme${groups.length > 1 ? 's' : ''}`} />
           <Metric label="Étudiants inscrits" value={totals.students} />
           <Metric label="Notes à compléter" value={totals.missing} hint={totals.todo ? `${totals.todo} fiche${totals.todo > 1 ? 's' : ''} en saisie` : 'tout est saisi'} />
@@ -191,8 +191,8 @@ export function TeacherMyCoursesPage() {
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
-        <SearchInput value={q} onChange={setQ} placeholder="Cours, UE, programme, niveau" className="w-full max-w-xs" ariaLabel="Rechercher un cours" />
-        <div role="tablist" aria-label="État de la fiche" className="inline-flex rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] p-0.5">
+        <SearchInput value={q} onChange={setQ} placeholder="Cours, UE, programme, niveau" className="w-full sm:max-w-xs" ariaLabel="Rechercher un cours" />
+        <div role="tablist" aria-label="État de la fiche" className="inline-flex max-w-full overflow-x-auto rounded-lg border border-[var(--app-border)] bg-[var(--app-subtle)] p-0.5">
           {FILTERS.map((f) => (
             <button
               key={f.id}
@@ -201,7 +201,7 @@ export function TeacherMyCoursesPage() {
               aria-selected={filter === f.id}
               onClick={() => setFilter(f.id)}
               className={cn(
-                'h-8 rounded-md px-3 text-[12.5px] font-medium transition-colors',
+                'h-8 shrink-0 whitespace-nowrap rounded-md px-3 text-[12.5px] font-medium transition-colors',
                 filter === f.id ? 'bg-[var(--app-elevated)] text-[var(--app-fg)] shadow-sm' : 'text-[var(--app-muted)] hover:text-[var(--app-fg)]',
               )}
             >
@@ -231,17 +231,17 @@ export function TeacherMyCoursesPage() {
         groups.map((g) => (
           <section key={g.program.id} aria-label={g.program.name} className="flex flex-col gap-3">
             <header className="flex flex-wrap items-center gap-x-2 gap-y-1">
-              <span className="inline-flex items-center gap-1.5 text-[12px] text-[var(--app-muted)]">
-                <Building2 size={13} aria-hidden /> {g.department.name}
+              <span className="inline-flex min-w-0 items-center gap-1.5 text-[12px] text-[var(--app-muted)] [overflow-wrap:anywhere]">
+                <Building2 size={13} className="shrink-0" aria-hidden /> {g.department.name}
               </span>
               <span className="text-[var(--app-border-strong)]">›</span>
-              <h2 className="font-heading text-[15px] font-semibold text-[var(--app-fg)]">{g.program.name}</h2>
+              <h2 className="min-w-0 font-heading text-[15px] font-semibold text-[var(--app-fg)] [overflow-wrap:anywhere]">{g.program.name}</h2>
               <span className="rounded bg-[var(--app-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] text-[var(--app-muted)] ring-1 ring-inset ring-[var(--app-border)]">{g.program.code}</span>
               <span className="text-[12px] text-[var(--app-muted)]">
                 · {g.courses.length} cours
               </span>
             </header>
-            <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,18rem),1fr))] gap-3">
               {g.courses.map((c) => (
                 <li key={c.id}>
                   <CourseCard course={c} />

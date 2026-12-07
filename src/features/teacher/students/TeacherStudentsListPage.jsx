@@ -17,7 +17,7 @@ import { ServerTable } from '@/shared/ui/ServerTable'
 import { StatusPill } from '@/shared/ui/StatusPill'
 
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
+  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] max-w-full px-2.5 text-base text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
 
 const pct = (part, total) => (total ? Math.round((100 * part) / total) : 0)
 
@@ -32,11 +32,11 @@ function SummaryStrip({ stats }) {
     { label: 'Inscriptions en attente', value: stats.enrollments?.pending ?? 0, warn: (stats.enrollments?.pending ?? 0) > 0 },
   ]
   return (
-    <dl className="grid grid-cols-2 divide-[var(--app-border)] overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] sm:grid-cols-4 sm:divide-x">
+    <dl className="grid grid-cols-2 divide-[var(--app-border)] overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] lg:grid-cols-4 lg:divide-x">
       {items.map((it) => (
-        <div key={it.label} className="px-4 py-3">
+        <div key={it.label} className="min-w-0 px-4 py-3">
           <dt className="text-[11.5px] text-[var(--app-muted)]">{it.label}</dt>
-          <dd className="mt-0.5 flex items-baseline gap-2">
+          <dd className="mt-0.5 flex flex-wrap items-baseline gap-x-2">
             <span className={cn('font-heading text-[20px] font-semibold tabular-nums', it.warn ? 'text-amber-700 dark:text-amber-300' : 'text-[var(--app-fg)]')}>{it.value}</span>
             {it.hint ? <span className="text-[11.5px] text-[var(--app-muted)]">{it.hint}</span> : null}
           </dd>
@@ -132,7 +132,7 @@ export function TeacherStudentsListPage() {
                 aria-selected={active}
                 onClick={() => ts.setStatus(t.id)}
                 className={cn(
-                  'rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
+                  'whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
                   active ? 'bg-[var(--app-fg)] text-[var(--app-canvas)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]',
                 )}
               >
@@ -142,7 +142,7 @@ export function TeacherStudentsListPage() {
             )
           })}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
           <Button variant="ghost" size="sm" onClick={ts.exportCsv}>
             <Download size={14} aria-hidden /> Exporter
           </Button>
@@ -223,13 +223,13 @@ export function TeacherStudentsListPage() {
 
       {selected.size ? (
         <div className="ds-pop-in sticky bottom-4 z-20 mx-auto flex w-full max-w-2xl flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-2.5 shadow-lg">
-          <span className="text-[13px] text-[var(--app-fg)]">
+          <span className="min-w-0 text-[13px] text-[var(--app-fg)]">
             <span className="font-semibold tabular-nums">{selected.size}</span> sélectionné{selected.size > 1 ? 's' : ''}
             {!canEnroll && selectedRows.length ? (
               <span className="ml-2 text-[12px] text-amber-700 dark:text-amber-300">Inscription groupée : un seul département à la fois</span>
             ) : null}
           </span>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" onClick={() => setSelected(new Set())}>
               <X size={14} aria-hidden /> Désélectionner
             </Button>

@@ -68,12 +68,12 @@ export function QuickAssignDrawer({ course, onClose, onAssigned }) {
       footer={
         <div className="flex w-full flex-col gap-2">
           {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-[12.5px] text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p> : null}
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Button variant="ghost" onClick={onClose} disabled={saving}>
               Annuler
             </Button>
-            <Button onClick={assign} disabled={!picked || saving}>
-              {saving ? 'Affectation…' : picked ? `Affecter à ${picked.full_name}` : 'Choisir un enseignant'}
+            <Button onClick={assign} disabled={!picked || saving} className="min-w-0">
+              <span className="truncate">{saving ? 'Affectation…' : picked ? `Affecter à ${picked.full_name}` : 'Choisir un enseignant'}</span>
             </Button>
           </div>
         </div>
@@ -113,7 +113,7 @@ export function QuickAssignDrawer({ course, onClose, onAssigned }) {
                     <span className="block truncate text-[13px] font-medium text-[var(--app-fg)]">{t.full_name}</span>
                     <span className="block truncate font-mono text-[11.5px] text-[var(--app-muted)]">{t.matricule}</span>
                   </span>
-                  {active ? <Check size={16} className="text-brand-600 dark:text-brand-300" aria-hidden /> : null}
+                  {active ? <Check size={16} className="shrink-0 text-brand-600 dark:text-brand-300" aria-hidden /> : null}
                 </button>
               </li>
             )

@@ -101,7 +101,7 @@ function ColumnGroup({ title, emptyLabel, tone, items }) {
         <ul className="mt-3 flex flex-wrap gap-2">
           {items.map((item) => (
             <li key={item.key}>
-              <span className={cn('inline-block rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium', pillClass)}>
+              <span className={cn('inline-block max-w-full rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium [overflow-wrap:anywhere]', pillClass)}>
                 {item.label}
                 {item.required ? ' *' : ''}
               </span>

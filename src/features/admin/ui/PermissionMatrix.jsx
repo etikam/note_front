@@ -30,13 +30,13 @@ export function PermissionMatrix({ catalog, scopeLevel, value, onChange, readOnl
   }
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
+    <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,17rem),1fr))] gap-4">
       {groups.map((group) => {
         const applicable = group.permissions.filter((p) => p.levels.includes(scopeLevel))
         const count = applicable.filter((p) => selected.has(p.code)).length
         const allOn = applicable.length > 0 && count === applicable.length
         return (
-          <fieldset key={group.name} className="rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
+          <fieldset key={group.name} className="min-w-0 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
             <legend className="sr-only">{group.name}</legend>
             <div className="flex items-center justify-between gap-2 border-b border-[var(--app-border)] bg-[var(--app-subtle)] px-3.5 py-2 rounded-t-xl">
               <Checkbox
@@ -46,7 +46,7 @@ export function PermissionMatrix({ catalog, scopeLevel, value, onChange, readOnl
                 onChange={(on) => toggleGroup(group, on)}
                 label={<span className="text-[12.5px] font-semibold">{group.name}</span>}
               />
-              <span className="text-[11.5px] tabular-nums text-[var(--app-muted)]">
+              <span className="shrink-0 text-[11.5px] tabular-nums text-[var(--app-muted)]">
                 {count}/{applicable.length}
               </span>
             </div>

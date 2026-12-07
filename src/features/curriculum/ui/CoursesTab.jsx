@@ -14,7 +14,7 @@ import { SkeletonLines } from '@/shared/ui/Skeleton'
 import { StatusPill } from '@/shared/ui/StatusPill'
 
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
+  'h-9 max-w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
 
 const SHEET_DOT = { draft: 'bg-zinc-400', review: 'bg-brand-500', published: 'bg-green-500', unlocked: 'bg-secondary-500' }
 
@@ -59,7 +59,7 @@ function UnitRow({ unit: u, open, onToggle }) {
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-4 py-3 text-left transition-colors hover:bg-[var(--app-hover)]"
+        className="flex w-full flex-wrap items-center gap-x-3 gap-y-1 px-3 py-3 text-left sm:px-4 transition-colors hover:bg-[var(--app-hover)]"
       >
         <ChevronRight size={16} className={cn('shrink-0 text-[var(--app-muted)] transition-transform', open && 'rotate-90')} aria-hidden />
         <span className="rounded-md bg-[var(--app-subtle)] px-1.5 py-0.5 font-mono text-[11.5px] font-semibold text-[var(--app-fg-soft)] ring-1 ring-inset ring-[var(--app-border)]">{u.code}</span>
@@ -69,7 +69,7 @@ function UnitRow({ unit: u, open, onToggle }) {
             {levels.join(', ') || 'Niveau non précisé'}
           </span>
         </span>
-        <span className="flex items-center gap-4 text-[12px] tabular-nums text-[var(--app-fg-soft)]">
+        <span className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] tabular-nums text-[var(--app-fg-soft)]">
           <span title="Cours de l’UE">
             <span className="font-semibold text-[var(--app-fg)]">{u.courses.length}</span> cours
           </span>
@@ -85,7 +85,7 @@ function UnitRow({ unit: u, open, onToggle }) {
         </span>
       </button>
       {open ? (
-        <ul className="ml-[26px] border-l border-[var(--app-border)] pb-2">
+        <ul className="ml-[22px] border-l border-[var(--app-border)] pb-2 sm:ml-[26px]">
           {u.courses.map((c) => {
             const sheet = SHEET_STATUS[c.grade_sheet_status]
             return (
@@ -93,10 +93,10 @@ function UnitRow({ unit: u, open, onToggle }) {
                 <span className="absolute left-0 top-1/2 h-px w-4 bg-[var(--app-border)]" aria-hidden />
                 <Link
                   to={`/teacher/courses/${c.id}`}
-                  className="ml-4 mr-3 grid items-center gap-x-4 gap-y-1 rounded-lg px-3 py-2 transition-colors hover:bg-[var(--app-hover)] sm:grid-cols-[minmax(0,1fr)_9rem_4rem_minmax(0,12rem)_8.5rem]"
+                  className="ml-4 mr-2 grid items-center gap-x-4 gap-y-1 rounded-lg px-3 py-2 transition-colors hover:bg-[var(--app-hover)] sm:mr-3 xl:grid-cols-[minmax(0,1fr)_9rem_4rem_minmax(0,12rem)_8.5rem]"
                 >
                   <span className="min-w-0">
-                    <span className="block truncate text-[13px] font-medium text-[var(--app-fg)]">{c.name}</span>
+                    <span className="block text-[13px] font-medium text-[var(--app-fg)] [overflow-wrap:anywhere] xl:truncate">{c.name}</span>
                     <span className="font-mono text-[11px] text-[var(--app-muted)]">{c.code}</span>
                   </span>
                   <span className="text-[12px] text-[var(--app-fg-soft)]">
@@ -106,7 +106,7 @@ function UnitRow({ unit: u, open, onToggle }) {
                       {c.semester ? ` · S${c.semester}` : ''}
                     </span>
                   </span>
-                  <span className="text-[12px] tabular-nums text-[var(--app-fg-soft)] sm:text-right">{c.credits ?? '—'} cr.</span>
+                  <span className="text-[12px] tabular-nums text-[var(--app-fg-soft)] xl:text-right">{c.credits ?? '—'} cr.</span>
                   <span className="min-w-0">
                     {c.teacher_name ? (
                       <span className="flex items-center gap-2 text-[12.5px]">
@@ -117,7 +117,7 @@ function UnitRow({ unit: u, open, onToggle }) {
                       <StatusPill tone="warning">Sans enseignant</StatusPill>
                     )}
                   </span>
-                  <span className="flex items-center gap-1.5 text-[12px] text-[var(--app-fg-soft)] sm:justify-end">
+                  <span className="flex items-center gap-1.5 text-[12px] text-[var(--app-fg-soft)] xl:justify-end">
                     <span className={cn('h-1.5 w-1.5 rounded-full', SHEET_DOT[c.grade_sheet_status] ?? 'bg-zinc-400')} aria-hidden />
                     {sheet?.label ?? '—'}
                   </span>
@@ -204,7 +204,7 @@ export function CoursesTab({ academicYearId, programId }) {
         <span className="px-1">
           <Checkbox checked={unassigned} onChange={setUnassigned} label={<span className="text-[12.5px]">Sans enseignant{withoutTeacher ? ` (${withoutTeacher})` : ''}</span>} />
         </span>
-        <span className="ml-auto flex items-center gap-3">
+        <span className="ml-auto flex flex-wrap items-center gap-3">
           <span className="text-[12px] tabular-nums text-[var(--app-muted)]">
             {filtered.length} cours · {allUnitKeys.length} UE
           </span>
@@ -242,8 +242,8 @@ export function CoursesTab({ academicYearId, programId }) {
             key={p.id}
             flush
             title={
-              <span className="inline-flex items-center gap-2">
-                <Layers size={15} className="text-[var(--app-muted)]" aria-hidden />
+              <span className="inline-flex flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                <Layers size={15} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
                 {p.name}
                 <span className="rounded bg-[var(--app-subtle)] px-1.5 py-0.5 font-mono text-[10.5px] font-normal text-[var(--app-muted)] ring-1 ring-inset ring-[var(--app-border)]">{p.code}</span>
               </span>

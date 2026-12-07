@@ -105,9 +105,9 @@ export function StructureMandates({ tree, roles, onOpen, onNominate, filter: mat
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div className="min-w-0">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-[var(--app-muted)]">Faculté</p>
-                <h2 className="font-heading text-[15px] font-semibold text-[var(--app-fg)]">{f.name}</h2>
+                <h2 className="font-heading text-[15px] font-semibold text-[var(--app-fg)] [overflow-wrap:anywhere]">{f.name}</h2>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex min-w-0 items-center gap-2">
                 <EntityMandates entity={faculty} roles={roles} onOpen={onOpen} onNominate={onNominate} emptyLabel="" />
                 <AddButton entity={faculty} onNominate={onNominate} />
               </div>
@@ -115,7 +115,7 @@ export function StructureMandates({ tree, roles, onOpen, onNominate, filter: mat
             {departments.length ? (
               <div className="grid gap-3 xl:grid-cols-2">
                 {departments.map(({ dept, programs }) => (
-                  <article key={dept.id} className="overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
+                  <article key={dept.id} className="min-w-0 overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]">
                     <header className="flex items-start gap-3 border-b border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3">
                       <CodeBadge code={dept.code} />
                       <div className="min-w-0 flex-1">

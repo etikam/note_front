@@ -69,7 +69,7 @@ export function ImportResultAlertModal({
 
   return (
     <div
-      className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-6 bg-zinc-950/55 dark:bg-black/75 backdrop-blur-[3px]"
+      className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-6 bg-zinc-950/55 dark:bg-black/75 backdrop-blur-[3px]"
       role="presentation"
       onClick={onClose}
     >
@@ -79,13 +79,13 @@ export function ImportResultAlertModal({
         aria-labelledby={titleId}
         aria-describedby={descId}
         className={cn(
-          'relative w-full max-w-md overflow-hidden rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10',
+          'relative max-h-[calc(100dvh-1.5rem)] w-full max-w-md overflow-y-auto rounded-2xl border shadow-2xl ring-1 ring-black/5 dark:ring-white/10',
           'bg-[var(--app-elevated)] border-[var(--app-border)] text-[var(--app-fg)]',
           'animate-in fade-in zoom-in-95 duration-200',
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex gap-4 px-5 py-5">
+        <div className="flex gap-3 px-4 py-4 sm:gap-4 sm:px-5 sm:py-5">
           <span
             className={cn(
               'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm ring-1',
@@ -118,8 +118,8 @@ export function ImportResultAlertModal({
             </dl>
           </div>
         </div>
-        <div className="flex justify-end border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-5 py-3 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
-          <Button type="button" variant="primary" onClick={onClose} autoFocus>
+        <div className="flex justify-end border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-4 py-3 sm:px-5 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
+          <Button type="button" variant="primary" onClick={onClose} autoFocus className="w-full sm:w-auto">
             {confirmLabel}
           </Button>
         </div>

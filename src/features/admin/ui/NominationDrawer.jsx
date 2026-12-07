@@ -151,7 +151,7 @@ export function NominationDrawer({ open, onClose, roles, index, preset, onDone }
             </p>
           ) : null}
           {error ? <p className="rounded-lg bg-red-50 px-3 py-2 text-[12.5px] text-red-700 dark:bg-red-500/10 dark:text-red-300">{error}</p> : null}
-          <div className="flex justify-end gap-2">
+          <div className="flex flex-wrap justify-end gap-2">
             <Button variant="ghost" onClick={onClose} disabled={saving}>
               Annuler
             </Button>
@@ -217,7 +217,7 @@ export function NominationDrawer({ open, onClose, roles, index, preset, onDone }
             )}
           >
             {full ? <AlertTriangle size={15} className="mt-0.5 shrink-0" aria-hidden /> : null}
-            <div>
+            <div className="min-w-0 [overflow-wrap:anywhere]">
               <p>
                 {full ? 'Poste occupé par ' : 'Titulaire(s) actuel(s) : '}
                 {occupants.map((h, i) => (
@@ -296,7 +296,7 @@ export function NominationDrawer({ open, onClose, roles, index, preset, onDone }
 
         {person ? (
           <Step n={level === 'institution' ? 3 : 4} title="Période du mandat" done={!datesInvalid}>
-            <div className="grid gap-3 sm:grid-cols-2">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3">
               <Field label="Début (vide = immédiat)">
                 <Input type="date" value={startsOn} onChange={(e) => setStartsOn(e.target.value)} />
               </Field>

@@ -121,7 +121,7 @@ export function DeliberationReport() {
     <div className="flex flex-col gap-4">
       <ReportFilterBar filters={f} programOnly>
         {data?.students?.length ? (
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" onClick={exportCsv}>
               <FileSpreadsheet size={14} aria-hidden /> Excel (CSV)
             </Button>
@@ -156,7 +156,7 @@ export function DeliberationReport() {
         >
           {!data.complete ? (
             <p className="flex items-center gap-2 border-b border-[var(--app-border)] bg-amber-50 px-4 py-2 text-[12.5px] text-amber-900 dark:bg-amber-500/10 dark:text-amber-100">
-              <AlertTriangle size={14} aria-hidden /> {data.courses_published} fiche(s) publiée(s) sur {data.courses_total} : les cours non publiés apparaissent « … » et les étudiants concernés « en attente ».
+              <AlertTriangle size={14} className="shrink-0" aria-hidden /> {data.courses_published} fiche(s) publiée(s) sur {data.courses_total} : les cours non publiés apparaissent « … » et les étudiants concernés « en attente ».
             </p>
           ) : null}
           {!data.students.length ? (
@@ -166,7 +166,7 @@ export function DeliberationReport() {
               <table className="w-full border-collapse text-[12.5px]">
                 <thead className="bg-[var(--app-subtle)] text-[11px] text-[var(--app-muted)]">
                   <tr className="border-b border-[var(--app-border)]">
-                    <th rowSpan={2} className="sticky left-0 z-[1] min-w-[14rem] bg-[var(--app-subtle)] px-3 py-2 text-left font-semibold">
+                    <th rowSpan={2} className="sticky left-0 z-[1] min-w-[10rem] bg-[var(--app-subtle)] sm:min-w-[14rem] px-3 py-2 text-left font-semibold">
                       Étudiant
                     </th>
                     {units.map((u) => (

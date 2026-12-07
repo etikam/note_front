@@ -17,7 +17,7 @@ export function Tabs({ tabs, value, onChange, className, ariaLabel = 'Sections' 
       role="tablist"
       aria-label={ariaLabel}
       onKeyDown={onKeyDown}
-      className={cn('flex gap-1 overflow-x-auto border-b border-[var(--app-border)]', className)}
+      className={cn('flex gap-1 overflow-x-auto overscroll-x-contain border-b border-[var(--app-border)] [scrollbar-width:thin]', className)}
     >
       {tabs.map((t) => {
         const active = t.id === value
@@ -32,7 +32,7 @@ export function Tabs({ tabs, value, onChange, className, ariaLabel = 'Sections' 
             tabIndex={active ? 0 : -1}
             onClick={() => onChange(t.id)}
             className={cn(
-              'relative -mb-px inline-flex shrink-0 items-center gap-2 border-b-2 px-3 py-2.5 text-[13px] font-medium outline-none transition-colors',
+              'relative -mb-px inline-flex shrink-0 items-center gap-2 whitespace-nowrap border-b-2 px-3 py-2.5 text-[13px] font-medium outline-none transition-colors',
               'focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)] focus-visible:ring-offset-0',
               active
                 ? 'border-brand-600 text-[var(--app-fg)] dark:border-brand-400'

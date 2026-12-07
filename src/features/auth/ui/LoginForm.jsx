@@ -131,7 +131,7 @@ export function LoginForm() {
         </button>
       </form>
 
-      <div className="flex items-center justify-between text-xs">
+      <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-xs">
         <button
           type="button"
           aria-expanded={forgotOpen}

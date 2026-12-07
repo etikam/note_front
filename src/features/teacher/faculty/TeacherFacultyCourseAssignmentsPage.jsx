@@ -22,7 +22,7 @@ import { StatusPill } from '@/shared/ui/StatusPill'
 
 const PAGE_SIZE = 20
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
+  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] max-w-full px-2.5 text-base text-[var(--app-fg)] sm:text-[13px] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)] disabled:opacity-50'
 
 /** Affectation des cours de l'année : cours sans enseignant à traiter, cours déjà affectés. */
 export function TeacherFacultyCourseAssignmentsPage() {
@@ -212,7 +212,7 @@ export function TeacherFacultyCourseAssignmentsPage() {
                   aria-selected={state === t.id}
                   onClick={() => setState(t.id)}
                   className={cn(
-                    'rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
+                    'whitespace-nowrap rounded-full px-3 py-1 text-[12.5px] font-medium transition-colors',
                     state === t.id ? 'bg-[var(--app-fg)] text-[var(--app-canvas)]' : 'text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]',
                   )}
                 >

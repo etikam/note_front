@@ -107,7 +107,7 @@ export function GradeImportConflictModal({ open, conflicts, onClose, onResolve }
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="border-b border-zinc-100 px-5 py-4 dark:border-[var(--app-border)]">
+        <div className="border-b border-zinc-100 px-4 py-4 dark:border-[var(--app-border)] sm:px-5">
           <h2 id={titleId} className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
             Conflits d’import des notes
           </h2>
@@ -116,8 +116,8 @@ export function GradeImportConflictModal({ open, conflicts, onClose, onResolve }
             toutes les lignes restantes.
           </p>
         </div>
-        <div className="max-h-[55vh] overflow-auto px-5 py-3">
-          <table className="w-full text-left text-xs">
+        <div className="max-h-[55vh] overflow-auto px-4 py-3 sm:px-5">
+          <table className="w-full min-w-[24rem] text-left text-xs">
             <thead>
               <tr className="border-b border-zinc-200 text-[11px] font-semibold text-zinc-500 dark:border-[var(--app-border)]">
                 <th className="py-2 pr-2">Étudiant</th>
@@ -174,7 +174,7 @@ export function GradeImportConflictModal({ open, conflicts, onClose, onResolve }
             </tbody>
           </table>
         </div>
-        <div className="flex flex-col gap-2 border-t border-zinc-100 px-5 py-4 dark:border-[var(--app-border)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-2 border-t border-zinc-100 px-4 py-4 dark:border-[var(--app-border)] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:px-5">
           <div className="flex flex-wrap gap-2">
             <Button type="button" variant="secondary" size="sm" disabled={pending} onClick={() => setAll('keep')}>
               Tout garder (base)

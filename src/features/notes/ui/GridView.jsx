@@ -80,7 +80,7 @@ export function GridView({ data }) {
         <table className="w-max min-w-full border-separate border-spacing-0 text-[12.5px]">
           <thead className="sticky top-0 z-20">
             <tr className="bg-[var(--app-subtle)]">
-              <th rowSpan={2} className="sticky left-0 z-30 min-w-[15rem] border-b border-r border-[var(--app-border)] bg-[var(--app-subtle)] px-3 py-2 text-left font-semibold text-[var(--app-muted)]">
+              <th rowSpan={2} className="sticky left-0 z-30 min-w-[10rem] border-b sm:min-w-[15rem] border-r border-[var(--app-border)] bg-[var(--app-subtle)] px-3 py-2 text-left font-semibold text-[var(--app-muted)]">
                 <button type="button" className={headBtn} onClick={() => toggle('rank', 'asc')}>
                   Rang {sortIcon('rank')}
                 </button>
@@ -127,7 +127,7 @@ export function GridView({ data }) {
                   <span className="flex items-center gap-2">
                     <span className="w-6 text-center text-[11.5px] font-semibold tabular-nums text-[var(--app-muted)]">{s.rank ?? '—'}</span>
                     <span className="min-w-0">
-                      <span className="block max-w-[11rem] truncate font-medium text-[var(--app-fg)]">{fullName(s)}</span>
+                      <span className="block max-w-[7rem] truncate font-medium text-[var(--app-fg)] sm:max-w-[11rem]">{fullName(s)}</span>
                       <span className="font-mono text-[10.5px] text-[var(--app-muted)]">{s.matricule}</span>
                     </span>
                   </span>

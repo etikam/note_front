@@ -14,8 +14,8 @@ function DetailRow({ label, value }) {
   if (value == null || value === '') return null
   return (
     <div className="flex items-start justify-between gap-3 py-1.5 border-b border-zinc-100 dark:border-[var(--app-border)] last:border-0">
-      <dt className="text-xs text-zinc-500 dark:text-zinc-400 shrink-0 w-32">{label}</dt>
-      <dd className="text-xs font-medium text-zinc-800 dark:text-zinc-200 text-right">{value}</dd>
+      <dt className="text-xs text-zinc-500 dark:text-zinc-400 shrink-0 w-28 sm:w-32">{label}</dt>
+      <dd className="min-w-0 text-xs font-medium text-zinc-800 dark:text-zinc-200 text-right [overflow-wrap:anywhere]">{value}</dd>
     </div>
   )
 }
@@ -42,7 +42,7 @@ export function ProfileCard({ profile, type = 'student' }) {
             <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
               {profile.first_name} {profile.last_name}
             </p>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 [overflow-wrap:anywhere]">
               {profile.matricule}
               {profile.INE ? ` · INE ${profile.INE}` : null}
             </p>
@@ -72,7 +72,7 @@ export function ProfileCard({ profile, type = 'student' }) {
         <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 truncate">
           {profile.first_name} {profile.last_name}
         </p>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400">
+        <p className="text-xs text-zinc-500 dark:text-zinc-400 [overflow-wrap:anywhere]">
           {profile.matricule}
           {profile.email_masked ? ` — ${profile.email_masked}` : null}
         </p>

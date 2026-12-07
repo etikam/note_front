@@ -18,9 +18,9 @@ function levelTone(levels, name) {
 
 function Stat({ icon: Icon, label, value, tone }) {
   return (
-    <div className="flex items-center gap-2.5">
-      <span className={cn('flex h-8 w-8 items-center justify-center rounded-lg', tone)}><Icon size={15} aria-hidden /></span>
-      <span>
+    <div className="flex min-w-0 items-center gap-2.5">
+      <span className={cn('flex h-8 w-8 shrink-0 items-center justify-center rounded-lg', tone)}><Icon size={15} aria-hidden /></span>
+      <span className="min-w-0">
         <span className="block font-heading text-[17px] font-semibold leading-none tabular-nums">{value}</span>
         <span className="text-[11px] text-[var(--app-muted)]">{label}</span>
       </span>
@@ -39,7 +39,7 @@ function CohortCard({ journey }) {
       title={`${journey.cohort.label} · entrée en ${journey.cohort.entry_year}`}
       description={`${summary.entered} étudiant${summary.entered > 1 ? 's' : ''} à l’entrée`}
     >
-      <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,8.5rem),1fr))] gap-4">
         <Stat icon={Users} label="En cours" value={summary.active} tone="bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200" />
         <Stat icon={Award} label="Diplômés" value={summary.graduated} tone="bg-violet-50 text-violet-700 dark:bg-violet-500/10 dark:text-violet-200" />
         <Stat icon={Timer} label="Sans redoubler" value={summary.on_time} tone="bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-200" />
@@ -89,11 +89,11 @@ function CohortCard({ journey }) {
           <ul className="space-y-1.5">
             {paths.map((p) => (
               <li key={p.path} className="flex items-center gap-3 text-[12.5px]">
-                <span className="w-40 shrink-0 font-mono text-[12px]">{p.path}</span>
+                <span className="w-28 shrink-0 font-mono text-[12px] [overflow-wrap:anywhere] sm:w-40">{p.path}</span>
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-[var(--app-subtle)]">
                   <span className="block h-full rounded-full bg-brand-500" style={{ width: `${(p.students / summary.entered) * 100}%` }} />
                 </span>
-                <span className="w-16 text-right tabular-nums text-[var(--app-muted)]">{p.students} étud.</span>
+                <span className="w-16 shrink-0 text-right tabular-nums text-[var(--app-muted)]">{p.students} étud.</span>
               </li>
             ))}
           </ul>

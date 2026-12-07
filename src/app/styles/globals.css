@@ -364,6 +364,25 @@ html[data-theme='dark'] .rdp-caption_label {
   .ds-fade-in, .ds-slide-in-right, .ds-pop-in, .ds-skeleton { animation: none }
 }
 
+/* ─── Petits écrans ───
+ * Hors @layer : l'emporte sur les utilitaires Tailwind (text-sm, text-[13px]…) sans !important.
+ * - Champs en 16 px minimum : iOS ne zoome plus sur la page au focus.
+ * - Aucune page ne défile latéralement à cause d'un élément trop large (les tableaux gardent
+ *   leur propre défilement horizontal) ; « clip » ne casse pas position: sticky.
+ */
+@media (max-width: 639px) {
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}
+@media (max-width: 1023px) {
+  body {
+    overflow-x: clip;
+  }
+}
+
 /* ─── Impression (PV, relevés) : seul le contenu de la page est imprimé ─── */
 @media print {
   aside,

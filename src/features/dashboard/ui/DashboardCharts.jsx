@@ -27,7 +27,7 @@ export function SheetProgressBar({ counts }) {
             ))
           : null}
       </div>
-      <dl className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-4">
+      <dl className="mt-3 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-x-4 gap-y-2">
         {SHEET_SEGMENTS.map((s) => (
           <div key={s.key} className="min-w-0">
             <dt className="flex items-center gap-1.5 text-[11.5px] text-[var(--app-muted)]">
@@ -64,11 +64,11 @@ export function HorizontalBars({ rows, valueLabel = (v) => v }) {
   return (
     <ul className="space-y-2">
       {rows.map((r) => (
-        <li key={r.key} className="grid grid-cols-[minmax(0,9rem)_1fr] items-center gap-3 text-[12.5px]">
+        <li key={r.key} className="grid grid-cols-[minmax(0,6rem)_minmax(0,1fr)] items-center gap-3 text-[12.5px] sm:grid-cols-[minmax(0,9rem)_minmax(0,1fr)]">
           <span className="truncate text-[var(--app-fg-soft)]" title={r.label}>
             {r.label}
           </span>
-          <span className="flex items-center gap-2" title={`${r.label} : ${valueLabel(r.value)}`}>
+          <span className="flex min-w-0 items-center gap-2" title={`${r.label} : ${valueLabel(r.value)}`}>
             <span className="h-2 rounded-r-[4px] bg-brand-500 dark:bg-brand-400" style={{ width: `${Math.max(2, (100 * r.value) / max)}%` }} />
             <span className="shrink-0 tabular-nums text-[var(--app-fg)]">{valueLabel(r.value)}</span>
           </span>

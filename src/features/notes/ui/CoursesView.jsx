@@ -38,12 +38,12 @@ export function CoursesView({ courses, loading, error, selectedId, onSelect }) {
   if (!loading && !courses?.length) return <EmptyState title="Aucun cours" description="Aucun cours de votre périmètre pour ces filtres et cette année." />
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
-      <section aria-label="Cours" className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] lg:sticky lg:top-20 lg:max-h-[calc(100vh-7rem)]">
+    <div className="grid gap-4 xl:grid-cols-[minmax(0,20rem)_minmax(0,1fr)]">
+      <section aria-label="Cours" className="flex min-h-0 flex-col overflow-hidden rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] xl:sticky xl:top-20 xl:max-h-[calc(100vh-7rem)]">
         <div className="border-b border-[var(--app-border)] p-2.5">
           <SearchInput value={q} onChange={setQ} placeholder="Code, intitulé, enseignant" ariaLabel="Rechercher un cours" />
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto p-1.5 max-lg:max-h-80">
+        <div className="min-h-0 flex-1 overflow-y-auto p-1.5 max-xl:max-h-80">
           {loading && !courses ? <SkeletonLines lines={8} className="p-2" /> : null}
           {groups.map((g) => (
             <div key={g.unit?.id ?? 'x'} className="mb-1.5">
@@ -188,11 +188,11 @@ function CoursePanel({ courseId }) {
       <div className="rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[11.5px] text-[var(--app-muted)]">
+            <p className="text-[11.5px] text-[var(--app-muted)] [overflow-wrap:anywhere]">
               <span className="font-mono">{c.teaching_unit.code}</span> · {c.teaching_unit.name}
             </p>
-            <h2 className="mt-0.5 font-heading text-[18px] font-semibold tracking-tight text-[var(--app-fg)]">{c.name}</h2>
-            <p className="mt-0.5 text-[12.5px] text-[var(--app-muted)]">
+            <h2 className="mt-0.5 font-heading text-[18px] font-semibold tracking-tight text-[var(--app-fg)] [overflow-wrap:anywhere]">{c.name}</h2>
+            <p className="mt-0.5 text-[12.5px] text-[var(--app-muted)] [overflow-wrap:anywhere]">
               <span className="font-mono">{c.code}</span> · {c.program.code}
               {c.level ? ` · ${c.level.name}` : ''}
               {c.semester ? ` · S${c.semester}` : ''} · {c.credits} cr. · {c.teacher_name ?? 'non affecté'}
@@ -204,7 +204,7 @@ function CoursePanel({ courseId }) {
               </span>
             </div>
           </div>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
             <Button size="sm" variant="ghost" onClick={exportCsv}>
               <FileSpreadsheet size={14} aria-hidden /> CSV
             </Button>
@@ -216,7 +216,7 @@ function CoursePanel({ courseId }) {
             </Link>
           </div>
         </div>
-        <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[var(--app-border)] pt-4 sm:grid-cols-5">
+        <div className="mt-4 grid grid-cols-2 gap-4 border-t border-[var(--app-border)] pt-4 sm:grid-cols-[repeat(auto-fit,minmax(min(100%,7.5rem),1fr))]">
           <Metric label="Moyenne" value={fmtNote(stats.mean)} hint={`médiane ${fmtNote(stats.median)}`} />
           <Metric label="Réussite" value={fmtPct(stats.pass_rate)} hint={`${stats.counts.PASSED} validé${stats.counts.PASSED > 1 ? 's' : ''}`} />
           <Metric label="Écart-type" value={fmtNote(stats.stdev)} hint={`de ${fmtNote(stats.min)} à ${fmtNote(stats.max)}`} />
@@ -225,7 +225,7 @@ function CoursePanel({ courseId }) {
         </div>
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <div className="grid gap-4 2xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
         <SectionCard title="Distribution des moyennes" description="Par dixième du barème ; en gris, sous le seuil.">
           {stats.graded ? <Histogram bins={stats.distribution} scale={g.scale_max} pass={g.pass_mark} /> : <EmptyState compact title="Aucune moyenne" />}
         </SectionCard>
@@ -233,7 +233,7 @@ function CoursePanel({ courseId }) {
           <ul className="flex flex-col gap-3">
             {stats.controls.map((ctl) => (
               <li key={ctl.key} className="flex flex-col gap-1">
-                <span className="flex items-baseline justify-between text-[12.5px]">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2 text-[12.5px]">
                   <span className="font-medium text-[var(--app-fg)]">
                     {ctl.label}
                     {ctl.weight != null ? <span className="ml-1 font-normal text-[var(--app-muted)]">{ctl.weight} %</span> : null}

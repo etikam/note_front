@@ -114,7 +114,7 @@ export function Histogram({ bins = [], scale = 10, pass = 5, height = 120 }) {
 export function Metric({ label, value, hint, className }) {
   return (
     <div className={cn('min-w-0', className)}>
-      <p className="truncate text-[11.5px] font-medium text-[var(--app-muted)]">{label}</p>
+      <p className="text-[11.5px] font-medium text-[var(--app-muted)] sm:truncate">{label}</p>
       <p className="font-heading text-[20px] font-semibold leading-tight tabular-nums text-[var(--app-fg)]">{value}</p>
       {hint ? <p className="truncate text-[11.5px] text-[var(--app-muted)]">{hint}</p> : null}
     </div>

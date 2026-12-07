@@ -90,11 +90,14 @@ export function NotationRow({ courseId, row, editable, scaleMax = 10, rowSaving,
 
   return (
     <tr className="border-b border-zinc-100 dark:border-[var(--app-border)]">
-      <td className="whitespace-nowrap py-2 pl-4 pr-2 font-mono text-xs text-zinc-700 dark:text-zinc-300">
+      <td className="hidden whitespace-nowrap py-2 pl-4 pr-2 font-mono text-xs text-zinc-700 dark:text-zinc-300 sm:table-cell">
         {row.matricule}
       </td>
-      <td className="min-w-[10rem] py-2 pr-2 text-sm font-medium text-zinc-900 dark:text-zinc-50">
+      <td className="sticky left-0 z-[1] w-[8.5rem] min-w-[8.5rem] max-w-[8.5rem] bg-[var(--app-elevated)] py-2 pl-3 pr-2 text-sm font-medium text-zinc-900 shadow-[1px_0_0_var(--app-border)] [overflow-wrap:anywhere] dark:text-zinc-50 sm:w-auto sm:min-w-[10rem] sm:max-w-none sm:pl-2">
         {row.first_name} {row.last_name}
+        <span className="mt-0.5 block font-mono text-[11px] font-normal text-zinc-500 dark:text-zinc-400 sm:hidden">
+          {row.matricule}
+        </span>
       </td>
       <td className="p-1.5">
         <NotationNumberInput

@@ -115,7 +115,7 @@ export default function GradeHistoryPage() {
       <div className="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-2">
         <SearchInput value={q} onChange={setQ} placeholder="Étudiant, matricule, cours, auteur" className="w-full max-w-xs" ariaLabel="Rechercher dans le journal" />
         <ScopeSelect
-          className={cn(SELECT, 'max-w-[17rem]')}
+          className={cn(SELECT, 'w-full sm:w-auto sm:max-w-[17rem]')}
           options={scopeOptions}
           departmentId=""
           programOnly
@@ -123,7 +123,7 @@ export default function GradeHistoryPage() {
           onChange={({ programId: p }) => set({ program: p || '', page: 1 })}
           allLabel="Tous les programmes"
         />
-        <select className={SELECT} value={source} onChange={(e) => set({ source: e.target.value, page: 1 })} aria-label="Source">
+        <select className={cn(SELECT, 'flex-1 sm:flex-none')} value={source} onChange={(e) => set({ source: e.target.value, page: 1 })} aria-label="Source">
           {SOURCES.map((s) => (
             <option key={s.value} value={s.value}>
               {s.label}

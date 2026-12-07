@@ -127,7 +127,7 @@ export function MaquetteFilters({ maquette, filters, onChange, counts }) {
   return (
     <div className="flex flex-col gap-3 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-3">
       <div className="flex flex-wrap items-center gap-2">
-        <label className="relative min-w-[14rem] flex-1">
+        <label className="relative min-w-[min(100%,14rem)] flex-1">
           <span className="sr-only">Rechercher dans la maquette</span>
           <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--app-muted)]" aria-hidden />
           <input
@@ -137,7 +137,7 @@ export function MaquetteFilters({ maquette, filters, onChange, counts }) {
             onChange={(e) => set({ q: e.target.value })}
             onKeyDown={(e) => e.key === 'Escape' && set({ q: '' })}
             placeholder="Rechercher un cours, une UE, un code, un enseignant, un objectif…"
-            className="h-10 w-full rounded-xl border border-[var(--app-border)] bg-[var(--app-canvas)] pl-9 pr-10 text-[13.5px] outline-none transition-colors placeholder:text-[var(--app-muted)] focus:border-brand-500"
+            className="h-10 w-full rounded-xl border border-[var(--app-border)] bg-[var(--app-canvas)] pl-9 pr-10 text-base outline-none sm:text-[13.5px] transition-colors placeholder:text-[var(--app-muted)] focus:border-brand-500"
           />
           {filters.q ? (
             <button
@@ -171,7 +171,7 @@ export function MaquetteFilters({ maquette, filters, onChange, counts }) {
       {maquette.semesters.length ? (
         <div className="flex gap-3 overflow-x-auto pb-0.5">
           {byLevel.map(({ level, slots }) => (
-            <div key={level.id} className="flex min-w-[14rem] flex-1 flex-col gap-1.5">
+            <div key={level.id} className="flex min-w-[min(14rem,80vw)] flex-1 flex-col gap-1.5">
               <span className="px-0.5 text-[11.5px] font-medium text-[var(--app-muted)]">{level.name}</span>
               <div className="grid flex-1 grid-cols-2 gap-1.5">
                 {slots.map((slot) => (
@@ -217,7 +217,7 @@ function QuickToggle({ active, onClick, icon: Icon, label, count }) {
       aria-pressed={active}
       disabled={!count && !active}
       className={cn(
-        'flex h-10 items-center gap-1.5 rounded-xl border px-3 text-[12.5px] font-medium transition-colors disabled:opacity-45',
+        'flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border px-3 text-[12.5px] font-medium transition-colors disabled:opacity-45',
         active
           ? 'border-secondary-500 bg-secondary-50 text-secondary-800 dark:bg-secondary-500/15 dark:text-secondary-100'
           : 'border-[var(--app-border)] hover:bg-[var(--app-hover)]',

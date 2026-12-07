@@ -35,7 +35,7 @@ function YearRail() {
   const years = useMemo(() => [...(academicYears ?? [])].sort((a, b) => String(a.start_date).localeCompare(String(b.start_date))), [academicYears])
   if (years.length < 2) return null
   return (
-    <ol className="flex items-center gap-1 overflow-x-auto pb-1" aria-label="Années académiques">
+    <ol className="flex max-w-full items-center gap-1 overflow-x-auto pb-1" aria-label="Années académiques">
       {years.map((y, i) => {
         const active = String(y.id) === String(academicYearId)
         return (
@@ -46,7 +46,7 @@ function YearRail() {
               onClick={() => setAcademicYearId(y.id)}
               aria-current={active ? 'true' : undefined}
               className={cn(
-                'group flex items-center gap-2 rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors',
+                'group flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-1.5 text-[12.5px] font-medium transition-colors',
                 active
                   ? 'bg-brand-600 text-white dark:bg-brand-500'
                   : 'bg-[var(--app-elevated)] text-[var(--app-fg-soft)] ring-1 ring-[var(--app-border)] hover:ring-brand-400',
@@ -76,10 +76,10 @@ function YearRail() {
 
 function Metric({ icon: Icon, label, value, tone }) {
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex min-w-0 items-center gap-3">
       <span
         className={cn(
-          'flex h-10 w-10 items-center justify-center rounded-xl',
+          'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl',
           tone === 'warning'
             ? 'bg-secondary-50 text-secondary-700 dark:bg-secondary-500/10 dark:text-secondary-200'
             : 'bg-[var(--app-subtle)] text-brand-700 dark:text-brand-200',
@@ -87,7 +87,7 @@ function Metric({ icon: Icon, label, value, tone }) {
       >
         <Icon size={18} aria-hidden />
       </span>
-      <div>
+      <div className="min-w-0">
         <div className="font-heading text-[22px] font-semibold leading-none tabular-nums">{value}</div>
         <div className="mt-1 text-[11.5px] text-[var(--app-muted)]">{label}</div>
       </div>
@@ -100,18 +100,18 @@ function DepartmentCard({ dept }) {
   return (
     <Link
       to={refPaths.department(dept)}
-      className="group relative flex flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 transition-colors hover:border-brand-400/60 hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+      className="group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:p-5 transition-colors hover:border-brand-400/60 hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
     >
       <div className="relative flex items-start justify-between gap-3">
         <div className="min-w-0">
           <span className="rounded-md bg-brand-50 px-2 py-0.5 font-mono text-[12px] font-bold text-brand-800 ring-1 ring-inset ring-brand-600/15 dark:bg-brand-500/10 dark:text-brand-200">
             {dept.code}
           </span>
-          <h3 className="mt-2.5 font-heading text-[16px] font-semibold leading-snug">{dept.name}</h3>
+          <h3 className="mt-2.5 font-heading text-[16px] font-semibold leading-snug [overflow-wrap:anywhere]">{dept.name}</h3>
         </div>
         {readiness.total ? <ReadinessRing validated={readiness.validated} total={readiness.total} size={52} /> : null}
       </div>
-      <p className="relative mt-3 flex items-center gap-1.5 text-[12.5px] text-[var(--app-fg-soft)]">
+      <p className="relative mt-3 flex min-w-0 items-center gap-1.5 text-[12.5px] text-[var(--app-fg-soft)]">
         <UserRound size={14} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
         <span className="text-[var(--app-muted)]">Chef :</span>
         <Holders holders={dept.holders} vacantLabel="vacant" />
@@ -177,13 +177,13 @@ export default function FacultyHomePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="relative overflow-hidden rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6 sm:p-8">
+      <section className="relative overflow-hidden rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:p-6 lg:p-8">
         <div className="relative flex flex-wrap items-start justify-between gap-6">
           <div className="min-w-0 max-w-2xl">
             <p className="text-[12px] font-semibold text-brand-700 dark:text-brand-300">
               {faculty?.code ?? 'Établissement'} · {ref.yearLabel ?? 'année'}
             </p>
-            <h1 className="mt-2 font-heading text-[26px] font-semibold leading-tight tracking-tight sm:text-[30px]">{faculty?.name ?? 'Référentiel'}</h1>
+            <h1 className="mt-2 font-heading text-[24px] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[30px]">{faculty?.name ?? 'Référentiel'}</h1>
             <p className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-[var(--app-fg-soft)]">
               <span><span className="text-[var(--app-muted)]">Direction générale : </span><Holders holders={ref.institution?.holders} /></span>
               {faculty ? <span><span className="text-[var(--app-muted)]">Direction des études : </span><Holders holders={faculty.holders} /></span> : null}
@@ -201,7 +201,7 @@ export default function FacultyHomePage() {
             </div>
           ) : null}
         </div>
-        <div className="relative mt-6 grid grid-cols-2 gap-5 sm:grid-cols-4">
+        <div className="relative mt-6 grid grid-cols-[repeat(auto-fit,minmax(min(100%,9.5rem),1fr))] gap-5">
           <Metric icon={Building2} label="Départements" value={deptNodes.length} />
           <Metric icon={GraduationCap} label="Programmes" value={totals.programs} />
           <Metric icon={Users} label="Étudiants" value={totals.students} />
@@ -292,11 +292,11 @@ export default function FacultyHomePage() {
         </SectionCard>
       ) : (
         <section>
-          <div className="mb-3 flex items-baseline justify-between">
+          <div className="mb-3 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h2 className="font-heading text-[16px] font-semibold">Départements</h2>
             <p className="text-[12px] text-[var(--app-muted)]">Ouvrez un département pour voir ses programmes.</p>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-4">
             {deptNodes.map((d) => <DepartmentCard key={d.id} dept={d} />)}
             {facultyParents.length ? (
               <button

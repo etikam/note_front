@@ -31,7 +31,7 @@ export function ToastViewport({ toasts, onDismiss }) {
 
   return (
     <div
-      className="fixed bottom-4 right-4 z-[200] flex w-[min(100%-2rem,22rem)] flex-col gap-2 pointer-events-none p-0"
+      className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] right-4 z-[200] flex w-[min(100%-2rem,22rem)] flex-col gap-2 pointer-events-none p-0"
       aria-label="Notifications"
     >
       {toasts.map((t) => {
@@ -48,7 +48,7 @@ export function ToastViewport({ toasts, onDismiss }) {
             )}
           >
             <Icon className={cn('h-5 w-5 shrink-0 mt-0.5', tone.iconClass)} aria-hidden />
-            <p className="flex-1 text-sm leading-snug pr-1">{t.message}</p>
+            <p className="min-w-0 flex-1 text-sm leading-snug pr-1 [overflow-wrap:anywhere]">{t.message}</p>
             <button
               type="button"
               onClick={() => onDismiss(t.id)}

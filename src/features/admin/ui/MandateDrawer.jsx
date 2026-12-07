@@ -14,9 +14,9 @@ import { StatusPill } from '@/shared/ui/StatusPill'
 
 function Row({ label, children }) {
   return (
-    <div className="grid grid-cols-[120px_1fr] gap-3 py-2 text-[13px]">
+    <div className="grid grid-cols-[minmax(0,7.5rem)_minmax(0,1fr)] gap-3 py-2 text-[13px]">
       <dt className="text-[var(--app-muted)]">{label}</dt>
-      <dd className="min-w-0 text-[var(--app-fg)]">{children}</dd>
+      <dd className="min-w-0 text-[var(--app-fg)] [overflow-wrap:anywhere]">{children}</dd>
     </div>
   )
 }
@@ -95,7 +95,7 @@ export function MandateDrawer({ assignmentId, onClose, onChanged }) {
         width="md"
         footer={
           editable ? (
-            <div className="flex w-full items-center justify-between gap-2">
+            <div className="flex w-full flex-wrap items-center justify-between gap-2">
               <Button variant="ghost" className="text-red-700 dark:text-red-300" onClick={() => setConfirmRevoke(true)} disabled={saving}>
                 <Ban size={15} aria-hidden /> Révoquer
               </Button>
@@ -112,7 +112,7 @@ export function MandateDrawer({ assignmentId, onClose, onChanged }) {
           <SkeletonLines lines={6} />
         ) : (
           <div className="flex flex-col gap-6">
-            <div className="flex items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Avatar name={mandate.teacher_name} size="md" />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-[14px] font-semibold text-[var(--app-fg)]">{mandate.teacher_name}</p>
@@ -135,7 +135,7 @@ export function MandateDrawer({ assignmentId, onClose, onChanged }) {
                 <h3 className="mb-3 flex items-center gap-2 text-[13px] font-semibold text-[var(--app-fg)]">
                   <CalendarClock size={15} className="text-[var(--app-muted)]" aria-hidden /> Période et note
                 </h3>
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,11rem),1fr))] gap-3">
                   <Field label="Début">
                     <Input type="date" value={form.starts_on} onChange={(e) => setForm((f) => ({ ...f, starts_on: e.target.value }))} />
                   </Field>

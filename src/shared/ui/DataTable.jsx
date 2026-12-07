@@ -95,7 +95,7 @@ export function DataTable({
         )}
       >
         {columns.map((c) => (
-          <td key={c.key} className={cn('px-4 py-2.5 align-middle text-[13px] text-[var(--app-fg)]', ALIGN[c.align ?? 'left'], c.className)}>
+          <td key={c.key} className={cn('px-3 py-2.5 align-middle text-[13px] text-[var(--app-fg)] sm:px-4', ALIGN[c.align ?? 'left'], c.className)}>
             {c.cell ? c.cell(row) : row[c.key]}
           </td>
         ))}
@@ -105,7 +105,7 @@ export function DataTable({
 
   return (
     <div
-      className={cn('overflow-auto rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]', className)}
+      className={cn('overflow-auto overscroll-x-contain rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)]', className)}
       style={maxHeight ? { maxHeight } : undefined}
     >
       <table className="w-full min-w-[640px] border-collapse">
@@ -122,7 +122,7 @@ export function DataTable({
                   scope="col"
                   aria-sort={active ? (sort.dir === 'asc' ? 'ascending' : 'descending') : undefined}
                   className={cn(
-                    'whitespace-nowrap px-4 py-2.5 text-[11.5px] font-semibold text-[var(--app-muted)]',
+                    'whitespace-nowrap px-3 py-2.5 text-[11.5px] font-semibold text-[var(--app-muted)] sm:px-4',
                     ALIGN[c.align ?? 'left'],
                     c.headerClassName,
                   )}

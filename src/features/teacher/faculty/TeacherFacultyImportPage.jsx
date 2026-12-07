@@ -170,7 +170,7 @@ export function TeacherFacultyImportPage() {
   const teacherTemplateDetails = (
     <div className="rounded-lg border border-zinc-200/80 bg-zinc-50/50 px-4 py-3 text-xs text-zinc-600 dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)] dark:text-zinc-400">
       <p className="font-semibold text-zinc-800 dark:text-zinc-200">Colonnes optionnelles (même ordre que le modèle)</p>
-      <p className="mt-1 font-mono text-[11px]">gender, phone, teacher_role, grade_code</p>
+      <p className="mt-1 font-mono text-[11px] [overflow-wrap:anywhere]">gender, phone, teacher_role, grade_code</p>
       <p className="mt-2">
         Format : UTF-8, colonnes séparées par une virgule ou un point-virgule (comme les exports Excel régionaux). Les
         lignes avec matricule ou e-mail déjà présents sont ignorées.
@@ -182,7 +182,7 @@ export function TeacherFacultyImportPage() {
       </p>
       <p className="mt-1.5">
         <span className="font-semibold text-zinc-800 dark:text-zinc-200">grade_code</span> :{' '}
-        <span className="font-mono text-[11px]">
+        <span className="font-mono text-[11px] [overflow-wrap:anywhere]">
           {gradeChoices.length > 0 ? gradeChoices.join(', ') : 'codes référentiel (chargement en cours...)'}
         </span>
       </p>
@@ -216,7 +216,7 @@ export function TeacherFacultyImportPage() {
         }
       />
 
-      <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem] xl:grid-cols-[minmax(0,1fr)_20rem] lg:items-start">
+      <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_20rem] xl:items-start">
         <div className="flex min-w-0 flex-col gap-5">
           <ImportStepCard step={1} title="Modèle CSV" state={pendingFile ? 'done' : 'current'} description="Partez du modèle officiel : les intitulés de colonnes sont ceux attendus par la plateforme.">
             <TemplateSection
@@ -289,7 +289,7 @@ export function TeacherFacultyImportPage() {
           ) : null}
         </div>
 
-        <aside className="lg:sticky lg:top-20 lg:self-start" aria-label="Résumé fichier et statut d’import">
+        <aside className="min-w-0 xl:sticky xl:top-20 xl:self-start" aria-label="Résumé fichier et statut d’import">
           <ImportSidebar
             pendingFile={pendingFile}
             preview={preview}

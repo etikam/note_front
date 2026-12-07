@@ -13,7 +13,7 @@ import { cn } from '@/shared/lib/cn'
 import { PedagogyModalFrame } from '@/features/teacherFacultyDashboard/pedagogy/ui/PedagogyModalFrame'
 
 const inputCls =
-  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
+  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base sm:text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
 
 const empty = { code: '', name: '', total_credits: 6, description: '', program: '', level: '', semester: '' }
 

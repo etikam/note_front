@@ -33,9 +33,9 @@ const GENDER = { M: 'Masculin', F: 'Féminin' }
 
 function Info({ label, children }) {
   return (
-    <div className="grid grid-cols-[130px_1fr] gap-3 py-2 text-[13px]">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-2 text-[13px] sm:grid-cols-[130px_minmax(0,1fr)]">
       <dt className="text-[var(--app-muted)]">{label}</dt>
-      <dd className="min-w-0 break-words text-[var(--app-fg)]">{children || '—'}</dd>
+      <dd className="min-w-0 text-[var(--app-fg)] [overflow-wrap:anywhere]">{children || '—'}</dd>
     </div>
   )
 }
@@ -164,7 +164,7 @@ export function TeacherFacultyDetailPage() {
       sortValue: (c) => c.code,
       cell: (c) => (
         <span className="flex flex-col">
-          <span className="font-medium">{c.name}</span>
+          <span className="font-medium [overflow-wrap:anywhere]">{c.name}</span>
           <span className="font-mono text-[11.5px] text-[var(--app-muted)]">{c.code}</span>
         </span>
       ),
@@ -201,7 +201,9 @@ export function TeacherFacultyDetailPage() {
         title={
           <span className="flex flex-wrap items-center gap-3">
             <Avatar name={`${d.first_name} ${d.last_name}`} src={d.photo_url} size="md" />
-            {d.first_name} {d.last_name}
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              {d.first_name} {d.last_name}
+            </span>
           </span>
         }
         description={[d.grade_name, d.has_phd ? 'Docteur' : null, d.mandates?.length ? d.mandates.map((m) => m.role_name).join(', ') : 'Enseignant'].filter(Boolean).join(' · ')}
@@ -278,15 +280,15 @@ export function TeacherFacultyDetailPage() {
         person={{ kind: 'teacher', id: d.id, name: `${d.first_name} ${d.last_name} · ${d.matricule}`, email: d.email, phone: d.phone, hasAccount: Boolean(d.is_activated) }}
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
         <StatTile icon={BookOpen} tone="brand" label={currentYear ? `Cours en ${currentYear}` : 'Cours affectés'} value={yearCourses.length} hint={currentYear ? `${courses.length} au total` : null} />
         <StatTile icon={Layers} label="Crédits de l’année" value={yearCredits} />
         <StatTile icon={GraduationCap} label="Programmes" value={programs.size} hint={[...programs].join(', ') || null} />
         <StatTile icon={Award} label="Expérience" value={d.years_of_experience != null ? `${d.years_of_experience} an${d.years_of_experience > 1 ? 's' : ''}` : '—'} hint={d.hire_date ? `depuis le ${fmtDate(d.hire_date)}` : null} />
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <SectionCard title="Cours affectés" description="Toutes années confondues" flush>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <SectionCard title="Cours affectés" description="Toutes années confondues" flush className="min-w-0">
           <DataTable
             className="rounded-none border-0"
             columns={columns}
@@ -297,7 +299,7 @@ export function TeacherFacultyDetailPage() {
           />
         </SectionCard>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <SectionCard title="Mandats" actions={<ShieldCheck size={16} className="text-[var(--app-muted)]" aria-hidden />}>
             <div className="text-[13px]">
               <TeacherMandates mandates={d.mandates} withPeriod />
@@ -333,7 +335,7 @@ export function TeacherFacultyDetailPage() {
               <Info label="Embauche">{fmtDate(d.hire_date)}</Info>
               <Info label="Fiche créée">{fmtDate(d.created_at)}</Info>
             </dl>
-            {d.bio?.trim() ? <p className="mt-3 whitespace-pre-wrap border-t border-[var(--app-border)] pt-3 text-[13px] leading-relaxed text-[var(--app-fg-soft)]">{d.bio.trim()}</p> : null}
+            {d.bio?.trim() ? <p className="mt-3 whitespace-pre-wrap border-t border-[var(--app-border)] pt-3 text-[13px] leading-relaxed text-[var(--app-fg-soft)] [overflow-wrap:anywhere]">{d.bio.trim()}</p> : null}
           </SectionCard>
         </div>
       </div>

@@ -166,7 +166,7 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], ca
 
   if (pending.length === 0) {
     return (
-      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-6 py-16 text-center">
+      <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-12 text-center sm:px-6 sm:py-16">
         <div className="mx-auto flex max-w-md flex-col items-center gap-3">
           <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-200">
             <ClipboardList size={24} strokeWidth={1.75} aria-hidden />
@@ -216,7 +216,7 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], ca
         }
         filters={
           pending.length > 5 ? (
-            <div className="flex flex-col gap-3 sm:flex-row sm:items-end">
+            <div className="flex flex-wrap items-end gap-3">
               <SearchField id="course-requests-search" value={q} onChange={setQ} />
               {q ? (
                 <Button type="button" variant="ghost" onClick={() => setQ('')} className="h-10 shrink-0 px-4 text-sm">
@@ -345,14 +345,14 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], ca
             aria-modal="true"
             aria-labelledby={rejectTitleId}
             aria-describedby={rejectDescId}
-            className="w-full max-w-md rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-xl"
+            className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] shadow-xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="border-b border-[var(--app-border)] px-5 py-4">
+            <div className="border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
               <h2 id={rejectTitleId} className="text-base font-semibold text-zinc-900 dark:text-zinc-50">
                 Refuser l’inscription
               </h2>
-              <p id={rejectDescId} className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
+              <p id={rejectDescId} className="mt-2 text-sm text-zinc-600 [overflow-wrap:anywhere] dark:text-zinc-400">
                 Refuser la demande de{' '}
                 <strong className="text-zinc-900 dark:text-zinc-100">
                   {rejectTarget.last_name?.toUpperCase()} {rejectTarget.first_name}
@@ -367,14 +367,14 @@ export function CourseEnrollmentRequestsSection({ courseId, enrollments = [], ca
                   rows={3}
                   disabled={rejectSubmitting}
                   className={cn(
-                    'mt-1.5 w-full rounded-xl border border-zinc-200 px-3 py-2 text-sm',
+                    'mt-1.5 w-full rounded-xl border border-zinc-200 px-3 py-2 text-base sm:text-sm',
                     'dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_95%,black)]',
                   )}
                   placeholder="Commentaire enregistré sur la demande…"
                 />
               </label>
             </div>
-            <div className="flex justify-end gap-2 px-5 py-3">
+            <div className="flex flex-wrap justify-end gap-2 px-4 py-3 sm:px-5">
               <Button type="button" variant="ghost" disabled={rejectSubmitting} onClick={() => setRejectTarget(null)}>
                 Annuler
               </Button>

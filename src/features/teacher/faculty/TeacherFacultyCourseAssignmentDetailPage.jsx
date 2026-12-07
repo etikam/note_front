@@ -39,8 +39,8 @@ function Row({ label, value }) {
   if (value == null || value === '') return null
   return (
     <div className="flex flex-col gap-0.5 border-b border-[var(--app-border)] py-3 last:border-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
-      <dt className="text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{label}</dt>
-      <dd className="text-sm font-medium text-zinc-900 dark:text-zinc-100 sm:text-right">{value}</dd>
+      <dt className="shrink-0 text-xs font-medium uppercase tracking-wide text-zinc-500 dark:text-zinc-400">{label}</dt>
+      <dd className="min-w-0 text-sm font-medium text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-100 sm:text-right">{value}</dd>
     </div>
   )
 }
@@ -127,9 +127,9 @@ export function TeacherFacultyCourseAssignmentDetailPage() {
         </div>
       </div>
 
-      <header className="border-b border-[var(--app-border)] pb-6">
+      <header className="min-w-0 border-b border-[var(--app-border)] pb-6">
         <p className="font-mono text-sm font-semibold text-brand-600 dark:text-brand-400">{detail.code}</p>
-        <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 sm:text-3xl">
+        <h1 className="mt-1 font-heading text-2xl font-bold tracking-tight text-zinc-900 [overflow-wrap:anywhere] dark:text-zinc-50 sm:text-3xl">
           {detail.name}
         </h1>
         <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-zinc-500 dark:text-zinc-400">
@@ -141,8 +141,8 @@ export function TeacherFacultyCourseAssignmentDetailPage() {
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-2">
-        <Card className="p-5 sm:p-6">
+      <div className="grid gap-6 xl:grid-cols-2">
+        <Card className="min-w-0 p-4 sm:p-6">
           <h2 className="font-heading text-lg font-semibold text-zinc-900 dark:text-zinc-50">Cours</h2>
           <dl className="mt-2">
             <Row label="Département" value={[detail.department_code, detail.department_name].filter(Boolean).join(' — ')} />
@@ -154,7 +154,7 @@ export function TeacherFacultyCourseAssignmentDetailPage() {
           </dl>
         </Card>
 
-        <Card className="p-5 sm:p-6">
+        <Card className="min-w-0 p-4 sm:p-6">
           <h2 className="font-heading text-lg font-semibold text-zinc-900 dark:text-zinc-50">Enseignant affecté</h2>
           <dl className="mt-2">
             <Row label="Nom" value={detail.teacher_name} />
@@ -166,7 +166,7 @@ export function TeacherFacultyCourseAssignmentDetailPage() {
         </Card>
       </div>
 
-      <Card className="p-5 sm:p-6">
+      <Card className="min-w-0 p-4 sm:p-6">
         <h2 className="font-heading text-lg font-semibold text-zinc-900 dark:text-zinc-50">Traçabilité</h2>
         <dl className="mt-2">
           <Row label="Créé le" value={formatDt(detail.created_at)} />

@@ -131,19 +131,19 @@ export function GradeImportWizardModal({
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-3 border-b border-[var(--app-border)] px-5 py-4">
+        <div className="flex items-start justify-between gap-3 border-b border-[var(--app-border)] px-4 py-4 sm:px-5">
           <div className="min-w-0">
             <h2 id={titleId} className="text-base font-semibold">
               Importer des notes
             </h2>
             <p className="mt-1 flex items-center gap-2 text-xs text-[var(--app-muted)]">
               <FileSpreadsheet size={14} aria-hidden className="shrink-0" />
-              <span className="truncate">{fileName || 'Fichier Excel'}</span>
+              <span className="min-w-0 truncate">{fileName || 'Fichier Excel'}</span>
             </p>
           </div>
           <button
             type="button"
-            className="rounded-lg p-2 text-[var(--app-muted)] hover:bg-[var(--app-nav-hover)] hover:text-[var(--app-fg)]"
+            className="shrink-0 rounded-lg p-2 text-[var(--app-muted)] hover:bg-[var(--app-nav-hover)] hover:text-[var(--app-fg)]"
             disabled={submitting}
             onClick={onClose}
             aria-label="Fermer"
@@ -152,7 +152,7 @@ export function GradeImportWizardModal({
           </button>
         </div>
 
-        <div className="max-h-[calc(92vh-8rem)] overflow-y-auto px-5 py-4 space-y-5">
+        <div className="max-h-[calc(92vh-8rem)] overflow-y-auto px-4 py-4 space-y-5 sm:px-5">
           {preview.detail ? (
             <p className="rounded-xl border border-amber-200/80 bg-amber-50 px-3 py-2 text-sm text-amber-950 dark:border-amber-900/50 dark:bg-amber-950/40 dark:text-amber-100">
               {String(preview.detail)}
@@ -172,10 +172,7 @@ export function GradeImportWizardModal({
 
           {!fileErrors.length ? (
             <div
-              className={cn(
-                'grid gap-3',
-                showEnrollmentStats ? 'sm:grid-cols-2 lg:grid-cols-5' : 'sm:grid-cols-3',
-              )}
+              className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-3"
             >
               {showEnrollmentStats ? (
                 <>
@@ -219,7 +216,7 @@ export function GradeImportWizardModal({
               <ul className="max-h-32 space-y-1 overflow-y-auto rounded-xl border border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_94%,transparent)] p-3 text-xs">
                 {errors.map((er, i) => (
                   <li key={i}>
-                    <span className="font-mono">{er.matricule}</span> — {er.message}
+                    <span className="font-mono">{er.matricule}</span> — <span className="[overflow-wrap:anywhere]">{er.message}</span>
                   </li>
                 ))}
               </ul>
@@ -244,7 +241,7 @@ export function GradeImportWizardModal({
                 Une note existe déjà en base et diffère du fichier. Choisissez par ligne.
               </p>
               <div className="max-h-[40vh] overflow-auto rounded-xl border border-[var(--app-border)]">
-                <table className="w-full text-left text-xs">
+                <table className="w-full min-w-[24rem] text-left text-xs">
                   <thead>
                     <tr className="border-b border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,var(--app-canvas))] text-[11px] font-semibold text-[var(--app-muted)]">
                       <th className="py-2 pl-3 pr-2">Étudiant</th>
@@ -311,7 +308,7 @@ export function GradeImportWizardModal({
           ) : null}
         </div>
 
-        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[var(--app-border)] px-4 py-4 sm:px-5">
           <Button type="button" variant="ghost" disabled={submitting} onClick={onClose}>
             Annuler
           </Button>

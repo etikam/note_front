@@ -9,7 +9,7 @@ import { dispatchToast } from '@/shared/notifications/toastBridge'
 import { cn } from '@/shared/lib/cn'
 
 const inputCls =
-  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
+  'w-full rounded-lg border border-zinc-200 bg-white px-3 py-2 text-base sm:text-sm dark:border-[var(--app-border)] dark:bg-[var(--app-elevated)]'
 
 function allowedProgramSemestersForLevel(level) {
   if (!level) return []
@@ -292,7 +292,7 @@ export function CourseEditForm({
       {!canStructure ? (
         <p className="text-xs text-[var(--app-muted)]">Lecture seule — profil sans droit de modification du référentiel.</p>
       ) : (
-        <div className="flex justify-end gap-2 pt-2">
+        <div className="flex flex-wrap justify-end gap-2 pt-2">
           {onCancel ? (
             <Button type="button" variant="ghost" onClick={onCancel} disabled={saving}>
               Annuler

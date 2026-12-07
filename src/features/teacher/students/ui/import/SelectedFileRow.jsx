@@ -21,7 +21,7 @@ function formatFileSize(bytes) {
 export function SelectedFileRow({ file, dataRowCount, busy, onClear }) {
   const ext = file.name.split('.').pop()?.toLowerCase()
   return (
-    <div className="flex items-center gap-3.5 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
+    <div className="flex items-center gap-2.5 rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-3 sm:gap-3.5 sm:p-3.5 shadow-[0_1px_2px_rgb(0_0_0/0.04)]">
       <span
         className={cn(
           'relative flex h-12 w-11 shrink-0 items-end justify-center rounded-lg pb-1.5 text-white shadow-sm',
@@ -50,16 +50,16 @@ export function SelectedFileRow({ file, dataRowCount, busy, onClear }) {
         type="button"
         onClick={onClear}
         disabled={busy}
-        className="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--app-fg-soft)] hover:bg-[var(--app-hover)] disabled:opacity-50"
+        className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-2.5 text-[12.5px] font-medium text-[var(--app-fg-soft)] hover:bg-[var(--app-hover)] disabled:opacity-50"
         title="Choisir un autre fichier"
       >
-        <RefreshCw size={13} aria-hidden /> Changer
+        <RefreshCw size={13} aria-hidden /> <span className="max-sm:sr-only">Changer</span>
       </button>
       <button
         type="button"
         onClick={onClear}
         disabled={busy}
-        className="inline-flex h-8 w-8 items-center justify-center rounded-lg text-[var(--app-muted)] hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:hover:bg-red-500/10"
+        className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[var(--app-muted)] hover:bg-red-50 hover:text-red-700 disabled:opacity-50 dark:hover:bg-red-500/10"
         aria-label="Retirer le fichier"
       >
         <X size={16} aria-hidden />

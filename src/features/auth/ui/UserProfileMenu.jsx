@@ -78,7 +78,7 @@ export function UserProfileMenu({ className }) {
           role="menu"
           aria-label="Compte"
           className={cn(
-            'absolute right-0 top-full mt-2 w-60 z-50',
+            'absolute right-0 top-full mt-2 w-60 max-w-[calc(100vw-1.5rem)] z-50',
             'bg-[var(--app-elevated)] rounded-xl border border-[var(--app-border)] shadow-lg',
             'animate-in fade-in-0 zoom-in-95 duration-100'
           )}

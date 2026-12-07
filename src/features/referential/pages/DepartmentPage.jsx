@@ -48,14 +48,14 @@ function ProgramCard({ program }) {
   return (
     <Link
       to={refPaths.program(program)}
-      className="group relative flex flex-col rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-5 transition-colors hover:border-brand-400/60 hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
+      className="group relative flex min-w-0 flex-col rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:p-5 transition-colors hover:border-brand-400/60 hover:bg-[var(--app-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--ring-focus)]"
     >
-      <div className="flex items-start justify-between gap-3">
+      <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2">
         <span className="rounded-md bg-[var(--app-subtle)] px-2 py-0.5 font-mono text-[12px] font-bold ring-1 ring-inset ring-[var(--app-border)]">{program.code}</span>
         <CurriculumStatusPill curriculum={c} />
       </div>
-      <h3 className="mt-2.5 font-heading text-[16px] font-semibold leading-snug">{program.name}</h3>
-      <p className="mt-2 flex items-center gap-1.5 text-[12.5px] text-[var(--app-fg-soft)]">
+      <h3 className="mt-2.5 font-heading text-[16px] font-semibold leading-snug [overflow-wrap:anywhere]">{program.name}</h3>
+      <p className="mt-2 flex min-w-0 items-center gap-1.5 text-[12.5px] text-[var(--app-fg-soft)]">
         <UserRound size={14} className="shrink-0 text-[var(--app-muted)]" aria-hidden />
         <span className="text-[var(--app-muted)]">Direction :</span>
         {program.holders?.length ? (
@@ -107,15 +107,15 @@ export default function DepartmentPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-6">
+      <section className="rounded-3xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 sm:p-6">
         <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex min-w-0 items-start gap-4">
+          <div className="flex min-w-[min(100%,18rem)] flex-1 items-start gap-3 sm:gap-4">
             <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white">
               <Building2 size={24} aria-hidden />
             </span>
             <div className="min-w-0">
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--app-muted)]">Département · {ref.yearLabel}</p>
-              <h1 className="mt-1 font-heading text-[24px] font-semibold leading-tight tracking-tight">
+              <h1 className="mt-1 font-heading text-[22px] font-semibold leading-tight tracking-tight [overflow-wrap:anywhere] sm:text-[24px]">
                 <span className="mr-2 font-mono text-[18px] text-brand-700 dark:text-brand-300">{dept.code}</span>
                 {dept.name}
               </h1>
@@ -123,13 +123,13 @@ export default function DepartmentPage() {
             </div>
           </div>
           {canManage ? (
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               <Button variant="ghost" onClick={() => setForm({ kind: 'department' })}><Pencil size={14} aria-hidden /> Modifier</Button>
               <Button onClick={() => setForm({ kind: 'program' })}><Plus size={15} aria-hidden /> Nouveau programme</Button>
             </div>
           ) : null}
         </div>
-        <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[var(--app-border)] pt-5 sm:grid-cols-5">
+        <dl className="mt-5 grid grid-cols-[repeat(auto-fit,minmax(min(100%,7rem),1fr))] gap-4 border-t border-[var(--app-border)] pt-5 sm:mt-6">
           {[
             ['Programmes', dept.programs.length],
             ['Étudiants', counts.students],
@@ -146,9 +146,9 @@ export default function DepartmentPage() {
       </section>
 
       <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_20rem]">
-        <section>
+        <section className="min-w-0">
           <h2 className="mb-3 font-heading text-[16px] font-semibold">Programmes</h2>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,17rem),1fr))] gap-4">
             {dept.programs.map((p) => <ProgramCard key={p.id} program={p} />)}
             {canManage ? (
               <button

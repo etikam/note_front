@@ -36,8 +36,8 @@ export function NotationToolbar({
   const fileRef = useRef(null)
 
   return (
-    <div className="flex flex-col gap-3 border-b border-zinc-100 px-4 py-3 dark:border-[var(--app-border)] sm:flex-row sm:items-end sm:justify-between">
-      <div className="min-w-0 flex-1">
+    <div className="flex flex-wrap items-end justify-between gap-3 border-b border-zinc-100 px-4 py-3 dark:border-[var(--app-border)]">
+      <div className="min-w-[min(100%,16rem)] flex-1">
         <label htmlFor="notation-search" className={LABEL}>
           Recherche
         </label>
@@ -53,16 +53,16 @@ export function NotationToolbar({
             onChange={(e) => onQChange(e.target.value)}
             placeholder="Matricule, nom…"
             className={cn(
-              'h-10 w-full rounded-xl border border-zinc-200 bg-white pl-10 pr-3 text-sm',
+              'h-10 w-full rounded-xl border border-zinc-200 bg-white pl-10 pr-3 text-base sm:text-sm',
               'placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-brand-500/50',
               'dark:border-[var(--app-border)] dark:bg-[color-mix(in_srgb,var(--app-elevated)_95%,black)]',
             )}
           />
         </div>
       </div>
-      <div className="flex shrink-0 flex-col items-stretch gap-2 sm:items-end">
+      <div className="flex w-full min-w-0 flex-col items-stretch gap-2 sm:ml-auto sm:w-auto sm:items-end">
         {canEditGrades ? (
-          <div className="flex flex-wrap items-center justify-end gap-2">
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap sm:items-center sm:justify-end">
             <input
               ref={fileRef}
               type="file"
@@ -78,7 +78,7 @@ export function NotationToolbar({
               type="button"
               variant="secondary"
               size="sm"
-              className="shrink-0"
+              className="h-10 shrink-0 sm:h-8"
               disabled={importBusy}
               onClick={() => onDownloadTemplate?.()}
             >
@@ -89,18 +89,18 @@ export function NotationToolbar({
               type="button"
               variant="secondary"
               size="sm"
-              className="shrink-0"
+              className="h-10 shrink-0 sm:h-8"
               disabled={importBusy}
               onClick={() => fileRef.current?.click()}
             >
               <Upload size={14} className="shrink-0" aria-hidden />
               Importer
             </Button>
-            <Button type="button" variant="secondary" size="sm" className="shrink-0" onClick={() => onExportXlsx?.()}>
+            <Button type="button" variant="secondary" size="sm" className="h-10 shrink-0 sm:h-8" onClick={() => onExportXlsx?.()}>
               <FileSpreadsheet size={14} className="shrink-0" aria-hidden />
               Excel
             </Button>
-            <Button type="button" variant="secondary" size="sm" className="shrink-0" onClick={() => onExportPdf?.()}>
+            <Button type="button" variant="secondary" size="sm" className="h-10 shrink-0 sm:h-8" onClick={() => onExportPdf?.()}>
               <FileText size={14} className="shrink-0" aria-hidden />
               PDF
             </Button>

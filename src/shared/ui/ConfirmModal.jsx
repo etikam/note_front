@@ -68,7 +68,7 @@ export function ConfirmModal({
         )}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex gap-4 px-5 py-5">
+        <div className="flex gap-3 px-4 py-5 sm:gap-4 sm:px-5">
           <span
             className={cn(
               'flex h-12 w-12 shrink-0 items-center justify-center rounded-xl shadow-sm ring-1',
@@ -84,13 +84,13 @@ export function ConfirmModal({
               {title}
             </h2>
             {message ? (
-              <p id={descId} className="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <p id={descId} className="mt-2 text-sm leading-relaxed text-zinc-600 [overflow-wrap:anywhere] dark:text-zinc-400">
                 {message}
               </p>
             ) : null}
           </div>
         </div>
-        <div className="flex justify-end gap-2 border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-5 py-3 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
+        <div className="flex flex-wrap justify-end gap-2 border-t border-[var(--app-border)] bg-[color-mix(in_srgb,var(--app-elevated)_88%,white)] px-5 py-3 dark:bg-[color-mix(in_srgb,var(--app-elevated)_92%,black)]">
           <Button type="button" variant="ghost" onClick={onClose} disabled={pending}>
             {cancelLabel}
           </Button>

@@ -128,14 +128,14 @@ export function LevelStatisticsReport() {
         </SectionCard>
       ) : (
         <>
-          <div className="grid gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <div className="grid gap-4 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 xl:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+            <div className="grid min-w-0 grid-cols-[repeat(auto-fit,minmax(min(100%,8rem),1fr))] gap-4">
               <Metric label="Inscrits" value={t.enrolled.total} hint={`${t.enrolled.F} filles · ${t.enrolled.M} garçons`} />
               <Metric label="Taux de réussite" value={fmtPct(t.success_rate.total)} hint={`F ${fmtPct(t.success_rate.F)} · G ${fmtPct(t.success_rate.M)}`} />
               <Metric label="Rattrapage · ajournés" value={`${t.decisions.makeup.total} · ${t.decisions.repeat.total}`} hint={`${t.decisions.pending.total} en attente`} />
               <Metric label="Fiches publiées" value={`${t.courses_published}/${t.courses}`} hint={`${t.abandon.total} abandon${t.abandon.total > 1 ? 's' : ''}`} />
             </div>
-            <div className="border-t border-[var(--app-border)] pt-4 lg:border-l lg:border-t-0 lg:pl-4 lg:pt-0">
+            <div className="min-w-0 border-t border-[var(--app-border)] pt-4 xl:border-l xl:border-t-0 xl:pl-4 xl:pt-0">
               <p className="mb-2 text-[11.5px] font-medium text-[var(--app-muted)]">Décisions du jury · {data.semester ? `semestre ${data.semester}` : 'année entière'}</p>
               <DecisionBar decisions={decisionsOf(t.decisions)} />
             </div>

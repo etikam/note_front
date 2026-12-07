@@ -78,9 +78,9 @@ function MatriculeBadge({ value }) {
 
 function Info({ label, children, mono = false }) {
   return (
-    <div className="grid grid-cols-[120px_1fr] gap-3 py-2 text-[13px]">
+    <div className="grid grid-cols-[6.5rem_minmax(0,1fr)] gap-3 py-2 text-[13px] sm:grid-cols-[120px_minmax(0,1fr)]">
       <dt className="text-[var(--app-muted)]">{label}</dt>
-      <dd className={mono ? 'min-w-0 break-words font-mono text-[12.5px] text-[var(--app-fg)]' : 'min-w-0 break-words text-[var(--app-fg)]'}>{children || '—'}</dd>
+      <dd className={mono ? 'min-w-0 font-mono text-[12.5px] text-[var(--app-fg)] [overflow-wrap:anywhere]' : 'min-w-0 text-[var(--app-fg)] [overflow-wrap:anywhere]'}>{children || '—'}</dd>
     </div>
   )
 }
@@ -249,7 +249,9 @@ export function TeacherStudentDetailPage() {
         title={
           <span className="flex flex-wrap items-center gap-3">
             <Avatar name={`${s.first_name} ${s.last_name}`} src={s.photo_url} size="md" />
-            {s.first_name} {s.last_name}
+            <span className="min-w-0 [overflow-wrap:anywhere]">
+              {s.first_name} {s.last_name}
+            </span>
           </span>
         }
         description={[s.program_code ? `${s.program_code}${s.program_name && s.program_name !== s.program_code ? ` — ${s.program_name}` : ''}` : s.department_name, s.level_name, formatCohortDisplay(s)].filter(Boolean).join(' · ') || 'Sans niveau rattaché'}
@@ -289,7 +291,7 @@ export function TeacherStudentDetailPage() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 min-[480px]:grid-cols-2 xl:grid-cols-4">
         <StatTile icon={Sigma} tone="brand" label="Moyenne générale" value={summary.average_gpa != null ? fmtNote(summary.average_gpa) : '—'} hint="notes publiées" />
         <StatTile icon={Award} tone="success" label="Crédits validés" value={summary.credits_earned ?? 0} />
         <StatTile icon={GraduationCap} label="Cours réussis" value={summary.passed_courses_count ?? 0} />
@@ -300,14 +302,14 @@ export function TeacherStudentDetailPage() {
         <SectionCard title="Parcours" description="Une inscription par année : niveau, semestre, régime et résultat.">
           <ol className="flex flex-wrap gap-3">
             {s.registrations.map((r) => (
-              <li key={r.year_id} className="min-w-[12rem] flex-1 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-3">
+              <li key={r.year_id} className="min-w-[min(100%,12rem)] flex-1 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-3">
                 <p className="flex items-center justify-between gap-2 text-[12px] font-semibold">
                   {r.year}
                   <span className={'rounded-full px-2 py-0.5 text-[10.5px] ' + (r.outcome === 'pending' ? 'bg-[var(--app-subtle)] text-[var(--app-muted)]' : r.outcome === 'repeat' ? 'bg-secondary-50 text-secondary-800 dark:bg-secondary-500/10 dark:text-secondary-200' : 'bg-green-50 text-green-800 dark:bg-green-500/10 dark:text-green-200')}>
                     {r.outcome_label}
                   </span>
                 </p>
-                <p className="mt-1 text-[13px]"><span className="font-mono text-[12px] font-semibold">{r.program}</span> {r.level} · S{r.semester}</p>
+                <p className="mt-1 text-[13px] [overflow-wrap:anywhere]"><span className="font-mono text-[12px] font-semibold">{r.program}</span> {r.level} · S{r.semester}</p>
                 {r.status !== 'enrolled' ? <p className="mt-0.5 text-[11.5px] text-secondary-800 dark:text-secondary-200">{r.status_label}</p> : null}
               </li>
             ))}
@@ -316,8 +318,8 @@ export function TeacherStudentDetailPage() {
       ) : null}
       {access.can('grades.view') ? <StudentTrajectory studentId={s.id} /> : null}
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
-        <SectionCard flush>
+      <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+        <SectionCard flush className="min-w-0">
           <Tabs
             className="px-2"
             value={tab}
@@ -346,7 +348,7 @@ export function TeacherStudentDetailPage() {
           ) : null}
         </SectionCard>
 
-        <div className="flex flex-col gap-6">
+        <div className="flex min-w-0 flex-col gap-6">
           <SectionCard title="Informations personnelles">
             <dl className="-my-2 divide-y divide-[var(--app-border)]">
               <Info label="Matricule" mono>
@@ -368,7 +370,7 @@ export function TeacherStudentDetailPage() {
               <ul className="-my-1 divide-y divide-[var(--app-border)]">
                 {s.documents.map((doc) => (
                   <li key={doc.id} className="flex items-center gap-3 py-2 text-[13px]">
-                    {doc.type === 'image' ? <FileImage size={16} className="text-[var(--app-muted)]" aria-hidden /> : <FileText size={16} className="text-[var(--app-muted)]" aria-hidden />}
+                    {doc.type === 'image' ? <FileImage size={16} className="shrink-0 text-[var(--app-muted)]" aria-hidden /> : <FileText size={16} className="shrink-0 text-[var(--app-muted)]" aria-hidden />}
                     <span className="min-w-0 flex-1 truncate">{doc.label}</span>
                     {doc.url ? (
                       <a href={doc.url} download target="_blank" rel="noreferrer" className="rounded-md p-1 text-[var(--app-muted)] hover:bg-[var(--app-hover)] hover:text-[var(--app-fg)]" aria-label={`Télécharger ${doc.label}`}>

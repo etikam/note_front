@@ -20,7 +20,7 @@ import { SkeletonLines } from '@/shared/ui/Skeleton'
 import { StatusPill } from '@/shared/ui/StatusPill'
 
 const SELECT =
-  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-[13px] text-[var(--app-fg)] focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]'
+  'h-9 rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-2.5 text-base text-[var(--app-fg)] focus:outline-none sm:text-[13px] focus:ring-2 focus:ring-[var(--ring-focus)]'
 
 const recomputedMessage = (n) => (n ? ` · ${n} note${n > 1 ? 's' : ''} recalculée${n > 1 ? 's' : ''}` : '')
 
@@ -70,8 +70,8 @@ function ProgramDialog({ program, regulation, onClose, onSaved, readOnly }) {
             <Button variant="ghost" className="text-red-700 dark:text-red-300" disabled={saving || !countOverrides(program?.overrides)} onClick={() => save({})}>
               Supprimer les exceptions
             </Button>
-            <div className="flex flex-1 items-center justify-end gap-2">
-              <Input value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motif (optionnel)" className="max-w-xs" />
+            <div className="flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+              <Input value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motif (optionnel)" className="min-w-[min(100%,12rem)] flex-1 sm:max-w-xs" />
               <Button onClick={() => save(overrides)} disabled={saving || sameRules(overrides, program?.overrides ?? {})}>
                 {saving ? 'Enregistrement…' : 'Enregistrer'}
               </Button>
@@ -192,8 +192,8 @@ export default function RegulationPage() {
       ) : (
         <div className="flex flex-col gap-5">
           {regulation.locked ? (
-            <p className="flex items-center gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3 text-[13px] text-[var(--app-fg-soft)]">
-              <Lock size={15} aria-hidden /> Règlement verrouillé{regulation.locked_by ? ` par ${regulation.locked_by}` : ''} le {formatDateTime(regulation.locked_at)} : les résultats de l’année sont figés.
+            <p className="flex items-start gap-2 rounded-xl border border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3 text-[13px] text-[var(--app-fg-soft)]">
+              <Lock size={15} className="mt-0.5 shrink-0" aria-hidden /> Règlement verrouillé{regulation.locked_by ? ` par ${regulation.locked_by}` : ''} le {formatDateTime(regulation.locked_at)} : les résultats de l’année sont figés.
             </p>
           ) : !canEdit ? (
             <p className="rounded-xl border border-[var(--app-border)] bg-[var(--app-subtle)] px-4 py-3 text-[13px] text-[var(--app-fg-soft)]">Consultation seule : le règlement est fixé par la direction.</p>
@@ -202,7 +202,7 @@ export default function RegulationPage() {
           <div className="grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
             <RulesForm value={draft} onChange={setDraft} readOnly={readOnly} scaleLocked={regulation.has_notes} />
 
-            <div className="flex flex-col gap-6 xl:sticky xl:top-20">
+            <div className="flex min-w-0 flex-col gap-6 xl:sticky xl:top-20">
               <GradeSimulator notation={draft.notation} />
 
               <SectionCard title="Exceptions par programme" description={`${programsWithOverrides.length} programme(s) avec des règles propres`} flush>
@@ -213,7 +213,7 @@ export default function RegulationPage() {
                       <li key={p.id}>
                         <button type="button" onClick={() => setProgram(p)} className="flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left hover:bg-[var(--app-hover)]">
                           <span className="min-w-0">
-                            <span className="block text-[13px] font-medium text-[var(--app-fg)]">{p.code}</span>
+                            <span className="block text-[13px] font-medium text-[var(--app-fg)] [overflow-wrap:anywhere]">{p.code}</span>
                             <span className="block truncate text-[11.5px] text-[var(--app-muted)]">{p.name}</span>
                           </span>
                           {n ? <StatusPill tone="info">{n} exception{n > 1 ? 's' : ''}</StatusPill> : <Pencil size={13} className="text-[var(--app-muted)]" aria-hidden />}
@@ -228,7 +228,7 @@ export default function RegulationPage() {
                 {regulation.revisions.length ? (
                   <ol className="space-y-3">
                     {regulation.revisions.map((r) => (
-                      <li key={r.id} className="text-[12.5px]">
+                      <li key={r.id} className="text-[12.5px] [overflow-wrap:anywhere]">
                         <p className="text-[var(--app-fg)]">
                           <span className="font-medium">{r.action_label}</span>
                           {r.program_code ? <span className="text-[var(--app-muted)]"> · {r.program_code}</span> : <span className="text-[var(--app-muted)]"> · établissement</span>}
@@ -253,8 +253,8 @@ export default function RegulationPage() {
             <div className="ds-pop-in sticky bottom-4 z-10 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--app-border)] bg-[var(--app-elevated)] px-4 py-3 shadow-lg">
               <p className="text-[13px] font-medium text-[var(--app-fg)]">Modifications non enregistrées</p>
               <p className="text-[12px] text-[var(--app-muted)]">Elles s’appliqueront aussitôt aux notes de {regulation.year.label}.</p>
-              <div className="ml-auto flex flex-1 items-center justify-end gap-2">
-                <Input value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motif (ex. décision du conseil)" className="max-w-xs" />
+              <div className="ml-auto flex min-w-0 flex-1 flex-wrap items-center justify-end gap-2">
+                <Input value={comment} onChange={(e) => setComment(e.target.value)} placeholder="Motif (ex. décision du conseil)" className="min-w-[min(100%,12rem)] flex-1 sm:max-w-xs" />
                 <Button variant="ghost" onClick={() => setDraft(regulation.rules)} disabled={saving}>
                   Annuler
                 </Button>

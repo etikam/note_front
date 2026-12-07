@@ -25,7 +25,7 @@ export function AuthLayout({ imageSrc = DEFAULT_IMAGE, imageAlt = 'Gestion CI', 
       </aside>
 
       {/* Panneau formulaire droit */}
-      <div className="flex-1 flex flex-col items-center justify-center px-6 py-12 lg:px-12 bg-zinc-50 dark:bg-[var(--app-canvas)] text-zinc-900 dark:text-zinc-100">
+      <div className="flex-1 flex flex-col items-center justify-center px-4 py-8 sm:px-6 sm:py-12 lg:px-12 bg-zinc-50 dark:bg-[var(--app-canvas)] text-zinc-900 dark:text-zinc-100">
         <div className="w-full max-w-sm">
           {/* Logo mobile */}
           <div className="flex items-center gap-2.5 mb-8 lg:hidden">

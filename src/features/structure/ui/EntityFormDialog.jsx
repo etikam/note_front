@@ -112,7 +112,7 @@ export function EntityFormDialog({ kind, open, onClose, entity = null, parents, 
             value={form.description}
             onChange={set('description')}
             rows={3}
-            className="w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[var(--ring-focus)]"
+            className="w-full rounded-lg border border-[var(--app-border)] bg-[var(--app-elevated)] px-3 py-2 text-base focus:outline-none sm:text-sm focus:ring-2 focus:ring-[var(--ring-focus)]"
           />
         </Field>
         {error && !Object.keys(fieldErrors).length ? (
