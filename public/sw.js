@@ -7,7 +7,7 @@
  *
  * Changer VERSION invalide les caches à la prochaine visite.
  */
-const VERSION = 'v1'
+const VERSION = 'v2'
 const SHELL_CACHE = `notes-ci-shell-${VERSION}`
 const ASSET_CACHE = `notes-ci-assets-${VERSION}`
 const OFFLINE_URL = '/offline.html'

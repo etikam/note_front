@@ -342,7 +342,7 @@ export function DashboardLayout() {
           {!isStudent ? (
             <NavItem item={{ to: '/settings', label: 'Paramètres', icon: Settings }} collapsed={effectiveCollapsed} onNavigate={onNavigate} />
           ) : null}
-          {isStudent && canInstall ? (
+          {canInstall ? (
             <button
               type="button"
               onClick={() => {
@@ -445,7 +445,7 @@ export function DashboardLayout() {
         </main>
 
         {isStudent ? <StudentBottomNav items={studentItems} /> : null}
-        {isStudent ? <InstallAppPrompt /> : null}
+        <InstallAppPrompt isStudent={isStudent} />
       </div>
     </div>
   )

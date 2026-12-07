@@ -4,6 +4,7 @@ import { Download, Gauge, Maximize2, PlusSquare, Share, Smartphone, X } from 'lu
 import { OPEN_INSTALL_EVENT, rememberDismissal, wasDismissedRecently } from '@/features/pwa/pwa'
 import { usePwaInstall } from '@/features/pwa/usePwaInstall'
 import { dispatchToast } from '@/shared/notifications/toastBridge'
+import { cn } from '@/shared/lib/cn'
 import { Button } from '@/shared/ui/Button'
 
 const SESSION_KEY = 'gestion_ci.pwa.prompted'
@@ -39,11 +40,12 @@ function IosSteps() {
 }
 
 /**
- * Invitation à installer l'application, pour les étudiants.
+ * Invitation à installer l'application, pour tous les comptes (étudiants, enseignants, direction).
+ * ``isStudent`` adapte le texte et place la carte au-dessus de la navigation basse étudiante.
  * S'ouvre seule à l'arrivée (une fois par session, puis pas avant 14 jours si « Plus tard »),
  * ou à la demande via ``openInstallPrompt()``. Sur iOS, guide les trois gestes de Safari.
  */
-export function InstallAppPrompt() {
+export function InstallAppPrompt({ isStudent = false }) {
   const titleId = useId()
   const { state, install, canInstall } = usePwaInstall()
   const [open, setOpen] = useState(false)
@@ -107,7 +109,10 @@ export function InstallAppPrompt() {
       role="dialog"
       aria-modal="false"
       aria-labelledby={titleId}
-      className="ds-pop-in fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] z-[100] mx-auto max-w-md lg:inset-x-auto lg:bottom-6 lg:right-6 lg:mx-0 lg:w-[23.5rem]"
+      className={cn(
+        'ds-pop-in fixed inset-x-3 z-[100] mx-auto max-w-md lg:inset-x-auto lg:bottom-6 lg:right-6 lg:mx-0 lg:w-[23.5rem]',
+        isStudent ? 'bottom-[calc(4.75rem+env(safe-area-inset-bottom))]' : 'bottom-[calc(0.75rem+env(safe-area-inset-bottom))]',
+      )}
     >
       <div className="rounded-2xl border border-[var(--app-border)] bg-[var(--app-elevated)] p-4 shadow-2xl sm:p-5">
         <div className="flex items-start gap-3">
@@ -117,7 +122,9 @@ export function InstallAppPrompt() {
               Installez l’application Notes CI
             </h2>
             <p className="mt-1 text-[13px] leading-snug text-[var(--app-muted)]">
-              Vos cours, vos notes et vos inscriptions, directement depuis l’écran d’accueil.
+              {isStudent
+                ? 'Vos cours, vos notes et vos inscriptions, directement depuis l’écran d’accueil.'
+                : 'Vos cours, la saisie et le suivi des notes, directement depuis l’écran d’accueil.'}
             </p>
           </div>
           <button
