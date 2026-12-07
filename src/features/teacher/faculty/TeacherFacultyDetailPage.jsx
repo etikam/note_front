@@ -76,6 +76,16 @@ export function TeacherFacultyDetailPage() {
     }
   }, [id, validId])
 
+  /** Rafraîchit la fiche sans l'écran de chargement : les modales ouvertes (envoi, mot de passe) restent en place. */
+  const refresh = useCallback(async () => {
+    if (!validId) return
+    try {
+      setDetail(await fetchTeacherDetail(id))
+    } catch {
+      // la fiche affichée reste valable ; la prochaine navigation rechargera
+    }
+  }, [id, validId])
+
   useEffect(() => {
     void load()
   }, [load])
@@ -258,13 +268,13 @@ export function TeacherFacultyDetailPage() {
       <SendCredentialsDialog
         open={credentialsOpen}
         onClose={() => setCredentialsOpen(false)}
-        onSent={() => void load()}
+        onSent={() => void refresh()}
         teacher={d}
       />
       <ResetPasswordDialog
         open={resetOpen}
         onClose={() => setResetOpen(false)}
-        onDone={() => void load()}
+        onDone={() => void refresh()}
         person={{ kind: 'teacher', id: d.id, name: `${d.first_name} ${d.last_name} · ${d.matricule}`, email: d.email, phone: d.phone, hasAccount: Boolean(d.is_activated) }}
       />
 
@@ -328,7 +338,7 @@ export function TeacherFacultyDetailPage() {
         </div>
       </div>
 
-      {canEdit ? <TeacherEditModal open={editOpen} onClose={() => setEditOpen(false)} teacher={d} onSaved={load} /> : null}
+      {canEdit ? <TeacherEditModal open={editOpen} onClose={() => setEditOpen(false)} teacher={d} onSaved={refresh} /> : null}
     </div>
   )
 }

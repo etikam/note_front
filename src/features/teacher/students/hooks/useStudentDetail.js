@@ -13,20 +13,24 @@ export function useStudentDetail(studentId) {
   const [error, setError] = useState(null)
   const [student, setStudent] = useState(null)
 
-  const load = useCallback(async () => {
+  /** ``silent`` : rafraîchit sans repasser par l'écran de chargement (qui démonterait les modales ouvertes). */
+  const load = useCallback(async ({ silent = false } = {}) => {
     if (!validId) return
-    setLoading(true)
+    if (!silent) setLoading(true)
     setError(null)
     try {
       const data = await fetchStudentDetail(id)
       setStudent(data)
     } catch (e) {
-      setError(e?.message ?? 'Chargement impossible.')
-      setStudent(null)
+      if (!silent) {
+        setError(e?.message ?? 'Chargement impossible.')
+        setStudent(null)
+      }
     } finally {
-      setLoading(false)
+      if (!silent) setLoading(false)
     }
   }, [id, validId])
+  const reload = useCallback(() => load({ silent: true }), [load])
 
   useEffect(() => {
     if (!validId) {
@@ -43,6 +47,6 @@ export function useStudentDetail(studentId) {
     loading,
     error,
     student,
-    reload: load,
+    reload,
   }
 }
