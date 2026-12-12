@@ -15,20 +15,26 @@ import { buildParams, PAGE_SIZE } from '@/features/teacher/students/studentList.
 
 /**
  * Annuaire étudiants : liste paginée, stats, filtres, export CSV.
- * @param {{ listEnabled?: boolean }} [opts] — `listEnabled: false` retarde le fetch jusqu’au viewport (lazy).
+ * @param {{ listEnabled?: boolean, scope?: { departmentId: string, programId: string },
+ *   onScopeChange?: (scope: { departmentId: string, programId: string }) => void }} [opts]
+ *   `listEnabled: false` retarde le fetch jusqu’au viewport (lazy). `scope` + `onScopeChange` :
+ *   périmètre piloté de l’extérieur (navigation par l’URL) ; il ne compte alors pas comme un filtre.
  */
 export function useStudents(opts = {}) {
-  const { listEnabled = true } = opts
+  const { listEnabled = true, scope, onScopeChange } = opts
+  const controlled = scope != null
   const access = useAccess()
   const canViewAggregatedStats = access.can('stats.view')
   const { academicYears, isLoadingYears } = useAcademicYear()
   const scopeOptions = useScopeOptions('students.view')
   const [searchParams] = useSearchParams()
 
-  const [q, setQ] = useState('')
-  const [debouncedQ, setDebouncedQ] = useState('')
-  const [departmentId, setDepartmentId] = useState('')
-  const [programId, setProgramId] = useState(() => searchParams.get('program') ?? '')
+  const [q, setQ] = useState(() => searchParams.get('q') ?? '')
+  const [debouncedQ, setDebouncedQ] = useState(() => (searchParams.get('q') ?? '').trim())
+  const [innerDepartmentId, setDepartmentId] = useState('')
+  const [innerProgramId, setProgramId] = useState(() => searchParams.get('program') ?? '')
+  const departmentId = controlled ? scope.departmentId : innerDepartmentId
+  const programId = controlled ? scope.programId : innerProgramId
   const [levelId, setLevelId] = useState('')
   const [status, setStatus] = useState('')
   const [filterAcademicYearId, setFilterAcademicYearId] = useState('')
@@ -55,17 +61,24 @@ export function useStudents(opts = {}) {
   const lockedScope = useMemo(() => defaultScope(scopeOptions), [scopeOptions])
   const scopeLocked = Boolean(lockedScope.departmentId || lockedScope.programId)
   useEffect(() => {
-    if (scopeOptions.loading || !scopeLocked) return
+    if (controlled || scopeOptions.loading || !scopeLocked) return
     if (!programId && !departmentId) {
       setDepartmentId(lockedScope.departmentId)
       setProgramId(lockedScope.programId)
     }
-  }, [scopeOptions.loading, scopeLocked, lockedScope, programId, departmentId])
+  }, [controlled, scopeOptions.loading, scopeLocked, lockedScope, programId, departmentId])
 
-  const setScope = useCallback(({ departmentId: d, programId: p }) => {
-    setDepartmentId(d)
-    setProgramId(p)
-  }, [])
+  const setScope = useCallback(
+    ({ departmentId: d, programId: p }) => {
+      if (controlled) {
+        onScopeChange?.({ departmentId: d, programId: p })
+        return
+      }
+      setDepartmentId(d)
+      setProgramId(p)
+    },
+    [controlled, onScopeChange],
+  )
 
   useEffect(() => {
     setPage(1)
@@ -207,21 +220,23 @@ export function useStudents(opts = {}) {
     setStatus('')
     setFilterAcademicYearId('')
     setCohorteId('')
-    setDepartmentId(lockedScope.departmentId)
-    setProgramId(lockedScope.programId)
+    if (!controlled) {
+      setDepartmentId(lockedScope.departmentId)
+      setProgramId(lockedScope.programId)
+    }
     setPage(1)
-  }, [lockedScope])
+  }, [lockedScope, controlled])
 
   const activeFilterCount = useMemo(() => {
     let n = 0
     if (debouncedQ) n++
-    if ((departmentId || programId) && scopeValue({ departmentId, programId }) !== scopeValue(lockedScope)) n++
+    if (!controlled && (departmentId || programId) && scopeValue({ departmentId, programId }) !== scopeValue(lockedScope)) n++
     if (levelId) n++
     if (status) n++
     if (filterAcademicYearId) n++
     if (cohorteId) n++
     return n
-  }, [debouncedQ, departmentId, programId, levelId, status, filterAcademicYearId, cohorteId, lockedScope])
+  }, [controlled, debouncedQ, departmentId, programId, levelId, status, filterAcademicYearId, cohorteId, lockedScope])
 
   const results = data?.results ?? []
   const count = data?.count ?? 0

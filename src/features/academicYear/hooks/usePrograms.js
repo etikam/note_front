@@ -5,7 +5,8 @@ import { fetchPrograms } from '@/features/academicYear/api/academicsApi'
 /** Programmes (cursus) groupables par département ; rechargés si ``enabled`` passe à vrai. */
 export function usePrograms({ enabled = true } = {}) {
   const [programs, setPrograms] = useState([])
-  const [loading, setLoading] = useState(false)
+  // Vrai dès le premier rendu : une liste vide ne veut pas dire « aucun programme » avant la réponse.
+  const [loading, setLoading] = useState(enabled)
 
   useEffect(() => {
     if (!enabled) return undefined
